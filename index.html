@@ -245,6 +245,25 @@ input[type="time"].inp{display:block;}
 .seg button{flex:1;min-height:44px;border-radius:999px;border:0;background:transparent;font-size:13px;font-weight:800;color:var(--ink-3);cursor:pointer;white-space:nowrap;padding:0 6px;}
 .seg button[aria-pressed="true"]{background:#fff;color:#1F1A3D;box-shadow:0 4px 12px rgba(80,80,180,.16);}
 .form-err{margin:0;font-size:12.5px;font-weight:800;color:#C22F42;background:#FFF1F3;border-radius:12px;padding:9px 12px;}
+/* 미션 제목 — 폼 맨 위 강조 입력칸 */
+.title-field{gap:8px;padding:12px;border-radius:18px;background:linear-gradient(160deg,#FFF8FC 0%,#F8F9FF 100%);border:1.5px solid #F4DDF1;}
+.title-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.field label.title-lbl{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:900;color:#1F1A3D;}
+.title-req{font-size:10.5px;font-weight:800;line-height:1.4;color:#B62D6B;background:#FFE9F2;border-radius:999px;padding:1px 7px;}
+.title-count{font-size:12px;font-weight:800;color:var(--ink-3);background:#F2F4FF;border-radius:999px;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.title-count.full{color:#B62D6B;background:#FFE9F2;}
+.title-row{position:relative;min-width:0;}
+.inp.title-inp{min-height:52px;background:#FFFFFF;border:2px solid #CFD4EE;border-radius:16px;padding:0 52px 0 14px;font-size:16px;font-weight:700;box-shadow:0 2px 8px rgba(110,110,220,.06);transition:border-color .15s ease, box-shadow .15s ease;}
+.inp.title-inp::placeholder{color:#8A88A8;font-weight:600;}
+.inp.title-inp:focus{border-color:var(--mix-a);background:#fff;box-shadow:0 0 0 4px rgba(232,77,138,.16);}
+.title-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#F1F2FA;color:#4A4668;font-size:15px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.title-clear:active{transform:translateY(-50%) scale(.94);background:#E6E8F6;}
+.title-hint{margin:0;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.4;word-break:keep-all;}
+.title-sugs{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.title-sugs-lbl{font-size:11.5px;font-weight:800;color:var(--ink-3);}
+.title-sug-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.title-sug{min-height:44px;padding:0 11px;border-radius:999px;border:1.5px dashed #C9B8F5;background:#FBFAFF;color:#5340BD;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;max-width:100%;transition:transform .12s ease, background .2s ease;}
+.title-sug:active{transform:scale(.96);background:#F3EEFF;}
 
 /* 2단계 지역 선택 */
 .loc-field{gap:8px;}
@@ -799,14 +818,25 @@ input[type="time"].inp{display:block;}
               <button type="button" id="mode-mix" data-action="mode" data-mode="mix" aria-pressed="false">💌 2:2·3:3 믹스</button>
             </div>
           </div>
+          <div class="field title-field" id="wrapTitle">
+            <div class="title-head">
+              <label for="f-title" class="title-lbl">✏️ 미션 제목 <span class="title-req">필수</span></label>
+              <span class="title-count" id="titleCount" aria-live="polite">0 / 50</span>
+            </div>
+            <div class="title-row">
+              <input class="inp title-inp" id="f-title" name="title" type="text" maxlength="50" enterkeyhint="done" autocomplete="off" placeholder="예: 연남 카공 2시간 집중" aria-describedby="titleHint">
+              <button type="button" class="title-clear" id="titleClear" data-action="clear-title" aria-label="미션 제목 지우기" hidden>✕</button>
+            </div>
+            <p class="title-hint" id="titleHint">직접 입력해 주세요 · 아래 예시를 눌러 한 번에 채울 수도 있어요</p>
+            <div class="title-sugs" role="group" aria-label="예시 제목 채우기">
+              <span class="title-sugs-lbl">예시 제목 채우기</span>
+              <div id="titleSugChips" class="title-sug-chips"></div>
+            </div>
+          </div>
           <div class="field" id="wrapCat">
             <span class="fl" id="catLbl">카테고리 · 16종</span>
             <div id="catChips" class="cat-chips" role="group" aria-labelledby="catLbl"></div>
             <input type="hidden" id="f-cat" name="cat" value="cafe">
-          </div>
-          <div class="field">
-            <label for="f-title">미션 제목</label>
-            <input class="inp" id="f-title" name="title" type="text" maxlength="50" placeholder="예: 연남 카공 2시간 집중">
           </div>
           <div class="field loc-field">
             <div class="loc-head">
@@ -1081,6 +1111,25 @@ var CAT_PH = {
   '사진':'예: 경복궁 필름 출사 같이 가요',
   '피크닉':'예: 한강 돗자리 피크닉 & 간식',
   '기타':'예: 오늘 딱 맞는 나만의 미션'
+};
+/* 카테고리별 1탭 예시 제목 (각 16자 내외 · 50자 제한 안) */
+var CAT_SUG = {
+  run:['뚝섬 한강 5km 같이 뛰어요','저녁 러닝 30분 가볍게'],
+  food:['성수 삼겹살 1시간 반 컷','을지로 노포 야식 번개'],
+  cafe:['연남 카공 2시간 집중','성수 감성 카페 수다'],
+  expo:['한남 전시 보고 드립커피','성수 팝업 전시 같이 가요'],
+  '영화':['용산 영화 한 편 + 맥주','홍대 방탈출 60분 도전'],
+  '보드게임':['성수 보드게임 2시간 내기','홍대 보드게임 초보 환영'],
+  '한잔':['을지로 와인 한잔 가볍게','성수 수제맥주 한잔'],
+  '스터디':['강남 독서 모임 1시간','연남 스터디 카페 2시간'],
+  '드라이브':['팔당댐 야경 드라이브','양양 바다 드라이브'],
+  '반려동물':['한강 강아지 산책 같이해요','성수 반려견 카페 번개'],
+  '게임':['홍대 PC방 2시간 같이해요','성수 레트로 게임 오락실'],
+  '쇼핑':['성수 팝업스토어 같이 돌아요','명동 쇼핑 2시간 컷'],
+  '음악':['홍대 노래방 1시간 가볍게','한강 버스킹 같이 들어요'],
+  '사진':['경복궁 필름 출사 같이 가요','성수 골목 사진 출사'],
+  '피크닉':['한강 야경 산책 같이해요','한강 돗자리 피크닉 & 간식'],
+  '기타':['오늘 딱 맞는 나만의 미션','동네 산책 같이해요']
 };
 function catLabel(k){ return CAT_LABEL[k] || '기타·자유'; }
 function catEmoji(k){ return CAT_EMOJI[k] || '✨'; }
@@ -2066,6 +2115,28 @@ function renderCatUI(){
   if(hiddenSel) hiddenSel.value = state.cat;
   var ti = $('f-title');
   if(ti) ti.placeholder = CAT_PH[state.cat] || '예: 오늘 21:00 · 성수 야식 1시간 컷';
+  var sugBox = $('titleSugChips');
+  if(sugBox){
+    var sugs = CAT_SUG[state.cat] || CAT_SUG['기타'];
+    sugBox.innerHTML = sugs.map(function(s){
+      return '<button type="button" class="title-sug" data-action="sug-title" data-title="' + esc(s) + '">' + esc(s) + '</button>';
+    }).join('');
+  }
+  updateTitleUI();
+}
+
+/* 제목 입력칸: 0 / 50 글자 수 + 입력 시에만 보이는 ✕ 지우기 버튼 */
+function updateTitleUI(){
+  var ti = $('f-title');
+  var v = ti ? String(ti.value == null ? '' : ti.value) : '';
+  var n = v.length;
+  var tc = $('titleCount');
+  if(tc){
+    tc.textContent = n + ' / 50';
+    if(tc.classList && tc.classList.toggle) tc.classList.toggle('full', n >= 50);
+  }
+  var cb = $('titleClear');
+  if(cb) cb.hidden = (n === 0);
 }
 
 function renderModeUI(){
@@ -3085,6 +3156,7 @@ function onCreateSubmit(){
     try{ localStorage.setItem('filter.quick', 'all'); }catch(e){}
   }
   if(titleEl) titleEl.value = '';
+  updateTitleUI();
   renderAll();
   try{ window.scrollTo(0, 0); }catch(e){}
   showToast('✨ 미션이 올라갔어요! 미션톡에서 멤버를 기다려 보세요');
@@ -3127,6 +3199,15 @@ document.addEventListener('click', function(e){
   else if(act === 'cat'){
     var ck = t.getAttribute('data-cat');
     if(CAT_KEYS.indexOf(ck) >= 0){ state.cat = ck; renderCatUI(); }
+  }
+  else if(act === 'sug-title'){
+    var tiS = $('f-title');
+    var sv = t.getAttribute('data-title') || '';
+    if(tiS && sv){ tiS.value = sv.slice(0, 50); updateTitleUI(); }
+  }
+  else if(act === 'clear-title'){
+    var tiC = $('f-title');
+    if(tiC){ tiC.value = ''; updateTitleUI(); if(tiC.focus) tiC.focus(); }
   }
   else if(act === 'region'){
     var rn = t.getAttribute('data-region');
@@ -3175,6 +3256,10 @@ document.addEventListener('submit', function(e){
     e.preventDefault();
     onCreateSubmit();
   }
+});
+
+document.addEventListener('input', function(e){
+  if(e && e.target && e.target.id === 'f-title'){ updateTitleUI(); }
 });
 
 document.addEventListener('keydown', function(e){

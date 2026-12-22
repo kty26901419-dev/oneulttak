@@ -3,7 +3,7 @@
  * 캐시에 없으면 네트워크에서 받아옵니다. 앱을 수정해 배포할 때는
  * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v2).
  */
-const CACHE_NAME = 'oneulttak-pwa-v1';
+const CACHE_NAME = 'oneulttak-pwa-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
