@@ -284,6 +284,39 @@ input[type="time"].inp{display:block;}
 .regchip[aria-pressed="true"]{background:var(--grad-brand);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(200,50,126,.26);}
 .hoodchip[aria-pressed="true"]{background:var(--grad-hot);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(206,52,80,.26);}
 
+/* 🗺️ 선택한 위치 지도 미리보기 */
+.mapcard{
+  display:flex;flex-direction:column;min-width:0;margin-top:2px;
+  border-radius:18px;overflow:hidden;background:#fff;
+  border:1.5px solid #E1E6FA;
+  box-shadow:0 8px 20px rgba(110,110,220,.10);
+}
+.mapcard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;padding:9px 12px 7px;}
+.mapcard-k{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#1F1A3D;letter-spacing:-.01em;word-break:keep-all;}
+.mapcard-rad{flex:0 0 auto;display:inline-flex;align-items:center;font-size:11.5px;font-weight:900;line-height:1;color:#fff;background:var(--grad-mix);border-radius:999px;padding:5px 10px;white-space:nowrap;box-shadow:0 4px 10px rgba(124,92,255,.22);}
+.mapcard-view{position:relative;width:100%;min-height:200px;aspect-ratio:16/9;overflow:hidden;background:#EAF2FF;}
+.mapcard-fallback{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:14px;text-align:center;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(124,92,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,255,.12) 1px, transparent 1px),
+    linear-gradient(rgba(232,77,138,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,77,138,.07) 1px, transparent 1px),
+    linear-gradient(155deg, #EAF3FF 0%, #F4F0FF 48%, #FFF1F8 100%);
+  background-size:30px 30px, 30px 30px, 7.5px 7.5px, 7.5px 7.5px, cover;
+  background-position:center;
+}
+.mapcard-pin{font-size:26px;line-height:1;filter:drop-shadow(0 5px 7px rgba(200,50,126,.35));}
+.mapcard-fb-label{font-size:13px;font-weight:900;color:#1F1A3D;word-break:keep-all;}
+.mapcard-fb-coords{font-size:11.5px;font-weight:800;color:#4A4668;letter-spacing:.01em;}
+.mapcard-fb-note{font-size:10.5px;font-weight:700;color:#6B6988;line-height:1.35;word-break:keep-all;}
+.mapcard-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;}
+.mapcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;padding:7px 10px 9px 12px;}
+.mapcard-lbl{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:12.5px;font-weight:900;color:#B62D6B;word-break:keep-all;}
+.mapcard-open{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #DED2FF;background:#FBFAFF;color:#5B3FC4;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;transition:transform .12s ease, background .2s ease;}
+.mapcard-open:active{transform:scale(.96);background:#F3EEFF;}
+
 /* 16종 카테고리 칩 */
 .cat-chips{display:flex;flex-wrap:wrap;gap:7px;min-width:0;}
 .catchip{
@@ -850,6 +883,7 @@ input[type="time"].inp{display:block;}
                 <span id="regionPicked" class="picked" aria-live="polite">선택됨: 서울 · 강남</span>
               </div>
               <div id="hoodChips" class="loc-chips" role="group" aria-labelledby="hoodLbl"></div>
+              <div id="createMap" class="mapcard-wrap"></div>
             </div>
           </div>
           <div class="field" id="wrapSize">
@@ -1042,6 +1076,96 @@ function locLabel(){
   var l = state.loc;
   if(l.mode === 'gps') return 'GPS · ' + l.region + ' ' + l.hood + ' 근처';
   return l.region + ' ' + l.hood;
+}
+
+/* ---------------- 🗺️ 선택한 위치 지도 미리보기 ---------------- */
+/* 탭3(미션 만들기): 동네 중심 위도 ±0.012° / 경도 ±0.015° ≈ 반경 1.3km 고정 */
+var MAP_TAB3_SPAN = {lat:0.012, lng:0.015};
+/* 내 위치 & 반경 설정: 고른 반경(1·3·5·10·20km·전체)에 맞춰 지도 확대·축소 */
+var MAP_RADIUS_SPAN = {
+  '1':{lat:0.012, lng:0.015},
+  '3':{lat:0.030, lng:0.038},
+  '5':{lat:0.048, lng:0.060},
+  '10':{lat:0.095, lng:0.120},
+  '20':{lat:0.180, lng:0.228},
+  'all':{lat:0.900, lng:1.150}
+};
+/* 피클 미니앱 안에서는 앱이 그려 주는 동네 지도 프레임(embed/googlemap)을 쓴다 */
+var MAP_RADIUS_ZOOM = {'1':14, '3':13, '5':12, '10':11, '20':10, 'all':8};
+var MAP_TAB3_ZOOM = 14;
+function inPickleMiniApp(){
+  try{
+    if(typeof window !== 'undefined' && window && (window.pickle || window.PickleBridge || window.PickleMiniApp)) return true;
+    if(typeof navigator !== 'undefined' && navigator && /pickle/i.test(String(navigator.userAgent || ''))) return true;
+  }catch(e){}
+  return false;
+}
+function mapSpanFor(ctx, radius){
+  if(ctx === 'create') return MAP_TAB3_SPAN;
+  return MAP_RADIUS_SPAN[radius] || MAP_RADIUS_SPAN['all'];
+}
+function mapZoomFor(ctx, radius){
+  if(ctx === 'create') return MAP_TAB3_ZOOM;
+  return MAP_RADIUS_ZOOM[radius] || MAP_RADIUS_ZOOM['all'];
+}
+function mapPlaceLabel(region, hood, mode){
+  if(mode === 'gps') return 'GPS · ' + region + ' ' + hood + ' 근처';
+  return region + ' · ' + hood;
+}
+function mapCoordsText(lat, lng){
+  return Number(lat).toFixed(4) + ', ' + Number(lng).toFixed(4);
+}
+function osmEmbedURL(lat, lng, span){
+  var la = Number(lat), ln = Number(lng);
+  var bbox = (ln - span.lng).toFixed(6) + ',' + (la - span.lat).toFixed(6) + ',' + (ln + span.lng).toFixed(6) + ',' + (la + span.lat).toFixed(6);
+  var marker = la.toFixed(6) + ',' + ln.toFixed(6);
+  return 'https://www.openstreetmap.org/export/embed.html?bbox=' + encodeURIComponent(bbox) + '&layer=mapnik&marker=' + encodeURIComponent(marker);
+}
+function kakaoMapURL(region, hood, lat, lng){
+  return 'https://map.kakao.com/link/map/' + encodeURIComponent(region + ' ' + hood) + ',' + Number(lat).toFixed(6) + ',' + Number(lng).toFixed(6);
+}
+function pickleMapURL(lat, lng, zoom){
+  return 'embed/googlemap/' + Number(lat).toFixed(6) + ',' + Number(lng).toFixed(6) + ',' + Math.round(zoom);
+}
+function mapCardHTML(ctx){
+  var isSheet = (ctx === 'sheet');
+  var region, hood, lat, lng, mode, radius;
+  if(isSheet){
+    region = state.loc.region; hood = state.loc.hood;
+    lat = Number(state.loc.lat); lng = Number(state.loc.lng);
+    mode = state.loc.mode; radius = state.loc.radius;
+  } else {
+    region = state.region; hood = state.hood;
+    var cc = coordsFor(region, hood);
+    lat = cc[0]; lng = cc[1];
+    mode = 'pick'; radius = null;
+  }
+  if(!isFinite(lat) || !isFinite(lng)){ var c2 = coordsFor(region, hood); lat = c2[0]; lng = c2[1]; }
+  var span = mapSpanFor(ctx, radius);
+  var zoom = mapZoomFor(ctx, radius);
+  var label = mapPlaceLabel(region, hood, mode);
+  var frameSrc = inPickleMiniApp() ? pickleMapURL(lat, lng, zoom) : osmEmbedURL(lat, lng, span);
+  var prefix = isSheet ? 'locSheetMap' : 'createMap';
+  var radTxt = (radius === 'all') ? '전체 거리' : ('반경 ' + radius + 'km');
+  return '<section class="mapcard" id="' + prefix + 'Card" aria-label="선택한 위치 지도">'
+    + '<div class="mapcard-head">'
+    + '<span class="mapcard-k">🗺️ 선택한 위치 지도</span>'
+    + (isSheet ? '<span class="mapcard-rad" id="' + prefix + 'Rad">' + esc(radTxt) + '</span>' : '')
+    + '</div>'
+    + '<div class="mapcard-view">'
+    + '<div class="mapcard-fallback" aria-hidden="true">'
+    + '<span class="mapcard-pin" aria-hidden="true">📍</span>'
+    + '<span class="mapcard-fb-label">' + esc(label) + '</span>'
+    + '<span class="mapcard-fb-coords">' + esc(mapCoordsText(lat, lng)) + '</span>'
+    + '<span class="mapcard-fb-note">지도 불러오는 중… 안 보이면 아래 버튼으로 열기</span>'
+    + '</div>'
+    + '<iframe class="mapcard-frame" id="' + prefix + 'Frame" title="' + esc('선택한 위치 지도 — ' + label) + '" src="' + esc(frameSrc) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+    + '</div>'
+    + '<div class="mapcard-foot">'
+    + '<span class="mapcard-lbl" id="' + prefix + 'Lbl">📍 ' + esc(label) + '</span>'
+    + '<a class="mapcard-open" id="' + prefix + 'Link" href="' + esc(kakaoMapURL(region, hood, lat, lng)) + '" target="_blank" rel="noopener">🗺️ 지도 앱에서 크게 보기</a>'
+    + '</div>'
+    + '</section>';
 }
 function missionCoords(m){
   if(!m) return null;
@@ -2168,6 +2292,8 @@ function renderRegionUI(){
   }
   var picked = $('regionPicked');
   if(picked) picked.textContent = '선택됨: ' + state.region + ' · ' + state.hood;
+  var mapBox = $('createMap');
+  if(mapBox) mapBox.innerHTML = mapCardHTML('create');
 }
 
 function renderAll(){
@@ -2249,6 +2375,7 @@ function locSheetHTML(){
     + '<div class="loc-sub">'
     + '<div class="loc-head"><span class="fl" id="locSheetHoodLbl">2단계 · 세부 지역/핫플</span><span id="locSheetPicked" class="picked" aria-live="polite">' + esc('내 위치: ' + locLabel()) + '</span></div>'
     + '<div id="locSheetHoodChips" class="loc-chips" role="group" aria-labelledby="locSheetHoodLbl">' + locSheetHoodChipsHTML() + '</div>'
+    + '<div id="locSheetMap" class="mapcard-wrap">' + mapCardHTML('sheet') + '</div>'
     + '</div>'
     + '</div>'
     + '</div>'
@@ -2267,6 +2394,8 @@ function updateLocSheetUI(){
   if(hc) hc.innerHTML = locSheetHoodChipsHTML();
   var pk = $('locSheetPicked');
   if(pk) pk.textContent = '내 위치: ' + locLabel();
+  var mapBox = $('locSheetMap');
+  if(mapBox) mapBox.innerHTML = mapCardHTML('sheet');
   var ags = $('autoGpsStatus');
   if(ags) ags.textContent = autoGpsStatusText();
 }

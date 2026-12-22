@@ -13,14 +13,14 @@
 | --- | --- |
 | `index.html` | 앱 본체 (모든 기능과 스타일이 이 파일 하나에 들어 있음, PWA 메타·Service Worker 등록 포함) |
 | `manifest.webmanifest` | 앱 이름·아이콘·테마 색상 등 PWA 설치 정보 |
-| `sw.js` | 오프라인 동작용 Service Worker (정적 파일 캐시 `oneulttak-pwa-v2`) |
+| `sw.js` | 오프라인 동작용 Service Worker (정적 파일 캐시 `oneulttak-pwa-v3`) |
 | `icons/icon-192.png` | 앱 아이콘 (192×192) |
 | `icons/icon-512.png` | 앱 아이콘 (512×512, `any maskable`) |
 | `icons/apple-touch-icon.png` | 아이폰 홈 화면 아이콘 (180×180) |
 
 ## 주요 기능
 
-- **17개 시·도 동네 선택**: 서울·경기·인천 등 17개 시·도와 동네 목록에서 고르거나, GPS로 현재 동네 자동 인식
+- **17개 시·도 동네 선택 + 지도 미리보기**: 서울·경기·인천 등 17개 시·도 → 세부 지역을 고르면 바로 아래에 핀이 꽂힌 OpenStreetMap 지도 미리보기(반경에 맞춰 확대·축소, 「지도 앱에서 크게 보기」 카카오맵 링크)가 표시되고, GPS로 현재 동네를 자동 인식합니다
 - **16개 카테고리 미션 매칭**: 번개(빠른 매칭)·믹스(취향 매칭) 필터, Haversine 거리 반경 계산
 - **미션 올리기·참여·채팅방**: 미션 생성, 참여 신청, 방 안 채팅
 - **홈 닉네임 모달 & 환영 스트립**: 처음 열면 닉네임을 입력받고, 홈 상단에 환영 문구 표시
@@ -45,7 +45,7 @@
 Service Worker가 이전 파일을 캐시하고 있으므로, `index.html`이나 아이콘 등을 고친 경우 **`sw.js`의 `CACHE_NAME`을 한 단계 올려 주세요.**
 
 ```js
-const CACHE_NAME = 'oneulttak-pwa-v3';
+const CACHE_NAME = 'oneulttak-pwa-v4';
 ```
 
 그리고 앱을 이미 설치한 기기에서는 앱을 한두 번 새로고침하면 새 버전으로 바뀝니다.
