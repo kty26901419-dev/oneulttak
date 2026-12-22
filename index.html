@@ -726,6 +726,77 @@ input[type="time"].inp{display:block;}
 .shop-opt.disabled{background:#F1F2FA;border-style:dashed;color:#6B6988;cursor:default;}
 .bolt-guide{min-height:44px;font-size:13px;}
 
+/* ---------- 🎙️ 목소리·텐션 블라인드 매칭 ---------- */
+.hero .hero-kill{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#251D49 0%,#4B3E9C 55%,#8A3FB8 100%);color:#fff;font-size:11.5px;font-weight:900;line-height:1.2;letter-spacing:.01em;box-shadow:0 6px 14px rgba(60,40,120,.24);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.hero-kill .hk-dot{width:6px;height:6px;border-radius:50%;background:#FFD166;box-shadow:0 0 0 3px rgba(255,209,102,.25);animation:pulse 1.8s infinite;flex:0 0 auto;}
+
+.vblind{margin:0 0 12px;padding:12px;border-radius:18px;border:1.5px solid #E7E1FB;background:radial-gradient(160px 90px at 100% 0%, rgba(124,92,255,.12), rgba(124,92,255,0) 72%),linear-gradient(160deg,#FBFAFF 0%,#FFF5FB 100%);display:flex;flex-direction:column;gap:9px;min-width:0;}
+.mix-card .vblind{border-color:#F0DBF5;background:radial-gradient(160px 90px at 100% 0%, rgba(232,77,138,.12), rgba(232,77,138,0) 72%),linear-gradient(160deg,#FDFAFF 0%,#FFF4FA 100%);}
+.vb-head{display:flex;align-items:center;gap:9px;min-width:0;}
+.vb-ava{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;}
+.vb-ava.blind{background:linear-gradient(135deg,#B9A7F5 0%,#FFB4C8 55%,#FFD9A8 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 6px 14px rgba(124,92,255,.22);}
+.vb-ava-face{filter:blur(2.4px);font-size:22px;line-height:1;opacity:.92;user-select:none;}
+.vb-ava-lock{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#251D49;color:#fff;font-size:10px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(37,29,73,.35);}
+.vb-ava.open{background:linear-gradient(135deg,#FFE3EC 0%,#E6E0FF 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 6px 14px rgba(124,92,255,.18);}
+.vb-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.vb-k{font-size:11px;font-weight:900;color:#5A43C8;letter-spacing:.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vb-nameline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;}
+.vb-name{font-size:13px;font-weight:900;color:#1F1A3D;line-height:1.25;word-break:keep-all;}
+.vb-st{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;line-height:1;padding:5px 8px;border-radius:999px;white-space:nowrap;}
+.vb-st.locked{background:#251D49;color:#fff;}
+.vb-st.opened{background:linear-gradient(135deg,#0E9F7A 0%,#18B88A 100%);color:#fff;box-shadow:0 4px 10px rgba(14,159,122,.25);}
+.vb-tension{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;line-height:1.2;color:#B8422B;background:#FFF1E8;border:1.5px solid #FFD9C2;border-radius:999px;padding:4px 9px;white-space:nowrap;}
+.mix-card .vb-tension{color:#A62B78;background:#FFF0F6;border-color:#F7CFE3;}
+.vb-play-row{display:flex;align-items:center;gap:8px;min-width:0;}
+.vb-play{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:linear-gradient(135deg,#3A2E86 0%,#6B4AEE 100%);color:#fff;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;box-shadow:0 6px 14px rgba(93,64,224,.26);transition:transform .12s ease,box-shadow .2s ease;}
+.vb-play:active{transform:scale(.96);}
+.vb-play.on{background:linear-gradient(135deg,#C8327E 0%,#6B4AEE 100%);box-shadow:0 6px 16px rgba(200,50,126,.32);}
+.vb-wave{flex:1;min-width:0;height:30px;display:flex;align-items:center;gap:2.5px;padding:0 2px;overflow:hidden;}
+.vb-wave i{flex:1;max-width:5px;min-width:2px;height:28%;border-radius:999px;background:#CFC6F6;display:block;transform-origin:center;}
+.vb-wave.on i{background:linear-gradient(180deg,#FF7A59 0%,#E84D8A 55%,#7C5CFF 100%);animation:vbEq .72s ease-in-out infinite alternate;}
+.vb-wave.on i:nth-child(2){animation-delay:.08s;}
+.vb-wave.on i:nth-child(3){animation-delay:.16s;}
+.vb-wave.on i:nth-child(4){animation-delay:.24s;}
+.vb-wave.on i:nth-child(5){animation-delay:.32s;}
+.vb-wave.on i:nth-child(6){animation-delay:.4s;}
+.vb-wave.on i:nth-child(7){animation-delay:.06s;}
+.vb-wave.on i:nth-child(8){animation-delay:.14s;}
+.vb-wave.on i:nth-child(9){animation-delay:.22s;}
+.vb-wave.on i:nth-child(10){animation-delay:.3s;}
+.vb-wave.on i:nth-child(11){animation-delay:.38s;}
+.vb-wave.on i:nth-child(12){animation-delay:.46s;}
+@keyframes vbEq{from{height:18%;}to{height:100%;}}
+.vb-prog-row{display:flex;align-items:center;gap:7px;min-width:0;}
+.vb-prog{flex:1;height:6px;border-radius:999px;background:#E9E4FA;overflow:hidden;min-width:0;}
+.vb-prog-fill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#FF7A59,#E84D8A 55%,#7C5CFF);transition:width .2s linear;}
+.vb-time{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#6B6988;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.vb-line{width:100%;min-height:44px;border-radius:14px;border:1.5px solid #E4DFFA;background:#fff;color:#3E3468;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.45;text-align:left;padding:9px 11px;cursor:pointer;display:block;word-break:keep-all;overflow-wrap:anywhere;}
+.vb-line:active{background:#F7F5FF;}
+.vb-line .vb-quote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vb-line.open .vb-quote{-webkit-line-clamp:unset;display:inline;overflow:visible;}
+.vb-line .vb-more{display:inline-block;margin-left:4px;font-weight:900;color:#7C5CFF;white-space:nowrap;}
+.vb-line .vb-more .mo-close{display:none;}
+.vb-line.open .vb-more .mo-open{display:none;}
+.vb-line.open .vb-more .mo-close{display:inline;}
+.vb-blind-row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;min-width:0;}
+.vb-blind-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;line-height:1.2;color:#4A3BB5;background:#EFEBFF;border:1.5px solid #DDD4FB;border-radius:999px;padding:6px 10px;white-space:nowrap;}
+.vb-blind-badge.opened{color:#0B6B54;background:#E7FBF3;border-color:#BDEBDC;}
+.vb-reveal-btn{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px dashed #C9B8F5;background:#fff;color:#5340BD;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:transform .12s ease,background .2s ease;}
+.vb-reveal-btn:active{transform:scale(.96);background:#F3EEFF;}
+.vb-hostcard{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:10px 11px;border-radius:16px;border:1.5px solid #BDEBDC;background:linear-gradient(150deg,#F2FDF9 0%,#F3F0FF 100%);animation:shopSwap .22s ease both;}
+.vb-hostava{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#FFE3EC 0%,#E6E0FF 100%);box-shadow:0 4px 12px rgba(124,92,255,.16);}
+.vb-hostbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.vb-hostname{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13.5px;font-weight:900;color:#1F1A3D;line-height:1.25;}
+.vb-hostintro{margin:0;font-size:12px;font-weight:700;color:#3E3468;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+
+/* 미션톡 블라인드 진행 바 */
+.chat-blind{flex:0 0 auto;margin:0 0 8px;padding:9px 11px;border-radius:16px;border:1.5px solid #DDD4FB;background:linear-gradient(150deg,#F7F5FF 0%,#FFF4FA 100%);display:flex;flex-direction:column;gap:7px;min-width:0;}
+.chat-blind.opened{border-color:#BDEBDC;background:linear-gradient(150deg,#F2FDF9 0%,#F3F0FF 100%);}
+.chat-blind-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;min-width:0;}
+.chat-blind-bar{height:6px;border-radius:999px;background:#E9E4FA;overflow:hidden;}
+.chat-blind-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7C5CFF,#E84D8A);}
+.chat-blind-hint{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;word-break:keep-all;}
+
 @media (min-width:600px){
   html[data-wide] .topbar{padding-top:16px;}
   html[data-wide] .app{padding-top:4px;}
@@ -764,6 +835,7 @@ input[type="time"].inp{display:block;}
     <!-- ===== 탭 1: 실시간 번개 ===== -->
     <section id="pane-quick" class="pane" role="tabpanel" aria-label="실시간 번개">
       <div class="hero">
+        <div class="hero-kill"><span class="hk-dot" aria-hidden="true"></span>🎙️ 얼굴 대신 10초 목소리·텐션 매칭</div>
         <h1>오늘 이 시간,<br>딱 맞는 <span class="hl">번개</span>만 ⚡</h1>
         <p>30분~2시간, 부담 없이 지금 모집 중인 동네 미션</p>
       </div>
@@ -1401,6 +1473,42 @@ var MIX = [
    ice:'오늘 하루 중 제일 예쁜 하늘은 몇 시쯤이었어요?'}
 ];
 
+/* ---------------- 🎙️ 목소리·텐션 블라인드 데이터 ---------------- */
+var BLIND_NEED = 5; /* 미션톡 대화 5마디를 채우면 방장 프로필이 열린다 */
+var VOICE_CLIPS = {
+  q1:{file:'assets/voice_q1.mp3', sec:8, title:'뚝섬 슬로우 러닝', text:'안녕하세요! 오늘 뚝섬에서 천천히 30분만 같이 뛰실 분~ 기록 욕심 없이 수다 반 러닝 반으로 편하게 해요!'},
+  q2:{file:'assets/voice_q2.mp3', sec:8, title:'성수 삼겹살 1시간 반', text:'퇴근하고 삼겹살에 된장찌개 딱 1시간 반 먹고 쿨하게 헤어질 분들 모여주세요! 어색함 없이 재밌게 먹어요~'},
+  q3:{file:'assets/voice_q3.mp3', sec:8, title:'연남 카공 2시간', text:'노트북 들고 와서 각자 할 일 집중하고, 쉬는 시간에만 커피 한 모금 하면서 인사 나눠요. 편한 분위기예요!'},
+  q4:{file:'assets/voice_q4.mp3', sec:7, title:'한남 전시+드립커피', text:'전시 편하게 둘러보고 근처 드립커피 마시면서 감상 한두 마디 나눠요. 사진도 서로 찍어드려요!'},
+  m1:{file:'assets/voice_m1.mp3', sec:7, title:'성수 보드게임 믹스', text:'보드게임 못 해도 진짜 괜찮아요! 룰 설명 제가 다 해드리고, 웃다가 시간 다 가게 재밌게 놀아요~'},
+  m2:{file:'assets/voice_m2.mp3', sec:9, title:'한강 피크닉 믹스', text:'주말 오후에 돗자리 펴고 사진도 찍고 가볍게 수다 떨 분들 환영해요! 질문 카드 있어서 어색할 틈 없을 거예요.'}
+};
+/* 카테고리별 목소리 클립 매핑 — 직접 만든 미션도 카테고리·모드에 맞는 목소리로 연결 */
+var CAT_VOICE = {
+  run:'q1', food:'q2', cafe:'q3', expo:'q4', '영화':'m1', '보드게임':'m1', '한잔':'q2', '스터디':'q3',
+  '드라이브':'m2', '반려동물':'m2', '게임':'m1', '쇼핑':'q3', '음악':'m1', '사진':'q4', '피크닉':'m2', '기타':'q4'
+};
+/* 시드 미션별 텐션·클립·공개 프로필 한 줄 소개 */
+var TENSION_PROFILES = {
+  q1:{clip:'q1',  pct:90,  tag:'쿨해산러',     intro:'슬로우 러닝 좋아하는 지민이에요. 기록 없이 수다 반 러닝 반으로 편하게 뛰어요 🏃‍♀️'},
+  q2:{clip:'q2',  pct:95,  tag:'소맥파',       intro:'고기 굽는 타이밍 자신 있는 현우예요. 1시간 반 딱 먹고 쿨하게 해산해요 🥓'},
+  q3:{clip:'q3',  pct:60,  tag:'잔잔힐링',     intro:'조용한 카공 좋아하는 수아예요. 각자 집중하고 끝나면 커피 한 모금 하며 인사해요 ☕'},
+  q4:{clip:'q4',  pct:70,  tag:'감성카페러',   intro:'전시랑 드립커피를 좋아하는 도윤이에요. 천천히 보고 감상 한두 마디 나눠요 🎨'},
+  q5:{clip:'q1',  pct:85,  tag:'야경수집가',   intro:'잠실 야경 러닝을 좋아하는 유나예요. 3km 천천히 뛰고 붕어빵 먹고 해산해요 🌙'},
+  q6:{clip:'q3',  pct:80,  tag:'퇴근후수다',   intro:'퇴근길에 커피 한 잔 하는 민재예요. 30분만 수다 떨고 쿨하게 해산해요 ☕'},
+  m1:{clip:'m1',  pct:120, tag:'웃음보장',     intro:'보드게임 룰 설명은 제가 다 해드려요! 웃다가 시간 가는 재원이에요 🎲'},
+  m2:{clip:'m2',  pct:100, tag:'폴라로이드감성', intro:'돗자리랑 폴라로이드 챙겨 오는 서준이에요. 한강 피크닉 같이 즐겨요 🧺'},
+  m3:{clip:'q3',  pct:70,  tag:'브런치감성',   intro:'연남 브런치 맛집을 아는 유진이에요. 억지 질문 없이 자연스럽게 대화해요 🥐'},
+  m4:{clip:'m1',  pct:120, tag:'방탈출팀워크', intro:'방탈출 초보도 환영하는 건우예요. 힌트 요정 vs 열쇠꾼 같이 즐겨요 🔓'},
+  m5:{clip:'q4',  pct:80,  tag:'야경감성',     intro:'잠실 루프탑 야경을 좋아하는 채린이에요. 무알코올 칵테일 한 잔 하며 수다 떨어요 🌃'}
+};
+var CAT_TENSION = {
+  run:{pct:90, tag:'쿨해산러'}, food:{pct:95, tag:'맛집탐험'}, cafe:{pct:75, tag:'카공러'}, expo:{pct:70, tag:'감성카페러'},
+  '영화':{pct:110, tag:'유머코드'}, '보드게임':{pct:120, tag:'웃음보장'}, '한잔':{pct:100, tag:'2차까지파'}, '스터디':{pct:60, tag:'잔잔힐링'},
+  '드라이브':{pct:95, tag:'분위기우선'}, '반려동물':{pct:100, tag:'힐링러'}, '게임':{pct:115, tag:'게임캐리'}, '쇼핑':{pct:100, tag:'팝업헌터'},
+  '음악':{pct:110, tag:'고음장인'}, '사진':{pct:85, tag:'포토제닉'}, '피크닉':{pct:100, tag:'한강감성'}, '기타':{pct:80, tag:'즉흥러'}
+};
+
 /* ---------------- 상태 · 저장 ---------------- */
 var state = {
   tab:'quick', fq:'all', fm:'all',
@@ -1411,7 +1519,8 @@ var state = {
   wallet:{tickets:1, deposit:0, plus:false, bolts:0}, boost:{},
   checkout:null, pendingJoin:null,
   quiz:{date:'', played:0, seen:[], traits:[], earned:0}, quizRound:null, quizView:'play',
-  loc:{region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng, mode:DEFAULT_LOC.mode, radius:DEFAULT_LOC.radius}
+  loc:{region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng, mode:DEFAULT_LOC.mode, radius:DEFAULT_LOC.radius},
+  reveal:{}, voicePlaying:null, voicePct:0, voiceLineOpen:{}
 };
 var toastTimer = null;
 
@@ -1576,6 +1685,14 @@ function loadState(){
     var eN = parseInt(qEarned, 10);
     state.quiz.earned = (isFinite(eN) && eN >= 0) ? eN : 0;
   }
+
+  /* 🎙️ 블라인드 해제 상태 복원 — reveal.<id>='1' (부팅 시 쓰기 0회) */
+  state.reveal = {};
+  keysWith('reveal.').forEach(function(id){
+    var rv = null;
+    try{ rv = localStorage.getItem('reveal.' + id); }catch(e){}
+    if(rv === '1' || rv === 'true') state.reveal[id] = true;
+  });
 }
 
 function getChat(id){
@@ -1646,6 +1763,254 @@ function hostNameOf(m){
   if(!m) return '나';
   if(m.mine) return state.nickname || '나';
   return (m.host && m.host.name) || '멤버';
+}
+
+/* ---------------- 🎙️ 목소리·텐션 블라인드 헬퍼 ---------------- */
+function tensionInfoFor(m){
+  if(!m) return {pct:90, tag:'쿨해산러'};
+  var tp = TENSION_PROFILES[m.id];
+  if(m.tension && typeof m.tension === 'object' && m.tension.tag) return {pct:Number(m.tension.pct) || 80, tag:String(m.tension.tag)};
+  if(m.tensionPct != null && m.tensionTag) return {pct:Number(m.tensionPct) || 80, tag:String(m.tensionTag)};
+  if(tp) return {pct:tp.pct, tag:tp.tag};
+  var ct = CAT_TENSION[m.cat] || (m.mode === 'mix' ? {pct:105, tag:'웃음보장'} : {pct:85, tag:'쿨해산러'});
+  return {pct:ct.pct, tag:ct.tag};
+}
+function voiceKeyFor(m){
+  if(!m) return 'q4';
+  if(m.voice && VOICE_CLIPS[m.voice]) return m.voice;
+  if(m.voiceKey && VOICE_CLIPS[m.voiceKey]) return m.voiceKey;
+  var tp = TENSION_PROFILES[m.id];
+  if(tp && VOICE_CLIPS[tp.clip]) return tp.clip;
+  if(CAT_VOICE[m.cat]) return CAT_VOICE[m.cat];
+  return (m.mode === 'mix') ? 'm2' : 'q4';
+}
+function voiceInfoFor(m){
+  var key = voiceKeyFor(m);
+  var c = VOICE_CLIPS[key] || VOICE_CLIPS.q4;
+  var t = tensionInfoFor(m);
+  var host = (m && m.host) || {};
+  var tp = (m && TENSION_PROFILES[m.id]) || null;
+  var hname;
+  if(m && m.mine) hname = state.nickname || host.name || '나';
+  else hname = host.name || '방장';
+  var intro = (tp && tp.intro) ? tp.intro : ((m && m.intro) ? m.intro : ((m && m.greet) ? m.greet : (hname + '이에요. 편하게 인사해요!')));
+  return {key:key, file:c.file, sec:c.sec, text:c.text, title:c.title, pct:t.pct, tag:t.tag, intro:intro, hostName:hname, hostEmoji:(host.emoji || '✨')};
+}
+function chatMsgCount(id){
+  var arr = getChat(id);
+  return (arr && arr.length) ? arr.length : 0;
+}
+function blindCount(id){
+  var n = chatMsgCount(id);
+  return Math.min(BLIND_NEED, n);
+}
+function isRevealed(id){ return !!(id && state.reveal[id]); }
+function formatVoiceTime(sec){
+  var s = Math.max(0, Math.round(Number(sec) || 0));
+  return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+}
+function hostCardHTML(m, info, idAttr){
+  if(!m) return '';
+  var elId = idAttr || ('vbHost_' + m.id);
+  return '<div class="vb-hostcard" id="' + esc(elId) + '">'
+    + '<span class="vb-hostava" aria-hidden="true">' + esc(info.hostEmoji) + '</span>'
+    + '<div class="vb-hostbody">'
+    + '<span class="vb-hostname">' + esc(info.hostName) + ' <span class="vb-tension">텐션 ' + info.pct + '% · #' + esc(info.tag) + '</span></span>'
+    + '<p class="vb-hostintro">' + esc(info.intro) + '</p>'
+    + '</div>'
+    + '<span class="vb-st opened">🔓 공개됨</span>'
+    + '</div>';
+}
+function voiceBlockHTML(m){
+  if(!m) return '';
+  var info = voiceInfoFor(m);
+  var open = isRevealed(m.id);
+  var cnt = blindCount(m.id);
+  var playing = (state.voicePlaying === m.id);
+  var pctPlay = playing ? Math.round(state.voicePct || 0) : 0;
+  var heights = [38, 72, 55, 90, 64, 100, 48, 80, 60, 95, 52, 70];
+  var wave = '';
+  for(var i = 0; i < heights.length; i++){ wave += '<i style="height:' + heights[i] + '%"></i>'; }
+  var lineOpen = !!state.voiceLineOpen[m.id];
+  var ava = open
+    ? '<span class="vb-ava open" aria-hidden="true"><span class="vb-ava-face" style="filter:none">' + esc(info.hostEmoji) + '</span><span class="vb-ava-lock" style="background:#0E9F7A">🔓</span></span>'
+    : '<span class="vb-ava blind" aria-hidden="true"><span class="vb-ava-face">' + esc(info.hostEmoji) + '</span><span class="vb-ava-lock">🔒</span></span>';
+  var statePill = open ? '<span class="vb-st opened">🔓 공개됨</span>' : '<span class="vb-st locked">🔒 블라인드</span>';
+  var nameTxt = open ? (esc(info.hostName) + ' 방장') : '🔒 블라인드 방장';
+  var playLabel = playing ? '⏸ 재생 중…' : ('▶ 방장 목소리 (' + info.sec + '초)');
+  return '<div class="vblind' + (open ? ' opened' : '') + '" id="vblind_' + esc(m.id) + '" data-vblind="' + esc(m.id) + '" data-clip="' + esc(info.file) + '" data-sec="' + info.sec + '">'
+    + '<div class="vb-head">' + ava
+    + '<div class="vb-who">'
+    + '<span class="vb-k">🎙️ 목소리·텐션 블라인드</span>'
+    + '<span class="vb-nameline"><span class="vb-name">' + nameTxt + '</span><span class="vb-tension">텐션 ' + info.pct + '% · #' + esc(info.tag) + '</span></span>'
+    + '</div>' + statePill + '</div>'
+    + '<div class="vb-play-row">'
+    + '<button type="button" class="vb-play' + (playing ? ' on' : '') + '" data-action="voice-play" data-id="' + esc(m.id) + '" aria-pressed="' + (playing ? 'true' : 'false') + '" aria-label="' + (playing ? '방장 목소리 정지' : '방장 목소리 재생') + '">' + playLabel + '</button>'
+    + '<div class="vb-wave' + (playing ? ' on' : '') + '" aria-hidden="true">' + wave + '</div>'
+    + '</div>'
+    + '<div class="vb-prog-row"><div class="vb-prog" id="vbProgBar_' + esc(m.id) + '" role="progressbar" aria-label="목소리 재생 진행" aria-valuemin="0" aria-valuemax="' + info.sec + '" aria-valuenow="' + Math.round(pctPlay / 100 * info.sec) + '"><i class="vb-prog-fill" id="vbProg_' + esc(m.id) + '" style="width:' + pctPlay + '%"></i></div>'
+    + '<span class="vb-time" id="vbTime_' + esc(m.id) + '">0:00 / ' + formatVoiceTime(info.sec) + '</span></div>'
+    + '<button type="button" class="vb-line' + (lineOpen ? ' open' : '') + '" data-action="voice-line" data-id="' + esc(m.id) + '" aria-expanded="' + (lineOpen ? 'true' : 'false') + '" aria-label="방장 목소리 대사 미리보기"><span class="vb-quote">🎧 "' + esc(info.text) + '"</span> <span class="vb-more"><span class="mo-open">더보기 ▾</span><span class="mo-close">접기 ▴</span></span></button>'
+    + '<div class="vb-blind-row"><span class="vb-blind-badge' + (open ? ' opened' : '') + '" id="vbBlind_' + esc(m.id) + '">' + (open ? '🔓 공개 완료!' : ('🔒 블라인드 중 · 대화 ' + cnt + ' / ' + BLIND_NEED + '마디')) + '</span>'
+    + (open ? '' : '<button type="button" class="vb-reveal-btn" data-action="reveal-now" data-id="' + esc(m.id) + '">🔓 지금 미리 열어보기 (시안 체험)</button>')
+    + '</div>'
+    + (open ? hostCardHTML(m, info) : '')
+    + '</div>';
+}
+
+/* 블라인드 해제 · 미션톡 진행 배지 */
+function chatBlindInnerHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var info = voiceInfoFor(m);
+  var open = isRevealed(id);
+  var cnt = blindCount(id);
+  var pct = Math.round(cnt / BLIND_NEED * 100);
+  if(open){
+    return '<div class="chat-blind-top"><span class="vb-blind-badge opened" id="chatBlindBadge">🔓 공개 완료! · 방장 프로필 잠금 해제</span><span class="vb-st opened">🔓 공개됨</span></div>'
+      + hostCardHTML(m, info, 'chatHostCard');
+  }
+  var remain = BLIND_NEED - cnt;
+  return '<div class="chat-blind-top"><span class="vb-blind-badge" id="chatBlindBadge">🔒 블라인드 중 · 대화 ' + cnt + ' / ' + BLIND_NEED + '마디</span><span class="vb-st locked">🔒 블라인드 중</span></div>'
+    + '<div class="chat-blind-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+    + '<p class="chat-blind-hint">대화 ' + BLIND_NEED + '마디를 채우면 방장 프로필이 열려요 · 지금 ' + remain + '마디 남음</p>'
+    + '<button type="button" class="vb-reveal-btn" data-action="reveal-now" data-id="' + esc(id) + '">🔓 지금 미리 열어보기 (시안 체험)</button>';
+}
+function chatBlindHTML(id){
+  return '<div class="chat-blind' + (isRevealed(id) ? ' opened' : '') + '" id="chatBlind">' + chatBlindInnerHTML(id) + '</div>';
+}
+function refreshChatBlindBar(id){
+  if(state.sheet !== 'chat' || state.sheetId !== id) return;
+  var el = $('chatBlind');
+  if(!el) return;
+  el.innerHTML = chatBlindInnerHTML(id);
+  if(el.classList) el.classList.toggle('opened', isRevealed(id));
+}
+function unlockReveal(id, auto, opts){
+  if(!id || !findMission(id) || isRevealed(id)) return false;
+  opts = opts || {};
+  state.reveal[id] = true;
+  try{ localStorage.setItem('reveal.' + id, '1'); }catch(e){}
+  renderQuickList();
+  renderMixList();
+  renderJoinList();
+  if(state.sheet === 'chat' && state.sheetId === id){
+    if(opts.fullSheet){ renderSheet(); renderThread(); }
+    else { refreshChatBlindBar(id); renderThread(); }
+  }
+  showToast(auto ? ('🎉 대화 ' + BLIND_NEED + '마디 달성! 방장 프로필 공개 🔓') : '🔓 방장 프로필을 미리 열어봤어요 (시안 체험)');
+  return true;
+}
+function maybeAutoReveal(id, opts){
+  if(isRevealed(id)) return false;
+  if(chatMsgCount(id) >= BLIND_NEED) return unlockReveal(id, true, opts);
+  return false;
+}
+
+/* ---------------- 🎙️ 목소리 재생 (단일 Audio 공유 · 차단 시 시뮬레이션 진행바) ---------------- */
+var sharedAudio = null;
+var sharedAudioFile = null;
+var voiceTimer = null;
+var voiceSimMode = false;
+function getSharedAudio(){
+  if(sharedAudio) return sharedAudio;
+  try{
+    if(typeof Audio !== 'undefined' && Audio){ sharedAudio = new Audio(); }
+    else if(typeof window !== 'undefined' && window && typeof window.Audio === 'function'){ sharedAudio = new window.Audio(); }
+  }catch(e){ sharedAudio = null; }
+  return sharedAudio;
+}
+function stopVoiceTimer(){
+  if(voiceTimer != null){
+    try{ clearInterval(voiceTimer); }catch(e){}
+    voiceTimer = null;
+  }
+}
+function paintVoiceProgress(id, pct, curSec, totalSec){
+  var fill = document.getElementById('vbProg_' + id);
+  if(fill && fill.style) fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  var tm = document.getElementById('vbTime_' + id);
+  if(tm) tm.textContent = formatVoiceTime(curSec) + ' / ' + formatVoiceTime(totalSec);
+  var bar = document.getElementById('vbProgBar_' + id);
+  if(bar && bar.setAttribute) bar.setAttribute('aria-valuenow', String(Math.round(Math.max(0, Math.min(100, pct)) / 100 * (Number(totalSec) || 0))));
+}
+function finishVoice(id){
+  stopVoiceTimer();
+  if(state.voicePlaying !== id) return;
+  state.voicePlaying = null;
+  state.voicePct = 0;
+  renderQuickList();
+  renderMixList();
+}
+function startVoiceSim(id, info){
+  voiceSimMode = true;
+  var total = Number(info.sec) || 8;
+  var started = Date.now();
+  state.voicePct = 0;
+  stopVoiceTimer();
+  var tick = function(){
+    if(state.voicePlaying !== id){ stopVoiceTimer(); return; }
+    var elapsed = (Date.now() - started) / 1000;
+    var pct = Math.min(100, (elapsed / total) * 100);
+    state.voicePct = pct;
+    paintVoiceProgress(id, pct, Math.min(total, elapsed), total);
+    if(elapsed >= total) finishVoice(id);
+  };
+  try{ voiceTimer = setInterval(tick, 120); }catch(e){ voiceTimer = null; }
+}
+function toggleVoice(id){
+  var m = findMission(id);
+  if(!m) return false;
+  var info = voiceInfoFor(m);
+  if(state.voicePlaying === id){
+    stopVoiceTimer();
+    try{ if(sharedAudio) sharedAudio.pause(); }catch(e){}
+    state.voicePlaying = null;
+    state.voicePct = 0;
+    renderQuickList();
+    renderMixList();
+    return true;
+  }
+  if(state.voicePlaying && state.voicePlaying !== id){
+    stopVoiceTimer();
+    try{ if(sharedAudio) sharedAudio.pause(); }catch(e){}
+  }
+  state.voicePlaying = id;
+  state.voicePct = 0;
+  voiceSimMode = false;
+  renderQuickList();
+  renderMixList();
+  var au = getSharedAudio();
+  if(!au){ startVoiceSim(id, info); return true; }
+  try{
+    au.pause();
+    if(sharedAudioFile !== info.file){
+      au.src = info.file;
+      sharedAudioFile = info.file;
+    }
+    try{ au.currentTime = 0; }catch(e){}
+    au.onended = function(){ if(state.voicePlaying === id) finishVoice(id); };
+    au.ontimeupdate = function(){
+      if(state.voicePlaying !== id) return;
+      var dur = (au.duration && isFinite(au.duration) && au.duration > 0) ? au.duration : info.sec;
+      var pct = Math.min(100, (au.currentTime / dur) * 100);
+      state.voicePct = pct;
+      paintVoiceProgress(id, pct, au.currentTime, dur);
+    };
+    au.onerror = function(){ if(state.voicePlaying === id && !voiceSimMode) startVoiceSim(id, info); };
+    var pr = au.play();
+    if(pr && typeof pr.then === 'function'){
+      pr.then(function(){}, function(){ if(state.voicePlaying === id) startVoiceSim(id, info); });
+    }
+  }catch(e){ startVoiceSim(id, info); }
+  return true;
+}
+function toggleVoiceLine(id){
+  if(!id) return false;
+  state.voiceLineOpen[id] = !state.voiceLineOpen[id];
+  renderQuickList();
+  renderMixList();
+  return true;
 }
 
 /* ---------------- 지갑 · 스토어 헬퍼 ---------------- */
@@ -1917,6 +2282,7 @@ function quickCardHTML(m){
     + '</div>'
     + '<h3 class="m-title">' + esc(m.title) + '</h3>'
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
+    + voiceBlockHTML(m)
     + '<div class="party"><span class="party-t"><b>' + filled + '/' + m.cap + '명</b> · AI 성향 ' + m.score + '%</span><span class="seats" aria-hidden="true">' + seats + '</span></div>'
     + '<div class="vibes q">' + vibes + '</div>'
     + btn
@@ -1972,6 +2338,7 @@ function mixCardHTML(m){
     + '</div>'
     + '<h3 class="m-title">' + esc(m.title) + '</h3>'
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
+    + voiceBlockHTML(m)
     + '<div class="balance">'
     + '<div class="bal-head"><span class="bal-txt">' + balTxt + '</span><span class="age">' + esc(m.age) + '</span></div>'
     + '<div class="bal-bar" aria-hidden="true">' + segs + '</div>'
@@ -2617,6 +2984,7 @@ function chatSheetHTML(id){
     + '<div class="chat-head-txt"><p class="k">💬 미션톡</p><h3>' + esc(m.title) + '</h3><p class="boom-line">💥 방 자동 폭파 · 모임 종료 2시간 후 자동 닫힘</p></div>'
     + '<button type="button" class="icon-btn" data-action="close-sheet" aria-label="미션톡 닫기">✕</button>'
     + '</div>'
+    + chatBlindHTML(id)
     + '<div id="chatThread" class="thread" aria-live="polite"></div>'
     + '<div class="qchips" aria-label="빠른 답장">' + chips + '</div>'
     + '<form id="chatForm" class="chat-form" autocomplete="off">'
@@ -3034,6 +3402,7 @@ function renderSheet(){
   } else if(state.sheet === 'chat'){
     wrap.hidden = false;
     wrap.innerHTML = chatSheetHTML(state.sheetId);
+    refreshChatBlindBar(state.sheetId);
   } else if(state.sheet === 'loc'){
     wrap.hidden = false;
     wrap.innerHTML = locSheetHTML();
@@ -3184,6 +3553,11 @@ function scheduleReply(id, m, userText){
     var who = (arr.length % 2 === 1) ? m.host : m.member;
     arr.push({who:'other', name:(who && who.name) || '멤버', emoji:(who && who.emoji) || '🙂', text:text, t:Date.now()});
     saveChat(id, arr);
+    if(!maybeAutoReveal(id, {fullSheet:false})){
+      refreshChatBlindBar(id);
+      renderQuickList();
+      renderMixList();
+    }
     if(state.sheet === 'chat' && state.sheetId === id) renderThread();
   }, 1100);
 }
@@ -3198,7 +3572,13 @@ function sendMessage(text){
   var arr = getChat(id);
   arr.push({who:'me', text:text, t:Date.now()});
   saveChat(id, arr);
-  renderThread();
+  if(!maybeAutoReveal(id, {fullSheet:true})){
+    refreshChatBlindBar(id);
+    renderQuickList();
+    renderMixList();
+    renderJoinList();
+  }
+  if(state.sheet === 'chat' && state.sheetId === id) renderThread();
   scheduleReply(id, m, text);
   return true;
 }
@@ -3301,6 +3681,9 @@ document.addEventListener('click', function(e){
   else if(act === 'filter-mix'){ setFilterMix(t.getAttribute('data-val')); }
   else if(act === 'join'){ onJoin(t.getAttribute('data-id')); }
   else if(act === 'open-chat'){ openChat(t.getAttribute('data-id')); }
+  else if(act === 'voice-play'){ toggleVoice(t.getAttribute('data-id')); }
+  else if(act === 'voice-line'){ toggleVoiceLine(t.getAttribute('data-id')); }
+  else if(act === 'reveal-now'){ unlockReveal(t.getAttribute('data-id'), false, {fullSheet:true}); }
   else if(act === 'close-sheet'){ closeSheet(); }
   else if(act === 'quick-reply'){
     if(sendMessage(t.getAttribute('data-text'))){

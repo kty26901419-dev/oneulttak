@@ -3,14 +3,20 @@
  * 캐시에 없으면 네트워크에서 받아옵니다. 앱을 수정해 배포할 때는
  * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v5).
  */
-const CACHE_NAME = 'oneulttak-pwa-v4';
+const CACHE_NAME = 'oneulttak-pwa-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './assets/voice_q1.mp3',
+  './assets/voice_q2.mp3',
+  './assets/voice_q3.mp3',
+  './assets/voice_q4.mp3',
+  './assets/voice_m1.mp3',
+  './assets/voice_m2.mp3'
 ];
 /* 새 버전 설치 중 미리 받을 때는 HTTP 캐시(max-age=600)보다 네트워크를 우선해 최신 파일을 받는다 */
 const PRECACHE_REQUESTS = PRECACHE_URLS.map(function (url) {
