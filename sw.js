@@ -1,9 +1,9 @@
 /* 오늘딱 · 동네 미션 매칭 Service Worker
  * 정적 자산을 미리 캐시하고, 캐시 우선(cache-first)으로 응답한 뒤
  * 캐시에 없으면 네트워크에서 받아옵니다. 앱을 수정해 배포할 때는
- * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v4).
+ * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v5).
  */
-const CACHE_NAME = 'oneulttak-pwa-v3';
+const CACHE_NAME = 'oneulttak-pwa-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -12,11 +12,15 @@ const PRECACHE_URLS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
 ];
+/* 새 버전 설치 중 미리 받을 때는 HTTP 캐시(max-age=600)보다 네트워크를 우선해 최신 파일을 받는다 */
+const PRECACHE_REQUESTS = PRECACHE_URLS.map(function (url) {
+  return new Request(url, { cache: 'reload' });
+});
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE_URLS); })
+      .then(function (cache) { return cache.addAll(PRECACHE_REQUESTS); })
       .then(function () { return self.skipWaiting(); })
   );
 });
