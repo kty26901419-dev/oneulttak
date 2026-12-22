@@ -1,0 +1,3224 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FF6B7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="오늘딱">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>오늘딱 · 동네 미션 매칭</title>
+<style>
+/* 이 페이지는 무엇일 수 있었나:
+   1) 여름 한낮의 동네 벽보 — 파스텔 하늘·복숭아빛 포스터, 모서리마다 마스킹테이프
+   2) 축제 부스의 번개 티켓 — 형광 코랄·로즈·라벤더 리본과 도장
+   3) 햇살 드는 편의점 음료 진열대 — 유리문 너머 알록달록한 라벨들
+   고른 것: 1)과 2)를 섞어 '햇살 드는 번개 티켓'으로. 바탕은 #F8FAFF → #FFF6FA → #F1FFF9 사이로
+   하늘·복숭아·민트 빛이 번지는 화이트 데이, 카드는 순백에 부드러운 그림자.
+   번개는 코랄-오렌지(#FF5C5C / #FF7A59), 믹스는 로즈-라벤더(#E84D8A / #7C5CFF)를 장식·발광에 쓰고,
+   글자가 올라가는 버튼은 같은 색을 한 단계 깊게 해 대비 4.5:1을 지킨다. 제목은 둥근 Jua, 본문은 Pretendard.
+   화사함이 이 페이지의 얼굴이라 라이트 톤 고정(color-scheme: light only). */
+:root{
+  --ground:#F8FAFF;
+  --card:#FFFFFF;
+  --ink:#1F1A3D;
+  --ink-2:#4A4668;
+  --ink-3:#6B6988;
+  --line:rgba(90,100,180,.14);
+  --hot-a:#FF5C5C;
+  --hot-b:#FF7A59;
+  --mix-a:#E84D8A;
+  --mix-b:#7C5CFF;
+  --grad-hot:linear-gradient(135deg,#CE3450 0%,#D1463B 100%);
+  --grad-mix:linear-gradient(135deg,#C8327E 0%,#6B4AEE 100%);
+  --grad-brand:linear-gradient(135deg,#CE3450 0%,#C8327E 48%,#6B4AEE 100%);
+  --shadow:0 12px 30px rgba(110,110,220,.10), 0 2px 8px rgba(110,110,220,.05);
+  --font:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --disp:Jua,Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;overflow-x:clip;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(520px 380px at 8% -4%, #DCEBFF 0%, rgba(220,235,255,0) 66%),
+    radial-gradient(480px 400px at 102% 6%, #FFE3F0 0%, rgba(255,227,240,0) 66%),
+    radial-gradient(560px 440px at 50% 106%, #D9FAEE 0%, rgba(217,250,238,0) 66%),
+    linear-gradient(170deg, #F8FAFF 0%, #FFF6FA 55%, #F1FFFA 100%);
+  background-attachment:fixed;
+}
+[hidden]{display:none !important;}
+button{font-family:inherit;}
+input,select{font-family:inherit;}
+:focus-visible{outline:3px solid rgba(124,92,255,.55);outline-offset:2px;}
+
+.app{position:relative;max-width:480px;margin:0 auto;padding-bottom:calc(30px + env(safe-area-inset-bottom));}
+
+/* ---------- 상단 브랜드 ---------- */
+button,a,select,input{touch-action:manipulation;}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 8px;
+  background:linear-gradient(180deg, rgba(250,251,255,.95) 0%, rgba(250,251,255,.80) 72%, rgba(250,251,255,0) 100%);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;}
+.logo{
+  width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#FF7A59 0%,#E84D8A 55%,#7C5CFF 100%);
+  box-shadow:0 6px 16px rgba(232,77,138,.30);
+}
+.logo svg{width:21px;height:21px;display:block;}
+.brand-name{font-family:var(--disp);font-size:26px;line-height:1;color:#1F1A3D;letter-spacing:-.01em;}
+.brand-tag{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.01em;margin-top:3px;}
+.top-chips{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0;}
+.me-chip{display:inline-block;vertical-align:middle;max-width:168px;min-height:44px;line-height:41px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;font-size:11.5px;font-weight:800;color:#5340BD;background:#fff;border:1.5px solid #E4DDFB;border-radius:999px;padding:0 12px;box-shadow:0 4px 12px rgba(124,92,255,.10);cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .2s ease, background .2s ease;}
+.me-chip:active{transform:scale(.96);}
+.me-chip.unset{border-style:dashed;border-color:#B9A7F5;background:#FBFAFF;box-shadow:0 4px 12px rgba(124,92,255,.14);}
+.live-chip{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  font-size:11.5px;font-weight:800;color:#B62D6B;background:#fff;
+  border:1.5px solid #FFD6E7;border-radius:999px;padding:6px 10px;
+  box-shadow:0 4px 12px rgba(232,77,138,.10);white-space:nowrap;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--hot-a);box-shadow:0 0 0 3px rgba(255,92,92,.18);animation:pulse 1.8s infinite;}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,92,92,.05);}}
+
+/* ---------- 본문 ---------- */
+main{padding:4px 16px 6px;}
+.pane{min-width:0;}
+.hero{padding:8px 2px 12px;}
+.hero h1{font-family:var(--disp);font-size:28px;line-height:1.24;margin:0;letter-spacing:-.01em;color:#1F1A3D;word-break:keep-all;}
+.hero p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);font-weight:600;word-break:keep-all;}
+.hero .hl{background:linear-gradient(transparent 60%, #FFD9C9 60%);padding:0 3px;border-radius:5px;}
+.hero.mix .hl{background:linear-gradient(transparent 60%, #F0D2FF 60%);}
+.hero.room .hl{background:linear-gradient(transparent 60%, #D6F7EA 60%);}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 2px 10px;}
+.sec-head h2{font-family:var(--disp);font-size:20px;line-height:1.2;margin:0;color:#1F1A3D;}
+.count-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:800;color:#fff;background:#251D49;padding:5px 11px;border-radius:999px;white-space:nowrap;}
+
+/* ---------- 필터 칩 ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;}
+.filters::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(110,110,220,.05);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.chip:active{transform:scale(.96);}
+.chip[aria-pressed="true"]{color:#fff;border-color:transparent;}
+#quickFilters .chip[aria-pressed="true"]{background:var(--grad-hot);box-shadow:0 8px 18px rgba(206,52,80,.30);}
+#mixFilters .chip[aria-pressed="true"]{background:var(--grad-mix);box-shadow:0 8px 18px rgba(200,50,126,.28);}
+
+/* ---------- 카드 공통 ---------- */
+.list{display:flex;flex-direction:column;gap:14px;}
+.card{
+  background:#fff;border-radius:26px;padding:18px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.95);
+  position:relative;
+}
+.q-card{
+  background:
+    radial-gradient(130px 100px at 100% 0%, rgba(255,122,89,.13), rgba(255,122,89,0) 72%),
+    linear-gradient(160deg,#FFFFFF 0%, #FFFFFF 62%, #FFF5EF 100%);
+}
+.mix-card{
+  background:
+    radial-gradient(130px 100px at 100% 0%, rgba(232,77,138,.12), rgba(232,77,138,0) 72%),
+    linear-gradient(160deg,#FFFFFF 0%, #FFFFFF 62%, #F8F2FF 100%);
+}
+.m-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.pill{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;}
+.pill.hot{background:#FFE9E4;color:#B8422B;}
+.pill.mine{background:#251D49;color:#fff;}
+.pill.cat{background:#F2F4FF;color:#4F4D86;}
+.pill.urgent{background:#FFF1D6;color:#8F5400;}
+.pill.host{background:#F3EEFF;color:#5A43C8;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.fmt{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:900;color:#fff;letter-spacing:.02em;line-height:1;}
+.fmt.f22{background:var(--grad-mix);}
+.fmt.f33{background:linear-gradient(135deg,#5F45D8 0%,#3F63E8 100%);}
+
+.m-title{font-size:17.5px;line-height:1.36;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:#1F1A3D;word-break:keep-all;overflow-wrap:anywhere;}
+.m-when{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600;color:var(--ink-2);}
+.m-when span{display:inline-flex;align-items:center;gap:4px;}
+
+.party{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F6F7FD;border-radius:16px;padding:10px 12px;margin-bottom:12px;}
+.party-t{font-size:13px;font-weight:700;color:var(--ink-2);}
+.party-t b{font-weight:900;color:#1F1A3D;font-size:14px;}
+.seats{display:flex;gap:4px;flex:0 0 auto;}
+.seats i{width:12px;height:12px;border-radius:50%;background:#E4E6F5;display:block;}
+.seats i.on{background:linear-gradient(135deg,#FF7A59,#CE3450);}
+
+.vibes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.vibes span{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;line-height:1.2;}
+.vibes.q span{background:#FFF2ED;color:#B8422B;}
+.vibes.m span{background:#F3EEFF;color:#5A43C8;}
+
+/* 믹스 카드 밸런스 바 */
+.balance{background:#F7F3FF;border-radius:18px;padding:12px 13px;margin-bottom:12px;}
+.bal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap;}
+.bal-txt{font-size:13.5px;font-weight:700;color:#3E2F7A;}
+.bal-txt b{font-weight:900;}
+.bal-left{font-weight:800;color:#6B3FD0;font-size:12.5px;}
+.age{font-size:11.5px;font-weight:800;color:#5A43C8;background:#fff;border-radius:999px;padding:4px 9px;white-space:nowrap;}
+.bal-bar{display:flex;gap:4px;height:12px;}
+.bal-bar i{flex:1;border-radius:999px;background:#E6E0F8;display:block;}
+.bal-bar i.s-m{background:linear-gradient(90deg,#5B8DEF,#6C7CFF);}
+.bal-bar i.s-f{background:linear-gradient(90deg,#FF6B9E,#E84D8A);}
+.bal-bar i.s-me{background:linear-gradient(90deg,#7C5CFF,#4B6BF5);}
+
+.mix-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;}
+.ice-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#6A3FC4;background:#F1EBFF;border-radius:999px;padding:6px 11px;white-space:nowrap;}
+.chem{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#FFF0F6;border-radius:999px;padding:6px 11px;margin-left:auto;white-space:nowrap;}
+.chem b{font-weight:900;color:#A62B78;font-size:13px;}
+.chem2{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink-2);background:#F3F4FA;border-radius:999px;padding:6px 11px;white-space:nowrap;}
+.chem2 b{font-weight:900;color:#1F1A3D;}
+
+/* ---------- CTA ---------- */
+.cta{
+  width:100%;min-height:48px;border:0;border-radius:999px;color:#fff;
+  font-weight:800;font-size:15.5px;letter-spacing:-.01em;cursor:pointer;padding:0 16px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s ease, box-shadow .2s ease;
+}
+.cta small{font-size:11px;font-weight:700;opacity:.9;}
+.cta:active{transform:scale(.98);}
+.cta.hot{background:var(--grad-hot);box-shadow:0 10px 22px rgba(206,52,80,.30);}
+.cta.rose{background:var(--grad-mix);box-shadow:0 10px 22px rgba(200,50,126,.26);}
+.cta.brand{background:var(--grad-brand);box-shadow:0 10px 22px rgba(200,50,126,.24);}
+.cta.joined{background:#FFF1F3;color:#C22F42;border:1.5px solid #FFC5CC;box-shadow:none;}
+.cta.joined-rose{background:#FBEFF8;color:#A62B78;border:1.5px solid #F0BFE0;box-shadow:none;}
+.cta.disabled{background:#EDEEF6;color:#6B6988;cursor:default;}
+.cta.small{min-height:44px;font-size:14px;width:auto;flex:1;}
+.cta.inline{width:auto;padding:0 22px;margin:0 auto;display:inline-flex;}
+
+/* 빈 상태 */
+.empty{text-align:center;padding:30px 20px 26px;background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1.5px dashed #DDE1F7;}
+.empty .em{font-size:40px;line-height:1;margin-bottom:10px;}
+.empty h3{font-family:var(--disp);font-size:19px;margin:0 0 6px;color:#1F1A3D;}
+.empty p{margin:0 0 16px;font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.55;}
+
+/* 내 참여 미션 카드 */
+.joined-card{padding:16px;}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.boom-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#8F5400;background:#FFF3DC;border-radius:999px;padding:5px 10px;white-space:nowrap;}
+.j-title{font-size:16px;font-weight:800;margin:0 0 6px;line-height:1.36;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}
+.boom-note{font-size:12px;font-weight:700;color:#7D5E24;background:#FFF7E6;border-radius:12px;padding:8px 10px;margin:0 0 12px;line-height:1.4;}
+.j-actions{display:flex;gap:8px;align-items:center;}
+.ghost{min-height:44px;padding:0 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:13.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;}
+.ghost.full{width:100%;}
+.ghost.danger{color:#C22F42;border-color:#FFC5CC;background:#FFF5F6;}
+
+/* ---------- 만들기 폼 ---------- */
+.form-card{margin-top:0;padding:18px;}
+.form-grid{display:flex;flex-direction:column;gap:13px;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field label,.field .fl{font-size:12.5px;font-weight:800;color:var(--ink-2);}
+.inp{
+  width:100%;min-width:0;min-height:46px;border-radius:14px;border:1.5px solid #E3E6F5;background:#F8F9FE;
+  padding:0 13px;font-size:16px;font-weight:600;color:#1F1A3D;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.inp:focus{border-color:var(--mix-a);background:#fff;box-shadow:0 0 0 3px rgba(232,77,138,.14);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.c2{grid-column:2;grid-row:1;}
+.selwrap{position:relative;min-width:0;}
+.selwrap::after{content:"▾";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;font-size:12px;}
+.selwrap .inp{padding-right:32px;}
+input[type="time"].inp{display:block;}
+.seg{display:flex;gap:4px;background:#F1F2FA;border-radius:999px;padding:4px;min-height:52px;}
+.seg button{flex:1;min-height:44px;border-radius:999px;border:0;background:transparent;font-size:13px;font-weight:800;color:var(--ink-3);cursor:pointer;white-space:nowrap;padding:0 6px;}
+.seg button[aria-pressed="true"]{background:#fff;color:#1F1A3D;box-shadow:0 4px 12px rgba(80,80,180,.16);}
+.form-err{margin:0;font-size:12.5px;font-weight:800;color:#C22F42;background:#FFF1F3;border-radius:12px;padding:9px 12px;}
+
+/* 2단계 지역 선택 */
+.loc-field{gap:8px;}
+.loc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;}
+.loc-note{font-size:11.5px;font-weight:800;color:var(--ink-3);background:#F2F4FF;border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.picked{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;color:#B62D6B;background:#fff;border:1.5px solid #FFD6E7;border-radius:999px;padding:5px 11px;box-shadow:0 4px 10px rgba(232,77,138,.08);max-width:100%;word-break:keep-all;}
+.loc-sub{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;border-radius:18px;background:linear-gradient(160deg,#F8FAFF 0%,#FFF5FB 100%);border:1.5px solid #E9ECFA;}
+.loc-chips{display:flex;flex-wrap:wrap;gap:7px;min-width:0;}
+.locchip{
+  min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #E3E6F5;background:#fff;
+  color:var(--ink-2);font-size:13.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(110,110,220,.05);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.locchip:active{transform:scale(.96);}
+.regchip{min-width:44px;padding:0 11px;}
+.regchip[aria-pressed="true"]{background:var(--grad-brand);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(200,50,126,.26);}
+.hoodchip[aria-pressed="true"]{background:var(--grad-hot);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(206,52,80,.26);}
+
+/* 16종 카테고리 칩 */
+.cat-chips{display:flex;flex-wrap:wrap;gap:7px;min-width:0;}
+.catchip{
+  min-height:44px;padding:0 11px;border-radius:999px;border:1.5px solid #E3E6F5;background:#fff;
+  color:var(--ink-2);font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(110,110,220,.05);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.catchip:active{transform:scale(.96);}
+.catchip[aria-pressed="true"]{background:var(--grad-brand);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(200,50,126,.26);}
+
+/* 선호 체크 스트립 */
+.pref-card{margin-top:16px;background:linear-gradient(160deg,#FFFFFF 0%,#FFF6FB 100%);}
+.pref-card h2{font-family:var(--disp);font-size:19px;margin:0 0 5px;color:#1F1A3D;}
+.pref-card .sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.prefchip{
+  min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #E3E6F5;background:#fff;
+  font-size:13px;font-weight:800;color:var(--ink-3);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+.prefchip .pm{font-size:12px;line-height:1;}
+.prefchip[aria-pressed="true"]{border-color:transparent;background:var(--grad-brand);color:#fff;box-shadow:0 8px 16px rgba(200,50,126,.22);}
+.prompt-link{
+  display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;
+  border:1.5px dashed #C9B8F5;color:#5A43C8;font-size:13.5px;font-weight:800;text-decoration:none;background:#FBFAFF;text-align:center;padding:0 12px;
+}
+
+/* ---------- 내 별명(닉네임) 카드 ---------- */
+.nick-card{padding:16px;margin-bottom:2px;background:radial-gradient(150px 110px at 100% 0%, rgba(124,92,255,.13), rgba(124,92,255,0) 72%),linear-gradient(160deg,#FFFFFF 0%, #FFF7FC 100%);}
+.nick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;}
+.nick-head h2{font-family:var(--disp);font-size:19px;line-height:1.2;margin:0;color:#1F1A3D;font-weight:400;}
+.nick-chip{display:inline-block;vertical-align:middle;max-width:100%;font-size:12px;font-weight:800;line-height:1.25;color:#B62D6B;background:#fff;border:1.5px solid #FFD6E7;border-radius:999px;padding:5px 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 4px 10px rgba(232,77,138,.08);}
+.nick-sub{margin:0 0 11px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all;}
+.nick-sub b{font-weight:900;color:#1F1A3D;}
+.nick-row{display:flex;gap:8px;align-items:stretch;min-width:0;}
+.nick-row .inp{flex:1;min-width:0;}
+.nick-save{flex:0 0 auto;min-height:46px;padding:0 17px;border-radius:14px;border:0;background:var(--grad-brand);color:#fff;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s ease;}
+.nick-save:active{transform:scale(.97);}
+.nick-roll{width:100%;min-height:48px;margin-top:9px;border-radius:999px;border:1.5px dashed #C9B8F5;background:#FBFAFF;color:#5340BD;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease, background .2s ease;}
+.nick-roll:active{transform:scale(.98);background:#F3EEFF;}
+.nick-msg{margin:9px 0 0;font-size:12.5px;font-weight:800;color:#0B6B54;background:#E7FBF3;border-radius:12px;padding:8px 11px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+
+/* ---------- 홈 별명 설정 스트립 (Tab1 · 별명 없을 때만) ---------- */
+.nick-strip{
+  margin:2px 0 6px;padding:13px 14px;border-radius:22px;
+  background:radial-gradient(140px 100px at 100% 0%, rgba(232,77,138,.13), rgba(232,77,138,0) 72%),linear-gradient(150deg,#FFFFFF 0%,#FFF6FB 100%);
+  border:1.5px solid #F4DDF1;box-shadow:0 10px 24px rgba(200,50,126,.10);
+  animation:nickIn .3s ease both;
+}
+@keyframes nickIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.nick-strip-t{margin:0;font-family:var(--disp);font-size:17px;line-height:1.3;color:#1F1A3D;word-break:keep-all;}
+.nick-strip-sub{margin:4px 0 11px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all;}
+.nick-strip-actions{display:flex;gap:8px;min-width:0;}
+.nick-strip-btn,.nick-strip-roll{flex:1;min-width:0;min-height:44px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;white-space:nowrap;transition:transform .12s ease, background .2s ease;}
+.nick-strip-btn{border:0;background:var(--grad-brand);color:#fff;box-shadow:0 8px 18px rgba(200,50,126,.24);}
+.nick-strip-roll{border:1.5px dashed #C9B8F5;background:#FBFAFF;color:#5340BD;}
+.nick-strip-btn:active,.nick-strip-roll:active{transform:scale(.97);}
+
+/* ---------- 내 별명 정하기 바텀시트 ---------- */
+.nick-sheet-head{padding:0 2px;flex:0 0 auto;}
+.nick-sheet-title{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.25;margin:0 0 6px;color:#1F1A3D;letter-spacing:-.01em;}
+.nick-sheet-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.nick-sheet-sub b{font-weight:900;color:#1F1A3D;}
+.nick-sheet-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;background:linear-gradient(135deg,#F6F4FF 0%,#FFF2F9 100%);border-radius:16px;padding:10px 12px;margin-bottom:12px;flex:0 0 auto;}
+.nick-sheet-preview .pl{font-size:11.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.nick-sheet-form{display:flex;flex-direction:column;min-width:0;flex:0 0 auto;}
+.nick-sheet-inp{min-height:50px;font-size:17px;font-weight:700;}
+.nick-sheet-form .nick-roll{margin-top:10px;}
+.nick-sheet-save{width:100%;min-height:48px;margin-top:9px;}
+.nick-sheet-close{flex:0 0 auto;margin-top:10px;}
+.nick-panel{overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.j-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;}
+
+/* ---------- 내 위치 · 반경 바 ---------- */
+.locbar{
+  position:relative;margin:0 0 12px;padding:10px 12px 11px;border-radius:20px;
+  background:radial-gradient(130px 90px at 100% 0%, rgba(124,92,255,.10), rgba(124,92,255,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#F7FAFF 100%);
+  border:1.5px solid #E4E9FA;box-shadow:0 8px 20px rgba(110,110,220,.08);
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+.locbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;}
+.loc-pill{
+  min-height:44px;max-width:100%;padding:0 14px;border-radius:999px;
+  border:1.5px solid #D9D2FB;background:#fff;color:#3E2F8F;
+  font-size:13px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 4px 12px rgba(124,92,255,.10);
+  transition:transform .12s ease, background .2s ease;
+}
+.loc-pill:active{transform:scale(.97);}
+.loc-pill[aria-busy="true"]{border-style:dashed;color:#5B43B8;}
+.loc-actions{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;}
+.loc-gps-btn{
+  flex:0 0 auto;min-height:44px;min-width:44px;padding:0 10px;border-radius:999px;
+  border:1.5px solid #D9D2FB;background:#fff;color:#3E2F8F;
+  font-size:16px;font-weight:800;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(124,92,255,.10);
+  transition:transform .12s ease, background .2s ease;
+}
+.loc-gps-btn:active{transform:scale(.96);}
+.loc-gps-btn[aria-busy="true"]{border-style:dashed;background:#F6F4FF;}
+.loc-sum{font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap;}
+.rad-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.radchip{
+  flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;
+  border:1.5px solid #E3E6F5;background:#fff;color:var(--ink-2);
+  font-size:13px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(110,110,220,.05);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.radchip:active{transform:scale(.96);}
+.radchip[aria-pressed="true"]{background:var(--grad-brand);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(160,50,150,.26);}
+.m-when .dist-badge{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;color:#B8422B;background:#FFF2ED;white-space:nowrap;}
+.mix-card .dist-badge{color:#A62B78;background:#FFF0F6;}
+.empty-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+.empty-actions .cta{width:100%;}
+
+/* ---------- 내 위치 & 반경 설정 바텀시트 ---------- */
+.loc-sheet-head{padding:0 2px;flex:0 0 auto;}
+.loc-sheet-title{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.25;margin:0 0 6px;color:#1F1A3D;letter-spacing:-.01em;}
+.loc-sheet-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.loc-sheet-sub b{font-weight:900;color:#1F1A3D;}
+.loc-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:12px;padding:2px 2px 4px;}
+.loc-now{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;background:linear-gradient(135deg,#F6F4FF 0%,#FFF2F9 100%);border-radius:16px;padding:10px 12px;}
+.loc-now .pl{font-size:11.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.gps-btn{width:100%;}
+.loc-msg{margin:0;font-size:12.5px;font-weight:800;border-radius:12px;padding:9px 12px;line-height:1.45;word-break:keep-all;}
+.loc-msg.ok{color:#0B6B54;background:#E7FBF3;}
+.loc-msg.err{color:#8F5400;background:#FFF4DE;}
+.auto-gps-status{margin:0;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.45;word-break:keep-all;padding:0 2px;}
+.loc-sec{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.loc-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;}
+.loc-sheet-close{flex:0 0 auto;margin-top:10px;}
+
+/* ---------- 상단 탭 스위처 ---------- */
+.tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;padding:4px;
+  border-radius:999px;background:rgba(236,238,252,.92);border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 4px 14px rgba(100,100,200,.08);
+}
+.tab{
+  min-height:44px;border-radius:999px;border:0;background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12.5px;font-weight:800;color:var(--ink-2);padding:0 4px;white-space:nowrap;
+  transition:transform .12s ease, background .2s ease;
+}
+.tab .tic{font-size:15px;line-height:1;}
+.tab:active{transform:scale(.96);}
+.tab[aria-selected="true"]{color:#fff;background:var(--grad-brand);box-shadow:0 6px 14px rgba(160,50,150,.28);}
+
+/* ---------- 바텀 시트 ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;}
+.sheet-bg{position:absolute;inset:0;background:rgba(46,36,88,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadeIn .2s ease;}
+.sheet-panel{
+  position:relative;width:100%;max-width:480px;background:#fff;border-radius:28px 28px 0 0;
+  box-shadow:0 -18px 50px rgba(60,40,120,.24);
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  animation:slideUp .28s cubic-bezier(.2,.9,.3,1);
+  max-height:92vh;display:flex;flex-direction:column;
+}
+.grip{width:42px;height:5px;border-radius:999px;background:#E3E0F3;margin:2px auto 10px;flex:0 0 auto;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{transform:translateY(42px);opacity:.4;}to{transform:translateY(0);opacity:1;}}
+
+.confirm-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 4px 0;overflow-y:auto;min-height:0;}
+.ring{width:112px;height:112px;border-radius:50%;padding:9px;margin:4px 0 12px;flex:0 0 auto;box-shadow:0 12px 26px rgba(200,50,126,.22);}
+.ring-in{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.ring-in b{font-family:var(--disp);font-size:27px;line-height:1;color:#1F1A3D;font-weight:400;}
+.ring-in small{font-size:10.5px;font-weight:800;color:var(--ink-3);}
+.c-kicker{margin:0;font-size:13px;font-weight:800;color:#B62D6B;}
+.c-title{font-family:var(--disp);font-size:23px;font-weight:400;margin:6px 0 10px;line-height:1.3;color:#1F1A3D;word-break:keep-all;}
+.c-mission{font-size:15px;font-weight:800;margin:0 0 4px;word-break:keep-all;}
+.c-when{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 12px;}
+.mates{display:flex;gap:6px;align-items:center;margin-bottom:12px;}
+.mates .mate{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#F3F1FF;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(90,80,190,.14);}
+.mates .mate.me{background:linear-gradient(135deg,#FFE3EC,#E6E0FF);}
+.c-note{font-size:12.5px;font-weight:700;color:#6B3FD0;background:#F5F0FF;border-radius:14px;padding:9px 12px;margin:0 0 14px;line-height:1.45;max-width:330px;}
+.c-hello{font-size:12.5px;font-weight:800;color:#B62D6B;background:#FFF0F6;border-radius:999px;padding:6px 12px;margin:0 0 10px;line-height:1.4;max-width:330px;word-break:keep-all;}
+.confirm-body .cta{margin-bottom:8px;}
+
+/* 미션톡 */
+.chat-panel{height:86vh;max-height:86dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 10px;flex:0 0 auto;}
+.chat-head .k{margin:0 0 2px;font-size:11.5px;font-weight:800;color:#B62D6B;}
+.chat-head h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.32;letter-spacing:-.01em;word-break:keep-all;}
+.boom-line{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#7D5E24;}
+.icon-btn{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:#F3F4FB;font-size:15px;font-weight:800;color:var(--ink-2);cursor:pointer;}
+.thread{flex:1;overflow-y:auto;padding:4px 2px 8px;min-height:0;-webkit-overflow-scrolling:touch;}
+.ice-card{background:linear-gradient(135deg,#FFF1F6,#F1EDFF);border:1.5px solid #EAD9FF;border-radius:20px;padding:14px;margin:4px 0 14px;}
+.ice-k{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#6B3FD0;background:#fff;border-radius:999px;padding:4px 10px;}
+.ice-q{font-size:15px;font-weight:800;line-height:1.45;margin:8px 0 10px;color:#1F1A3D;word-break:keep-all;}
+.ice-btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#6B3FD0;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(124,92,255,.14);}
+.msg{display:flex;align-items:flex-end;gap:8px;margin:10px 0;}
+.msg .av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#F1F0FF;display:grid;place-items:center;font-size:17px;}
+.m-col{display:flex;flex-direction:column;gap:3px;max-width:80%;min-width:0;}
+.msg .who{font-size:11.5px;font-weight:800;color:var(--ink-3);}
+.msg .bub{background:#F4F5FB;border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:14px;line-height:1.45;color:#1F1A3D;font-weight:600;word-break:break-word;overflow-wrap:anywhere;width:fit-content;max-width:100%;}
+.msg.me{flex-direction:row-reverse;}
+.msg.me .bub{background:linear-gradient(135deg,#CE3450,#C8327E);color:#fff;border-radius:18px 18px 6px 18px;margin-left:auto;}
+.msg.me .m-col{align-items:flex-end;}
+.msg.me .who{color:#B62D6B;text-align:right;word-break:break-word;overflow-wrap:anywhere;}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:none;min-width:0;flex:0 0 auto;}
+.qchips::-webkit-scrollbar{display:none;}
+.qchips button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #E3E6F5;background:#fff;font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap;}
+.chat-form{display:flex;gap:8px;align-items:center;padding-top:4px;flex:0 0 auto;}
+.chat-form input{flex:1;min-width:0;min-height:48px;border-radius:999px;border:1.5px solid #E3E6F5;background:#F7F8FE;padding:0 16px;font-size:16px;font-weight:600;color:#1F1A3D;outline:none;}
+.chat-form input:focus{border-color:var(--mix-a);background:#fff;}
+.send-btn{flex:0 0 auto;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--grad-mix);color:#fff;font-size:14px;font-weight:800;cursor:pointer;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%, 8px);
+  max-width:calc(100% - 36px);width:max-content;
+  background:#251D49;color:#fff;font-size:13px;font-weight:700;line-height:1.4;
+  padding:12px 18px;border-radius:22px;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+  z-index:90;box-shadow:0 12px 28px rgba(40,30,90,.28);
+}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- 유료화 체험(플러스·매칭권·보증금) ---------- */
+.shop-chip{
+  display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+  min-height:44px;padding:0 11px;border-radius:999px;
+  font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;
+  color:#5340BD;background:#fff;border:1.5px solid #E4DDFB;
+  box-shadow:0 4px 12px rgba(124,92,255,.10);cursor:pointer;white-space:nowrap;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.shop-chip:active{transform:scale(.96);}
+.shop-chip.plus{color:#8F5400;border-color:#FFE0A3;background:#FFF9EB;box-shadow:0 4px 12px rgba(240,173,78,.18);}
+.shop-chip.zero{border-style:dashed;border-color:#C9B8F5;background:#FBFAFF;}
+
+.wallet-card{
+  margin:0 0 14px;padding:15px 16px;
+  background:radial-gradient(150px 110px at 100% 0%, rgba(255,196,80,.18), rgba(255,196,80,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#F6FAFF 100%);
+}
+.wallet-card.plus{background:radial-gradient(150px 110px at 100% 0%, rgba(255,196,80,.30), rgba(255,196,80,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#FFF9EC 100%);}
+.wallet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.wallet-head h2{font-family:var(--disp);font-size:19px;line-height:1.2;margin:0;color:#1F1A3D;font-weight:400;}
+.wallet-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#5A43C8;background:#fff;border:1.5px solid #E4DDFB;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.wallet-card.plus .wallet-badge{color:#8F5400;border-color:#FFE0A3;}
+.wallet-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;}
+.w-stat{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1.5px solid #E9ECFA;border-radius:16px;padding:9px 6px;min-width:0;text-align:center;}
+.w-k{font-size:11px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.w-v{font-size:15px;font-weight:900;color:#1F1A3D;white-space:nowrap;}
+.wallet-sum{margin:0 0 10px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.45;word-break:keep-all;}
+.wallet-open{min-height:46px;font-size:14.5px;}
+
+.mix-fees{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center;}
+.mix-fee{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;line-height:1.2;padding:5px 9px;border-radius:999px;background:#FFF0F6;color:#A62B78;white-space:nowrap;}
+.mix-fee.dep{background:#EEF7FF;color:#25618F;}
+.mix-fee.plus{background:#FFF6DF;color:#8F5400;}
+.mix-fee.empty{background:#FFF1F3;color:#C22F42;}
+
+.pill.boost{background:linear-gradient(135deg,#3A2E86 0%,#6B4AEE 100%);color:#fff;box-shadow:0 0 0 3px rgba(124,92,255,.16), 0 4px 12px rgba(93,64,224,.35);animation:boostGlow 2s ease-in-out infinite;}
+@keyframes boostGlow{50%{box-shadow:0 0 0 6px rgba(124,92,255,.08), 0 4px 16px rgba(93,64,224,.5);}}
+.card.boosted{box-shadow:0 0 0 2px rgba(124,92,255,.26), 0 14px 32px rgba(93,64,224,.20);}
+
+.boost-row{margin:0 0 12px;}
+.boost-btn{
+  width:100%;min-height:46px;border-radius:16px;border:1.5px solid #D9D2FB;
+  background:linear-gradient(135deg,#F7F5FF 0%,#FFF6FB 100%);color:#4B3E9C;
+  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 13px;text-align:left;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.boost-btn:active{transform:scale(.98);}
+.boost-btn.on{background:linear-gradient(135deg,#3A2E86 0%,#6B4AEE 100%);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(93,64,224,.28);}
+.boost-btn small{font-size:11px;font-weight:800;opacity:.85;white-space:nowrap;}
+.boost-main{min-width:0;white-space:nowrap;}
+
+/* ---------- 💎 오늘딱 플러스 & 매칭권 바텀시트 ---------- */
+.shop-panel{max-height:92vh;}
+.shop-head{flex:0 0 auto;padding:0 2px;}
+.trial-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#8F5400;background:#FFF4DE;border:1.5px solid #FFE0A3;border-radius:999px;padding:5px 11px;line-height:1.2;margin:0 0 8px;white-space:nowrap;}
+.shop-title{font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;margin:0 0 4px;color:#1F1A3D;letter-spacing:-.01em;}
+.shop-sub{margin:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.shop-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:11px;padding:10px 2px 4px;}
+.shop-wallet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:linear-gradient(135deg,#F6F4FF 0%,#FFF2F9 100%);border-radius:18px;padding:9px;}
+.sw-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:13px;padding:8px 5px;min-width:0;}
+.sw-k{font-size:11px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.sw-v{font-size:14px;font-weight:900;color:#1F1A3D;white-space:nowrap;}
+.shop-sec{display:flex;flex-direction:column;gap:9px;border:1.5px solid #EDEBFA;border-radius:20px;padding:13px;background:#fff;min-width:0;}
+.shop-sec.plus-sec{background:radial-gradient(130px 90px at 100% 0%, rgba(255,196,80,.24), rgba(255,196,80,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#FFF9EC 100%);border-color:#FBE7BD;}
+.shop-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;}
+.shop-sec-head h4{margin:0;font-size:14.5px;font-weight:800;color:#1F1A3D;letter-spacing:-.01em;}
+.shop-price{font-size:13.5px;font-weight:900;color:#8F5400;white-space:nowrap;}
+.shop-note{font-size:11.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.shop-ticket-grid{display:flex;flex-direction:column;gap:7px;}
+.shop-opt{
+  width:100%;min-height:52px;border-radius:16px;border:1.5px solid #E3E6F5;background:#FBFAFF;
+  color:#1F1A3D;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;text-align:left;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.shop-opt:active{transform:scale(.98);}
+.shop-opt.dep{justify-content:center;background:#F2F8FF;border-color:#D6E8FB;color:#1F4E79;}
+.so-tag{font-size:11px;font-weight:800;color:#A62B78;background:#FFF0F6;border-radius:999px;padding:4px 8px;line-height:1.2;white-space:nowrap;}
+.so-tag.hot{background:var(--grad-brand);color:#fff;}
+.plus-perks{margin:0;font-size:12px;font-weight:800;color:#7D5E24;line-height:2;word-break:keep-all;}
+.plus-perks span:not(.plus-sep){display:inline-block;background:#fff;border:1.5px solid #FBE7BD;border-radius:999px;padding:5px 9px;line-height:1.2;white-space:nowrap;}
+.plus-perks .plus-sep{display:inline-block;padding:0 2px;color:#C9A24D;}
+.plus-active{display:flex;flex-direction:column;gap:7px;}
+.plus-cancel{min-height:44px;font-size:13px;}
+.dep-note{margin:0;font-size:12.5px;font-weight:700;color:#1F4E79;background:#F2F8FF;border-radius:12px;padding:8px 11px;line-height:1.45;word-break:keep-all;}
+.dep-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pending-note{margin:0;font-size:12px;font-weight:800;color:#5A43C8;background:#F5F0FF;border-radius:12px;padding:9px 11px;line-height:1.45;word-break:keep-all;}
+.shop-foot-close{flex:0 0 auto;margin-top:10px;}
+
+.co-card{display:flex;flex-direction:column;gap:9px;background:linear-gradient(160deg,#FFFFFF 0%,#FFF7FB 100%);border:1.5px solid #EDE7FB;border-radius:20px;padding:14px;animation:shopSwap .22s ease both;}
+.co-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.co-k{font-size:12px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.co-v{font-size:14.5px;font-weight:900;color:#1F1A3D;text-align:right;word-break:keep-all;}
+.co-price{font-size:19px;color:#B62D6B;white-space:nowrap;}
+.co-detail{margin:0;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.45;word-break:keep-all;}
+.trial-warn{margin:10px 0 0;font-size:12.5px;font-weight:800;color:#8F5400;background:#FFF4DE;border:1.5px dashed #F0C674;border-radius:14px;padding:10px 12px;line-height:1.45;word-break:keep-all;}
+.co-actions{display:flex;gap:8px;flex:0 0 auto;margin-top:10px;}
+.co-actions .ghost{flex:0 0 auto;min-width:88px;}
+.co-actions .cta{flex:1;}
+@keyframes shopSwap{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- ⚡ 번개 · 🎯 동네 취향 밸런스 퀴즈 ---------- */
+.wallet-quiz-btn{min-height:44px;font-size:13.5px;margin-top:8px;}
+.nick-traits{margin:9px 0 0;font-size:12px;font-weight:800;color:#5A43C8;background:#F5F0FF;border:1.5px solid #E1D8FB;border-radius:14px;padding:8px 11px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+.quiz-banner{
+  margin:0 0 12px;padding:13px 14px;border-radius:22px;
+  background:radial-gradient(130px 90px at 100% 0%, rgba(255,196,80,.22), rgba(255,196,80,0) 72%),linear-gradient(150deg,#FFFFFF 0%,#FFF9F1 52%,#F7F4FF 100%);
+  border:1.5px solid #F6E1FB;box-shadow:0 10px 24px rgba(200,50,126,.10);
+  display:flex;flex-direction:column;gap:9px;min-width:0;
+}
+.quiz-banner.done{background:radial-gradient(130px 90px at 100% 0%, rgba(255,196,80,.20), rgba(255,196,80,0) 72%),linear-gradient(150deg,#FFFFFF 0%,#F7F4FF 100%);}
+.quiz-banner-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;}
+.quiz-banner-title{margin:0;font-family:var(--disp);font-size:18px;line-height:1.25;color:#1F1A3D;font-weight:400;}
+.quiz-banner-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#B62D6B;background:#fff;border:1.5px solid #FFD6E7;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.quiz-banner-pill.done{color:#0B6B54;border-color:#BDEBDC;background:#F2FDF9;white-space:normal;text-align:center;}
+.quiz-banner-meta{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.45;word-break:keep-all;}
+.quiz-banner-meta b{font-weight:900;color:#B8422B;}
+.quiz-go{min-height:46px;font-size:14.5px;}
+
+.quiz-panel{max-height:92vh;}
+.quiz-head{flex:0 0 auto;padding:0 2px;}
+.quiz-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;color:#B62D6B;}
+.quiz-title{margin:0 0 8px;font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;color:#1F1A3D;letter-spacing:-.01em;word-break:keep-all;}
+.quiz-sub{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.quiz-prog{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;}
+.quiz-prog-label{font-size:12.5px;font-weight:900;color:#B62D6B;}
+.quiz-bolt-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:900;color:#B8422B;background:#FFF1E8;border:1.5px solid #FFD9C2;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.quiz-bar{display:flex;gap:4px;height:8px;margin-bottom:2px;}
+.quiz-bar i{flex:1;border-radius:999px;background:#ECE8FA;display:block;}
+.quiz-bar i.on{background:linear-gradient(90deg,#FF7A59,#E84D8A 55%,#7C5CFF);}
+.quiz-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:12px;padding:10px 2px 4px;}
+.quiz-q{margin:0;font-family:var(--disp);font-weight:400;font-size:22px;line-height:1.32;color:#1F1A3D;word-break:keep-all;}
+.quiz-hint{margin:0;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.45;word-break:keep-all;}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.quiz-opt{
+  width:100%;min-height:76px;border-radius:20px;border:2px solid #E9E4FB;
+  background:linear-gradient(135deg,#FFF6FA 0%,#F7F4FF 100%);color:#1F1A3D;
+  font-family:inherit;font-size:15.5px;font-weight:800;line-height:1.35;cursor:pointer;
+  display:flex;align-items:center;gap:11px;padding:12px 14px;text-align:left;word-break:keep-all;
+  transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.quiz-opt:active{transform:scale(.98);}
+.quiz-opt .qa{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#CE3450,#C8327E);}
+.quiz-opt.b .qa{background:linear-gradient(135deg,#6B4AEE,#3F63E8);}
+.quiz-opt .qt{min-width:0;flex:1;}
+.quiz-opt.picked{border-color:#8B5CF6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.16), 0 10px 22px rgba(139,92,246,.20);}
+.quiz-opt.dim{opacity:.5;}
+.quiz-opt[disabled]{cursor:default;}
+.quiz-reveal{display:flex;flex-direction:column;gap:9px;background:linear-gradient(160deg,#FFFFFF 0%,#FFF7FB 100%);border:1.5px solid #EDE7FB;border-radius:20px;padding:13px;animation:shopSwap .22s ease both;}
+.quiz-split-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink-2);}
+.quiz-split-head b{font-weight:900;color:#1F1A3D;font-size:14.5px;}
+.quiz-split-side{font-size:11.5px;font-weight:800;color:#6B6988;white-space:nowrap;}
+.quiz-split-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#EEEAFB;}
+.quiz-split-bar i{display:block;height:100%;}
+.quiz-split-bar i.qsa{background:linear-gradient(90deg,#FF7A59,#CE3450);}
+.quiz-split-bar i.qsb{background:linear-gradient(90deg,#6B4AEE,#3F63E8);}
+.quiz-earn{margin:0;font-family:var(--disp);font-size:20px;line-height:1.25;color:#B8422B;}
+.quiz-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.quiz-bonus{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#8F5400;background:#FFF4DE;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.quiz-bonus.minor{color:#5A43C8;background:#F3EEFF;}
+.quiz-trait{display:inline-flex;align-items:center;align-self:flex-start;font-size:13px;font-weight:900;color:#5A43C8;background:#F3EEFF;border:1.5px solid #DDD2FB;border-radius:999px;padding:7px 12px;line-height:1.2;white-space:nowrap;}
+.quiz-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;}
+.quiz-foot-close{flex:0 0 auto;margin-top:10px;}
+.quiz-report{display:flex;flex-direction:column;gap:11px;background:linear-gradient(160deg,#FFFFFF 0%,#FFF7FB 100%);border:1.5px solid #EDE7FB;border-radius:22px;padding:14px;animation:shopSwap .22s ease both;}
+.quiz-report-k{margin:0;font-size:12px;font-weight:900;color:#B62D6B;}
+.quiz-tags{display:flex;flex-wrap:wrap;gap:7px;min-width:0;}
+.quiz-tag{display:inline-flex;align-items:center;font-size:13.5px;font-weight:900;color:#5A43C8;background:#F3EEFF;border:1.5px solid #DDD2FB;border-radius:999px;padding:7px 12px;line-height:1.2;max-width:100%;word-break:keep-all;overflow-wrap:anywhere;}
+.quiz-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.quiz-stat{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1.5px solid #E9ECFA;border-radius:15px;padding:9px 5px;min-width:0;text-align:center;}
+.quiz-stat .qk{font-size:10.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+.quiz-stat .qv{font-size:14px;font-weight:900;color:#1F1A3D;white-space:nowrap;}
+.quiz-report-note{margin:0;font-size:12px;font-weight:800;color:#B8422B;background:#FFF4EC;border-radius:14px;padding:9px 11px;line-height:1.45;word-break:keep-all;}
+.quiz-reset{min-height:44px;font-size:12.5px;color:var(--ink-3);border-style:dashed;}
+
+/* ⚡ 번개 교환소 (상점 시트) */
+.shop-sec.bolt-sec{background:radial-gradient(130px 90px at 100% 0%, rgba(255,122,89,.16), rgba(255,122,89,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#FFF9F3 100%);border-color:#FFE3D2;}
+.bolt-progress{display:flex;flex-direction:column;gap:5px;}
+.bolt-bar{height:12px;border-radius:999px;background:#F1ECFF;overflow:hidden;}
+.bolt-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FF7A59,#E84D8A);}
+.bolt-pct{font-size:12px;font-weight:900;color:#B8422B;}
+.shop-opt.bolt-ex{min-height:54px;}
+.shop-opt.disabled{background:#F1F2FA;border-style:dashed;color:#6B6988;cursor:default;}
+.bolt-guide{min-height:44px;font-size:13px;}
+
+@media (min-width:600px){
+  html[data-wide] .topbar{padding-top:16px;}
+  html[data-wide] .app{padding-top:4px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.2 2 5.5 13.4h5.2L9.6 22l8.9-12.2h-5.4L13.2 2Z" fill="#fff"/></svg></span>
+        <div>
+          <div class="brand-name">오늘딱</div>
+          <div class="brand-tag">오늘 · 딱 · 동네 미션 매칭</div>
+        </div>
+      </div>
+      <div class="top-chips">
+        <button type="button" id="headerNick" class="me-chip unset" data-action="open-nick" aria-haspopup="dialog" aria-label="내 별명 정하기">🙋 별명 정하기</button>
+        <button type="button" id="headerShop" class="shop-chip" data-action="open-shop" aria-haspopup="dialog" aria-label="내 지갑 · 매칭권 1장 · 무료 멤버십 · 스토어 열기">🎟️ 1장</button>
+        <span class="live-chip"><span class="live-dot" aria-hidden="true"></span>지금 6개 모집 중</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="오늘딱 탭">
+      <button type="button" id="tab-quick" class="tab" role="tab" aria-selected="true" data-action="tab" data-tab="quick"><span class="tic" aria-hidden="true">🔥</span><span>실시간 번개</span></button>
+      <button type="button" id="tab-mix" class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="mix"><span class="tic" aria-hidden="true">💌</span><span>설렘·친목 믹스</span></button>
+      <button type="button" id="tab-room" class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="room"><span class="tic" aria-hidden="true">✨</span><span>내 방·만들기</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 탭 1: 실시간 번개 ===== -->
+    <section id="pane-quick" class="pane" role="tabpanel" aria-label="실시간 번개">
+      <div class="hero">
+        <h1>오늘 이 시간,<br>딱 맞는 <span class="hl">번개</span>만 ⚡</h1>
+        <p>30분~2시간, 부담 없이 지금 모집 중인 동네 미션</p>
+      </div>
+      <div id="quickLocBar" class="locbar" role="region" aria-label="내 위치와 반경 설정"></div>
+      <div id="homeNickStrip" class="nick-strip" role="region" aria-label="내 별명 설정" hidden>
+        <p class="nick-strip-t">🙋 내 별명을 정하고 시작해볼까요?</p>
+        <p class="nick-strip-sub">미션 카드와 미션톡에 이 이름으로 표시돼요. 안 정하면 익명 메이트로 보여요.</p>
+        <div class="nick-strip-actions">
+          <button type="button" class="nick-strip-btn" data-action="open-nick">별명 정하기</button>
+          <button type="button" class="nick-strip-roll" data-action="quick-roll-nick">🎲 바로 뽑기</button>
+        </div>
+      </div>
+      <div id="homeQuizBanner" class="quiz-banner" role="region" aria-label="오늘의 밸런스 퀴즈">
+        <div class="quiz-banner-top">
+          <h3 class="quiz-banner-title">🎯 오늘의 밸런스 퀴즈</h3>
+          <span class="quiz-banner-pill" id="homeQuizRemain">오늘 남은 판수: 5 / 5판</span>
+        </div>
+        <p class="quiz-banner-meta">보유: <b id="homeQuizBolts">⚡ 0번개</b> · 5판 풀고 ⚡ 번개 모아 🎟️ 매칭권으로 교환!</p>
+        <button type="button" class="cta brand quiz-go" id="homeQuizBtn" data-action="open-quiz">도전하기</button>
+      </div>
+      <div id="quickFilters" class="filters" role="group" aria-label="번개 카테고리"></div>
+      <div id="quickList" class="list"></div>
+    </section>
+
+    <!-- ===== 탭 2: 설렘·친목 믹스 ===== -->
+    <section id="pane-mix" class="pane" role="tabpanel" aria-label="설렘·친목 믹스" hidden>
+      <div class="hero mix">
+        <h1>설렘은 살짝,<br>부담은 <span class="hl">0</span> 💌</h1>
+        <p>2:2 · 3:3 미션으로 자연스럽게 어울리는 저압력 미팅</p>
+      </div>
+      <div id="mixLocBar" class="locbar" role="region" aria-label="내 위치와 반경 설정"></div>
+      <div id="mixFilters" class="filters" role="group" aria-label="믹스 형식"></div>
+      <div id="mixList" class="list"></div>
+    </section>
+
+    <!-- ===== 탭 3: 미션 만들기 & 내 방 ===== -->
+    <section id="pane-room" class="pane" role="tabpanel" aria-label="미션 만들기 &amp; 내 방" hidden>
+      <div class="hero room">
+        <h1>내 미션 방 ✨</h1>
+        <p>참여한 방은 모임 끝나고 2시간 뒤 <span class="hl">자동 폭파</span>돼요</p>
+      </div>
+
+      <div class="card wallet-card" id="walletCard" aria-labelledby="walletTitle">
+        <div class="wallet-head">
+          <h2 id="walletTitle">💎 내 지갑</h2>
+          <span id="walletBadge" class="wallet-badge">무료 멤버십</span>
+        </div>
+        <div class="wallet-stats">
+          <div class="w-stat"><span class="w-k">🎟️ 매칭권</span> <b class="w-v" id="walletTickets">1장</b></div>
+          <div class="w-stat"><span class="w-k">🛡️ 보증금</span> <b class="w-v" id="walletDeposit">0원</b></div>
+          <div class="w-stat"><span class="w-k">👑 멤버십</span> <b class="w-v" id="walletPlus">무료</b></div>
+          <div class="w-stat"><span class="w-k">⚡ 번개</span> <b class="w-v" id="walletBolts">0번개</b></div>
+        </div>
+        <p class="wallet-sum" id="walletSummary">🎟️ 매칭권 1장 · 🛡️ 보증금 0원 · ⚡ 번개 0번개 · 👑 무료</p>
+        <button type="button" class="cta brand wallet-open" id="walletOpenBtn" data-action="open-shop">스토어 열기</button>
+        <button type="button" class="ghost full wallet-quiz-btn" id="walletQuizBtn" data-action="open-quiz">🎯 오늘의 퀴즈 (0/5)</button>
+      </div>
+
+      <div class="card nick-card" aria-labelledby="nickTitle">
+        <div class="nick-head">
+          <h2 id="nickTitle">🎭 내 별명 (닉네임)</h2>
+          <span id="nickChip" class="nick-chip">익명 메이트</span>
+        </div>
+        <p class="nick-sub">미션 카드와 미션톡에 이 이름으로 표시돼요. 안 정하면 <b>익명 메이트</b>로 보여요.</p>
+        <div class="nick-row">
+          <label class="sr" for="f-nick">내 별명 (닉네임)</label>
+          <input class="inp" id="f-nick" name="nickname" type="text" maxlength="16" enterkeyhint="done" placeholder="예: 한강 느림보 러너" autocomplete="off">
+          <button type="button" class="nick-save" id="nickSave" data-action="save-nick">저장</button>
+        </div>
+        <button type="button" class="nick-roll" id="nickRoll" data-action="roll-nick">🎲 랜덤 별명 뽑기</button>
+        <p id="nickTraits" class="nick-traits" hidden></p>
+        <p id="nickMsg" class="nick-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="sec-head"><h2>내 참여 미션</h2><span id="joinCount"></span></div>
+      <div id="joinList" class="list"></div>
+
+      <div class="sec-head"><h2>새 미션 30초 만들기</h2></div>
+      <form id="createForm" class="card form-card" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <span class="fl" id="modeLbl">모임 모드</span>
+            <div class="seg" role="group" aria-labelledby="modeLbl">
+              <button type="button" id="mode-quick" data-action="mode" data-mode="quick" aria-pressed="true">🔥 실시간 번개</button>
+              <button type="button" id="mode-mix" data-action="mode" data-mode="mix" aria-pressed="false">💌 2:2·3:3 믹스</button>
+            </div>
+          </div>
+          <div class="field" id="wrapCat">
+            <span class="fl" id="catLbl">카테고리 · 16종</span>
+            <div id="catChips" class="cat-chips" role="group" aria-labelledby="catLbl"></div>
+            <input type="hidden" id="f-cat" name="cat" value="cafe">
+          </div>
+          <div class="field">
+            <label for="f-title">미션 제목</label>
+            <input class="inp" id="f-title" name="title" type="text" maxlength="50" placeholder="예: 연남 카공 2시간 집중">
+          </div>
+          <div class="field loc-field">
+            <div class="loc-head">
+              <span class="fl" id="regionLbl">1단계 · 시/도 선택</span>
+              <span class="loc-note">전국 17개 시·도</span>
+            </div>
+            <div id="regionChips" class="loc-chips" role="group" aria-labelledby="regionLbl"></div>
+            <div class="loc-sub">
+              <div class="loc-head">
+                <span class="fl" id="hoodLbl">2단계 · 세부 지역/핫플</span>
+                <span id="regionPicked" class="picked" aria-live="polite">선택됨: 서울 · 강남</span>
+              </div>
+              <div id="hoodChips" class="loc-chips" role="group" aria-labelledby="hoodLbl"></div>
+            </div>
+          </div>
+          <div class="field" id="wrapSize">
+            <label for="f-size">인원</label>
+            <div class="selwrap">
+              <select class="inp" id="f-size" name="size">
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4" selected>4명</option>
+                <option value="5">5명</option>
+                <option value="6">6명</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="wrapFormat" hidden>
+            <span class="fl">포맷</span>
+            <div class="seg" role="group" aria-label="믹스 포맷">
+              <button type="button" id="fmt-22" data-action="fmt" data-format="2:2" aria-pressed="true">2:2</button>
+              <button type="button" id="fmt-33" data-action="fmt" data-format="3:3" aria-pressed="false">3:3</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-day">날짜</label>
+              <div class="selwrap">
+                <select class="inp" id="f-day" name="day">
+                  <option value="오늘" selected>오늘</option>
+                  <option value="내일">내일</option>
+                  <option value="주말">주말</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-time">시간</label>
+              <input class="inp" id="f-time" name="time" type="time" value="20:00">
+            </div>
+          </div>
+          <p id="formErr" class="form-err" role="alert" hidden></p>
+          <button type="submit" class="cta brand">✨ 미션 올리기</button>
+        </div>
+      </form>
+
+      <div class="card pref-card">
+        <h2>다음 버전, 뭘 먼저 다듬을까요?</h2>
+        <p class="sub">누르면 체크돼요. 자기야가 보고 다음 업그레이드에 반영해요.</p>
+        <div id="prefStrip" class="prefs" role="group" aria-label="업그레이드 우선순위"></div>
+        <a class="prompt-link" href="prompt:오늘딱 미니앱에서 내가 체크한 기능 우선순위대로 다음 버전을 다듬어줘">💬 체크한 우선순위 자기야한테 보내기</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- 데이터 ---------------- */
+var REGIONS = [
+  {name:'서울', areas:['강남','건대','홍대','성수','연남','한남','잠실','여의도','을지로','이태원','종로','신촌','압구정','서울대입구']},
+  {name:'경기', areas:['판교','분당','수원','용인','고양(일산)','부천','안양','화성(동탄)','하남','의정부','남양주','김포','파주','평택']},
+  {name:'인천', areas:['송도','부평','구월동','청라','연수','계양','영종도']},
+  {name:'부산', areas:['서면','해운대','광안리','남포동','동래','경성대','센텀시티']},
+  {name:'대구', areas:['동성로','수성못','범어','김광석길','대봉동','상인']},
+  {name:'광주', areas:['상무지구','충장로','동명동','첨단','수완지구']},
+  {name:'대전', areas:['둔산동','은행동','유성(봉명)','대흥동','관저']},
+  {name:'울산', areas:['삼산동','성남동','무거동','태화강','일산해수욕장']},
+  {name:'세종', areas:['나성동','어진동','도담동','보람동','조치원']},
+  {name:'강원', areas:['춘천','강릉','속초','원주','양양','평창']},
+  {name:'충북', areas:['청주(성안길·산남)','충주','제천','진천','음성','단양']},
+  {name:'충남', areas:['천안(불당·두정)','아산','서산','당진','공주','보령','논산','홍성']},
+  {name:'전북', areas:['전주(객사·신시가지)','익산','군산','완주','남원','정읍']},
+  {name:'전남', areas:['여수','순천','목포','광양','나주','담양']},
+  {name:'경북', areas:['포항','구미','경주','안동','경산','김천']},
+  {name:'경남', areas:['창원(상남동)','김해','진주','양산','거제','통영']},
+  {name:'제주', areas:['제주시','애월','서귀포','중문','함덕','협재']}
+];
+var REGION_MAP = {};
+REGIONS.forEach(function(r){ REGION_MAP[r.name] = r.areas; });
+function regionOfHood(hood){
+  for(var i = 0; i < REGIONS.length; i++){
+    if(REGIONS[i].areas.indexOf(hood) >= 0) return REGIONS[i].name;
+  }
+  return '';
+}
+/* 시·도 중심 좌표 — 세부 지역 좌표가 없을 때 fallback */
+var REGION_CENTER = {
+  '서울':[37.5665,126.9780], '경기':[37.4138,127.5183], '인천':[37.4563,126.7052], '부산':[35.1796,129.0756],
+  '대구':[35.8714,128.6014], '광주':[35.1595,126.8526], '대전':[36.3504,127.3845], '울산':[35.5384,129.3114],
+  '세종':[36.4800,127.2890], '강원':[37.8228,128.1555], '충북':[36.6424,127.4890], '충남':[36.5184,126.8000],
+  '전북':[35.8200,127.1490], '전남':[34.8679,126.9910], '경북':[36.4919,128.8889], '경남':[35.2281,128.6811],
+  '제주':[33.4996,126.5312]
+};
+/* 세부 지역·핫플 대표 좌표 [위도, 경도] — 대략적인 실제 위치 */
+var HOOD_COORDS = {
+  '서울|강남':[37.4980,127.0276], '서울|건대':[37.5407,127.0695], '서울|홍대':[37.5563,126.9236], '서울|성수':[37.5446,127.0560],
+  '서울|연남':[37.5622,126.9230], '서울|한남':[37.5343,127.0012], '서울|잠실':[37.5145,127.1020], '서울|여의도':[37.5219,126.9245],
+  '서울|을지로':[37.5662,126.9912], '서울|이태원':[37.5347,126.9946], '서울|종로':[37.5704,126.9910], '서울|신촌':[37.5551,126.9368],
+  '서울|압구정':[37.5271,127.0286], '서울|서울대입구':[37.4813,126.9527],
+  '경기|판교':[37.3948,127.1112], '경기|분당':[37.3595,127.1052], '경기|수원':[37.2636,127.0286], '경기|용인':[37.2411,127.1776],
+  '경기|고양(일산)':[37.6584,126.7714], '경기|부천':[37.5034,126.7660], '경기|안양':[37.3943,126.9568], '경기|화성(동탄)':[37.2000,127.0956],
+  '경기|하남':[37.5393,127.2148], '경기|의정부':[37.7381,127.0338], '경기|남양주':[37.6360,127.2165], '경기|김포':[37.6153,126.7156],
+  '경기|파주':[37.7599,126.7802], '경기|평택':[36.9921,127.1128],
+  '인천|송도':[37.3825,126.6568], '인천|부평':[37.5071,126.7219], '인천|구월동':[37.4496,126.7074], '인천|청라':[37.5399,126.6423],
+  '인천|연수':[37.4104,126.6786], '인천|계양':[37.5374,126.7377], '인천|영종도':[37.4906,126.4934],
+  '부산|서면':[35.1579,129.0594], '부산|해운대':[35.1631,129.1635], '부산|광안리':[35.1532,129.1186], '부산|남포동':[35.0978,129.0354],
+  '부산|동래':[35.2052,129.0784], '부산|경성대':[35.1366,129.1003], '부산|센텀시티':[35.1695,129.1305],
+  '대구|동성로':[35.8694,128.5954], '대구|수성못':[35.8264,128.6254], '대구|범어':[35.8579,128.6228], '대구|김광석길':[35.8603,128.6054],
+  '대구|대봉동':[35.8546,128.6060], '대구|상인':[35.8197,128.5372],
+  '광주|상무지구':[35.1522,126.8472], '광주|충장로':[35.1486,126.9150], '광주|동명동':[35.1482,126.9236], '광주|첨단':[35.2219,126.8496],
+  '광주|수완지구':[35.1797,126.8232],
+  '대전|둔산동':[36.3511,127.3778], '대전|은행동':[36.3275,127.4214], '대전|유성(봉명)':[36.3533,127.3436], '대전|대흥동':[36.3231,127.4205],
+  '대전|관저':[36.2988,127.3363],
+  '울산|삼산동':[35.5390,129.3357], '울산|성남동':[35.5552,129.3200], '울산|무거동':[35.5446,129.2629], '울산|태화강':[35.5528,129.3071],
+  '울산|일산해수욕장':[35.4960,129.4260],
+  '세종|나성동':[36.4848,127.2580], '세종|어진동':[36.5018,127.2860], '세종|도담동':[36.5184,127.2626], '세종|보람동':[36.4801,127.2870],
+  '세종|조치원':[36.6032,127.2970],
+  '강원|춘천':[37.8813,127.7298], '강원|강릉':[37.7519,128.8761], '강원|속초':[38.2070,128.5918], '강원|원주':[37.3422,127.9202],
+  '강원|양양':[38.0754,128.6190], '강원|평창':[37.3705,128.3902],
+  '충북|청주(성안길·산남)':[36.6358,127.4895], '충북|충주':[36.9910,127.9259], '충북|제천':[37.1326,128.1910], '충북|진천':[36.8553,127.4356],
+  '충북|음성':[36.9402,127.6904], '충북|단양':[36.9839,128.3654],
+  '충남|천안(불당·두정)':[36.8120,127.1300], '충남|아산':[36.7898,127.0019], '충남|서산':[36.7849,126.4503], '충남|당진':[36.8895,126.6459],
+  '충남|공주':[36.4465,127.1189], '충남|보령':[36.3334,126.6128], '충남|논산':[36.1872,127.0988], '충남|홍성':[36.6013,126.6608],
+  '전북|전주(객사·신시가지)':[35.8218,127.1480], '전북|익산':[35.9483,126.9576], '전북|군산':[35.9676,126.7369], '전북|완주':[35.9046,127.1617],
+  '전북|남원':[35.4164,127.3905], '전북|정읍':[35.5697,126.8560],
+  '전남|여수':[34.7604,127.6622], '전남|순천':[34.9506,127.4872], '전남|목포':[34.8118,126.3922], '전남|광양':[34.9407,127.6959],
+  '전남|나주':[35.0160,126.7108], '전남|담양':[35.3212,126.9882],
+  '경북|포항':[36.0190,129.3435], '경북|구미':[36.1195,128.3443], '경북|경주':[35.8562,129.2247], '경북|안동':[36.5684,128.7294],
+  '경북|경산':[35.8251,128.7417], '경북|김천':[36.1398,128.1136],
+  '경남|창원(상남동)':[35.2210,128.6840], '경남|김해':[35.2342,128.8894], '경남|진주':[35.1800,128.1076], '경남|양산':[35.3350,129.0370],
+  '경남|거제':[34.8800,128.6210], '경남|통영':[34.8544,128.4331],
+  '제주|제주시':[33.4996,126.5312], '제주|애월':[33.4630,126.3310], '제주|서귀포':[33.2541,126.5600], '제주|중문':[33.2490,126.4120],
+  '제주|함덕':[33.5430,126.6690], '제주|협재':[33.3940,126.2400]
+};
+var DEFAULT_LOC = {region:'서울', hood:'성수', lat:37.5446, lng:127.0560, mode:'pick', radius:'all'};
+var RADII = [{k:'1', l:'1km'},{k:'3', l:'3km'},{k:'5', l:'5km'},{k:'10', l:'10km'},{k:'20', l:'20km'},{k:'all', l:'전체'}];
+function coordsFor(region, hood){
+  if(region && hood && HOOD_COORDS[region + '|' + hood]) return HOOD_COORDS[region + '|' + hood];
+  if(hood){
+    var rg = regionOfHood(hood);
+    if(rg && HOOD_COORDS[rg + '|' + hood]) return HOOD_COORDS[rg + '|' + hood];
+  }
+  if(region && REGION_CENTER[region]) return REGION_CENTER[region];
+  return REGION_CENTER['서울'];
+}
+var ALL_HOODS = [];
+REGIONS.forEach(function(r){
+  r.areas.forEach(function(a){
+    var c = coordsFor(r.name, a);
+    ALL_HOODS.push({region:r.name, hood:a, lat:c[0], lng:c[1]});
+  });
+});
+function calcDistKm(lat1, lng1, lat2, lng2){
+  var a1 = Number(lat1), o1 = Number(lng1), a2 = Number(lat2), o2 = Number(lng2);
+  if(!isFinite(a1) || !isFinite(o1) || !isFinite(a2) || !isFinite(o2)) return null;
+  var R = 6371, rad = Math.PI / 180;
+  var dLat = (a2 - a1) * rad, dLng = (o2 - o1) * rad;
+  var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+}
+function formatDist(km){
+  if(km == null || !isFinite(km) || km < 0) return '';
+  if(km < 1){
+    var m = Math.round(km * 1000);
+    if(m < 10) m = 10;
+    return m + 'm';
+  }
+  return (Math.round(km * 10) / 10).toFixed(1) + 'km';
+}
+function nearestPlace(lat, lng){
+  var best = null, bd = Infinity;
+  for(var i = 0; i < ALL_HOODS.length; i++){
+    var d = calcDistKm(lat, lng, ALL_HOODS[i].lat, ALL_HOODS[i].lng);
+    if(d != null && d < bd){ bd = d; best = ALL_HOODS[i]; }
+  }
+  return best || {region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng};
+}
+function locText(m){
+  if(!m) return '';
+  if(m.region && m.hood) return m.region + ' · ' + m.hood;
+  if(m.hood){
+    var rg = regionOfHood(m.hood);
+    return rg ? (rg + ' · ' + m.hood) : m.hood;
+  }
+  return m.place || '';
+}
+function locLabel(){
+  var l = state.loc;
+  if(l.mode === 'gps') return 'GPS · ' + l.region + ' ' + l.hood + ' 근처';
+  return l.region + ' ' + l.hood;
+}
+function missionCoords(m){
+  if(!m) return null;
+  if(m.lat != null && m.lng != null && m.lat !== '' && m.lng !== ''){
+    var la = Number(m.lat), lo = Number(m.lng);
+    if(isFinite(la) && isFinite(lo)) return [la, lo];
+  }
+  var region = m.region || (m.hood ? regionOfHood(m.hood) : '');
+  if(m.hood){
+    var c = coordsFor(region, m.hood);
+    if(c) return c;
+  }
+  if(region && REGION_CENTER[region]) return REGION_CENTER[region];
+  return null;
+}
+function distToMission(m){
+  var c = missionCoords(m);
+  if(!c) return null;
+  return calcDistKm(state.loc.lat, state.loc.lng, c[0], c[1]);
+}
+function withinRadius(m){
+  if(state.loc.radius === 'all') return true;
+  var d = distToMission(m);
+  if(d == null) return false;
+  return d <= Number(state.loc.radius) + 1e-9;
+}
+function distBadgeHTML(m){
+  var d = distToMission(m);
+  if(d == null) return '';
+  return '<span class="dist-badge">📍 ' + esc(formatDist(d)) + '</span>';
+}
+/* 16종 카테고리 — 키 run/food/cafe/expo는 기존 저장값·필터와 100% 호환되게 유지 */
+var CATS = [
+  {k:'run',    e:'🏃', l:'러닝·운동'},
+  {k:'food',   e:'🍖', l:'맛집·식사'},
+  {k:'cafe',   e:'☕', l:'카페·카공'},
+  {k:'expo',   e:'🎨', l:'전시·문화'},
+  {k:'영화',   e:'🎬', l:'영화·방탈출'},
+  {k:'보드게임', e:'🎲', l:'보드게임·오락'},
+  {k:'한잔',   e:'🍷', l:'술·와인·한잔'},
+  {k:'스터디', e:'📚', l:'독서·스터디'},
+  {k:'드라이브', e:'🚗', l:'드라이브·여행'},
+  {k:'반려동물', e:'🐶', l:'반려동물'},
+  {k:'게임',   e:'🎮', l:'게임·e스포츠'},
+  {k:'쇼핑',   e:'🛍️', l:'쇼핑·팝업'},
+  {k:'음악',   e:'🎤', l:'노래·음악'},
+  {k:'사진',   e:'📸', l:'사진·출사'},
+  {k:'피크닉', e:'🌿', l:'산책·피크닉'},
+  {k:'기타',   e:'✨', l:'기타·자유'}
+];
+var CAT_LABEL = {}, CAT_EMOJI = {}, CAT_KEYS = [];
+CATS.forEach(function(c){ CAT_LABEL[c.k] = c.l; CAT_EMOJI[c.k] = c.e; CAT_KEYS.push(c.k); });
+var CAT_PH = {
+  run:'예: 오늘 21:00 · 뚝섬 한강 5km 같이 뛰어요',
+  food:'예: 성수 삼겹살 1시간 반 컷',
+  cafe:'예: 연남 카공 2시간 집중',
+  expo:'예: 한남 전시 보고 드립커피',
+  '영화':'예: 용산 영화 한 편 + 맥주',
+  '보드게임':'예: 성수 보드게임 카페 2시간 내기',
+  '한잔':'예: 을지로 와인 한잔 가볍게',
+  '스터디':'예: 강남 독서 모임 1시간',
+  '드라이브':'예: 팔당댐 야경 드라이브 & 커피',
+  '반려동물':'예: 한강 강아지 산책 같이해요',
+  '게임':'예: 홍대 PC방 2시간 같이 게임해요',
+  '쇼핑':'예: 성수 팝업스토어 같이 돌아요',
+  '음악':'예: 홍대 노래방 1시간 스트레스 풀기',
+  '사진':'예: 경복궁 필름 출사 같이 가요',
+  '피크닉':'예: 한강 돗자리 피크닉 & 간식',
+  '기타':'예: 오늘 딱 맞는 나만의 미션'
+};
+function catLabel(k){ return CAT_LABEL[k] || '기타·자유'; }
+function catEmoji(k){ return CAT_EMOJI[k] || '✨'; }
+var FQ = [{k:'all', l:'전체'}].concat(CATS.map(function(c){ return {k:c.k, l:c.e + ' ' + c.l}; }));
+var FM = [{k:'all',l:'전체'},{k:'22',l:'2:2'},{k:'33',l:'3:3'},{k:'urgent',l:'마감임박'}];
+var PREFS = [{k:'match',l:'AI 매칭'},{k:'boom',l:'방 자동 폭파'},{k:'qcard',l:'질문 카드'}];
+var QUICK_REPLIES = ['👋 안녕하세요!','🙌 잘 부탁해요','⏰ 몇 시까지 가면 돼요?','😊 초보인데 괜찮죠?'];
+var BOT_REPLIES = [
+  '좋아요! 그때 봬요 🙌',
+  '오, 좋은데요! 다른 분들 생각도 궁금해요 😄',
+  '그럼 출발 10분 전에 미션톡에 알려드릴게요!',
+  'ㅋㅋㅋ 완전 공감이요. 오늘 재밌겠어요!',
+  '좋아요, 저도 준비해 갈게요 ✨'
+];
+
+/* ---------------- 🎯 동네 취향 밸런스 퀴즈 데이터 ---------------- */
+var QUIZ_DAILY = 5;      /* 하루 5판 */
+var QUIZ_BASE = 20;      /* 기본 획득 번개 */
+var QUIZ_BONUS = 10;     /* 다수파 선택 보너스 */
+var QUIZ_EXCHANGE = 100; /* 🎟️ 믹스 매칭권 1장 = ⚡ 100번개 */
+var QUIZ_QUESTIONS = [
+  {id:'qb1',  q:'주말 첫 만남?', a:{t:'성수 팝업 + 카페', tag:'팝업탐험러'}, b:{t:'한강 피크닉 + 치킨', tag:'한강감성'}, split:64},
+  {id:'qb2',  q:'퇴근 후 번개 시간은?', a:{t:'1시간 반 딱 쿨해산', tag:'쿨해산러'}, b:{t:'분위기 좋으면 2차까지', tag:'2차까지파'}, split:57},
+  {id:'qb3',  q:'우리 모임 분위기?', a:{t:'웃음 터지는 텐션 120%', tag:'텐션120'}, b:{t:'잔잔한 대화와 유머', tag:'잔잔유머러'}, split:52},
+  {id:'qb4',  q:'첫 미션 음식 메뉴?', a:{t:'삼겹살에 소맥', tag:'소맥파'}, b:{t:'파스타에 논알콜 하이볼', tag:'논알콜파'}, split:61},
+  {id:'qb5',  q:'약속 스타일은?', a:{t:'3일 전부터 코스 정리', tag:'계획러'}, b:{t:'당일 "오늘 볼래?" 즉흥', tag:'즉흥러'}, split:46},
+  {id:'qb6',  q:'동네 카페 고르는 기준?', a:{t:'콘센트 완비 카공 카페', tag:'카공러'}, b:{t:'사진 잘 나오는 감성 카페', tag:'감성카페러'}, split:55},
+  {id:'qb7',  q:'주말 아침, 가장 먼저?', a:{t:'러닝·산책으로 몸 깨우기', tag:'액티브'}, b:{t:'늦잠 + 브런치로 힐링', tag:'힐링러'}, split:48},
+  {id:'qb8',  q:'데이트 시간대는?', a:{t:'햇살 좋은 낮 데이트', tag:'낮데이트파'}, b:{t:'조명 예쁜 야경 데이트', tag:'야경수집가'}, split:58},
+  {id:'qb9',  q:'모임에서 내 스타일은?', a:{t:'새 사람들과 왁자지껄 인싸', tag:'인싸기질'}, b:{t:'소수 정예 깊은 대화', tag:'소수정예'}, split:65},
+  {id:'qb10', q:'기분 전환 여행 가면?', a:{t:'맛집 리스트 완주', tag:'맛집탐험'}, b:{t:'카페에서 수다 힐링', tag:'카페수다'}, split:54},
+  {id:'qb11', q:'미션 끝나고 정산은?', a:{t:'각자 계산 깔끔하게', tag:'각자계산'}, b:{t:'한 명이 쏘고 다음에 갚기', tag:'돌아가며쏘기'}, split:66},
+  {id:'qb12', q:'노래방 가면?', a:{t:'고음 질러 스트레스 해소', tag:'고음장인'}, b:{t:'조용히 듣고 박수 치기', tag:'관객형'}, split:59},
+  {id:'qb13', q:'비 오는 날 번개는?', a:{t:'방탈출·보드게임 실내파', tag:'실내파'}, b:{t:'우산 쓰고 카페 산책', tag:'우산산책러'}, split:62},
+  {id:'qb14', q:'메시지 답장 스타일?', a:{t:'빠르게 이모지 폭격', tag:'빠답러'}, b:{t:'생각 정리해서 한 번에', tag:'한번에답장'}, split:47},
+  {id:'qb15', q:'주말, 팝업 vs 집콕?', a:{t:'새 팝업 구경 가기', tag:'팝업헌터'}, b:{t:'집에서 넷플릭스 정주행', tag:'집콕러'}, split:53},
+  {id:'qb16', q:'미션 장소 고르는 기준?', a:{t:'집에서 가까운 곳', tag:'동네상권'}, b:{t:'분위기 좋으면 멀어도 OK', tag:'분위기우선'}, split:56},
+  {id:'qb17', q:'사진 찍힐 때 나는?', a:{t:'포즈 자신 있어요', tag:'포토제닉'}, b:{t:'남이 찍어 준 자연스러운 컷', tag:'자연스러운컷'}, split:51},
+  {id:'qb18', q:'커피 취향은?', a:{t:'아이스 아메리카노 냉커피파', tag:'아아파'}, b:{t:'달콤한 라떼·디저트파', tag:'디저트파'}, split:63},
+  {id:'qb19', q:'첫 대화에서 끌리는 건?', a:{t:'유머 코드가 맞는 드립', tag:'유머코드'}, b:{t:'진솔한 고민과 이야기', tag:'진솔대화'}, split:49},
+  {id:'qb20', q:'좋은 번개였던 날, 끝나고?', a:{t:'바이바이 하고 바로 귀가', tag:'쿨해산러'}, b:{t:'좋았으면 다음 모임 약속', tag:'재회약속'}, split:60}
+];
+
+/* ---------------- 별명(닉네임) 데이터 ---------------- */
+var NICK_PLACES = ['성수','연남','한강','강남','홍대','잠실','을지로','건대','한남','판교','해운대','광안리','서면','동성로','전주','제주','애월','강릉','춘천','송도','일산','분당','수원','대전','광주','대구','속초','양양','여수','경주','포항','천안','청주','원주','망원','북촌','이태원','잠원','가로수길'];
+var NICK_MOODS = ['느림보','수다쟁이','커피중독','야경','주말','퇴근후','조용한','배고픈','산뜻한','게으른','열정','새벽','노을','혼밥','워라밸','엉뚱한','반짝','따뜻한','동네','취향'];
+var NICK_ROLES = ['러너','산책러','탐험가','수집가','장인','요원','왕','마스터','전문가','모험가','감성러','큐레이터','매니아','헌터','연구원','기록가','소믈리에','플래너','가이드','고수'];
+var NICK_FUN = ['오늘만 외향인','삼겹살 굽는 장인','보드게임 훈수왕','혼밥 탈출 요원','강아지 바라기','주말 팝업 탐험가','조용한 드립커피러','야경 수집가','퇴근후 산책러','연남 커피중독','성수 수다쟁이','한강 느림보 러너','을지로 노포 헌터','노래방 고음 장인','떡볶이 소믈리에','방탈출 힌트 요정','독서 토론 마스터','캠핑 불멍 수집가','필름 카메라 산책러','피크닉 돗자리 장인','고기 굽는 타이밍 천재','와인 한잔 소믈리에','새벽 러닝 기록가','주말 아침 브런치러','동네 맛집 지도 제작자','게임 캐리 요정','사진 각도 연구원','오늘도 의욕 충전왕','퇴근길 커피 수다러','한강 돗자리 큐레이터','전시 보는 척하는 산책러'];
+
+function cleanNick(s){
+  var v = String(s == null ? '' : s).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if(v.length > 16) v = v.slice(0, 16).replace(/\s+$/g, '');
+  return v;
+}
+function pickOne(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function genNick(){
+  var cur = state.nickname, out = '';
+  for(var tries = 0; tries < 40; tries++){
+    var r = Math.random();
+    if(r < 0.30){
+      out = pickOne(NICK_FUN);
+    } else if(r < 0.60){
+      out = pickOne(NICK_PLACES) + ' ' + pickOne(NICK_MOODS) + ' ' + pickOne(NICK_ROLES);
+    } else if(r < 0.82){
+      out = pickOne(NICK_PLACES) + ' ' + pickOne(NICK_MOODS);
+    } else {
+      out = pickOne(NICK_PLACES) + ' ' + pickOne(NICK_ROLES);
+    }
+    out = cleanNick(out);
+    if(out && out !== cur) break;
+  }
+  if(!out || out === cur) out = pickOne(NICK_FUN);
+  return out;
+}
+
+var QUICK = [
+  {id:'q1', mode:'quick', cat:'run', title:'오늘 20:00 · 한강 뚝섬 30분 슬로우 러닝', time:'오늘 20:00', dur:'40분', place:'뚝섬한강공원 2번 출입구', party:2, cap:4, score:94, lat:37.5314, lng:127.0668,
+   vibes:['초보환영','노알코올','수다적당히','끝나면 쿨해산'],
+   host:{name:'지민', emoji:'🏃‍♀️'}, member:{name:'하준', emoji:'😎'},
+   greet:'오늘 20:00 뚝섬 2번 출입구 앞에서 만나요! 페이스는 7분대, 말 없이 뛰어도 완전 괜찮아요 🏃',
+   greet2:'저도 슬로우 러닝 처음인데 같이 뛰면 덜 어색할 것 같아요 ㅎㅎ',
+   ice:'최근에 제일 기분 좋았던 5분은 언제였어요?'},
+  {id:'q2', mode:'quick', cat:'food', title:'오늘 19:30 · 성수 삼겹살 딱 1시간 반', time:'오늘 19:30', dur:'1시간 30분', place:'성수동 삼겹살 골목', party:3, cap:4, score:91, lat:37.5438, lng:127.0526,
+   vibes:['회식 아님','1시간 반만','각자 계산','끝나면 쿨해산'],
+   host:{name:'현우', emoji:'🥓'}, member:{name:'서연', emoji:'🍋'},
+   greet:'19:30에 성수 삼겹살 골목 입구에서 봬요! 1시간 반 딱 먹고 각자 계산, 깔끔하게 해산해요 🙌',
+   greet2:'고기 굽는 거 자신 있는데 제가 옆에서 도와드릴게요 ㅋㅋ',
+   ice:'고기엔 뭐가 국룰이라고 생각하세요? 파절이 vs 명이나물'},
+  {id:'q3', mode:'quick', cat:'cafe', title:'오늘 18:40 · 연남 노트북 집중 2시간', time:'오늘 18:40', dur:'2시간', place:'연남동 조용한 카페 (콘센트 완비)', party:1, cap:3, score:88, lat:37.5622, lng:126.9230,
+   vibes:['카공 모드','대화 최소','콘센트 있음','각자 할 일'],
+   host:{name:'수아', emoji:'💻'}, member:{name:'도현', emoji:'📓'},
+   greet:'18:40에 연남동 카페 입구에서 만나요. 각자 할 일 2시간 집중하고 끝나면 3분만 인사해요 ☕',
+   greet2:'저는 이력서 쓰러 갑니다. 조용히만 하면 돼요 ㅎㅎ',
+   ice:'오늘 꼭 끝내고 싶은 일 하나는 뭐예요?'},
+  {id:'q4', mode:'quick', cat:'expo', title:'주말 14:00 · 한남 전시 보고 드립커피', time:'주말 14:00', dur:'1시간 40분', place:'한남동 전시 공간 → 드립커피집', party:2, cap:4, score:92, lat:37.5343, lng:127.0012,
+   vibes:['천천히 관람','드립커피','사진 환영','취향 토크'],
+   host:{name:'도윤', emoji:'🎨'}, member:{name:'지아', emoji:'📷'},
+   greet:'주말 14:00 한남 전시 공간 앞에서 봬요! 천천히 보고 근처 드립커피집에서 20분만 얘기해요 ☕',
+   greet2:'사진 좋아해서 필름 카메라 들고 갈게요 📷',
+   ice:'요즘 제일 인상 깊게 본 전시나 영화는 뭐였어요?'},
+  {id:'q5', mode:'quick', cat:'run', title:'오늘 21:00 · 잠실 야경 3km 가볍게 러닝 & 붕어빵', time:'오늘 21:00', dur:'50분', place:'잠실 한강공원 야경 명소', party:2, cap:5, score:95, lat:37.5148, lng:127.0820,
+   vibes:['초보환영','야경 맛집','붕어빵 보상','끝나면 쿨해산'],
+   host:{name:'유나', emoji:'🌙'}, member:{name:'태오', emoji:'🏃'},
+   greet:'21:00 잠실 한강공원 야경 명소에서 출발! 3km 천천히 뛰고 붕어빵 하나씩 먹고 해산해요 🌙',
+   greet2:'팥 vs 슈크림 미리 정해 오세요 ㅋㅋㅋ',
+   ice:'야경 보면서 듣기 좋은 노래 한 곡만 추천해 주세요 🎧'},
+  {id:'q6', mode:'quick', cat:'cafe', title:'오늘 19:00 · 강남 퇴근길 30분 커피 수다', time:'오늘 19:00', dur:'30분', place:'강남역 11번 출구 카페', party:1, cap:4, score:87, lat:37.4979, lng:127.0276,
+   vibes:['퇴근길 번개','30분만','노알코올','수다적당히'],
+   host:{name:'민재', emoji:'☕'}, member:{name:'하린', emoji:'🌷'},
+   greet:'19:00 강남역 11번 출구 앞에서 만나 카페 들어가요. 30분만 커피 마시고 쿨하게 해산! ☕',
+   greet2:'퇴근하고 딱 커피 한 잔만 하고 싶었어요 ㅎㅎ',
+   ice:'오늘 하루를 한 단어로 표현하면 뭐예요?'}
+];
+
+var MIX = [
+  {id:'m1', mode:'mix', fmt:'2:2', cat:'보드게임', title:'2:2 성수 보드게임 & 논알코올 하이볼', time:'오늘 19:30', dur:'2시간', place:'성수동 보드게임 라운지', total:4, male:2, female:1, age:'20대~30대 초반', chem:92, lat:37.5460, lng:127.0520,
+   vibes:['보드게임 초보환영','논알코올','웃음 보장','끝나면 쿨해산'],
+   host:{name:'재원', emoji:'🎲'}, member:{name:'하나', emoji:'🍹'},
+   greet:'오늘 19:30 성수 보드게임 라운지에서 봬요! 논알코올 하이볼 한 잔씩 하면서 가볍게 한 판 돌려요 🎲',
+   greet2:'보드게임 하나도 몰라도 괜찮아요, 제가 룰 설명해 드릴게요 ㅎㅎ',
+   ice:'보드게임에서 지면 어떤 반응 나오는 편이에요? ㅋㅋ'},
+  {id:'m2', mode:'mix', fmt:'3:3', cat:'피크닉', title:'3:3 한강 피크닉 & 폴라로이드 미션', time:'주말 15:00', dur:'2시간 30분', place:'한강 뚝섬 피크닉 존', total:6, male:2, female:2, age:'20대~30대 초반', chem:89, lat:37.5300, lng:127.0692,
+   vibes:['돗자리 준비완료','폴라로이드','간식 각자 하나','노알코올'],
+   host:{name:'서준', emoji:'🧺'}, member:{name:'아린', emoji:'📸'},
+   greet:'주말 15:00 뚝섬 피크닉 존 3번 나무 아래요! 돗자리랑 폴라로이드는 제가 챙겨갈게요 🧺',
+   greet2:'간식 하나씩만 들고 오면 돼요. 저는 딸기랑 마카롱 갑니다 🍓',
+   ice:'폴라로이드로 제일 남기고 싶은 순간은 언제예요?'},
+  {id:'m3', mode:'mix', fmt:'2:2', cat:'cafe', title:'2:2 연남 브런치 & 취향 밸런스 토크', time:'일요일 11:00', dur:'1시간 30분', place:'연남동 브런치 카페', total:4, male:1, female:2, age:'20대 후반~30대 초반', chem:94, lat:37.5610, lng:126.9255,
+   vibes:['브런치 맛집','억지 질문 금지','자연스러운 대화','끝나면 쿨해산'],
+   host:{name:'유진', emoji:'🥐'}, member:{name:'민서', emoji:'🍳'},
+   greet:'일요일 11:00 연남동 브런치 카페에서 봬요! 예약은 제 이름으로 해뒀어요 🥐',
+   greet2:'질문 카드 보고 편한 것만 골라서 대답해요. 억지로 다 대답 안 해도 돼요 ㅎㅎ',
+   ice:'주말 아침에 제일 먼저 하는 일은 뭐예요?'},
+  {id:'m4', mode:'mix', fmt:'3:3', cat:'영화', title:'3:3 을지로 방탈출 후 치맥', time:'토요일 18:00', dur:'3시간', place:'을지로3가 방탈출 → 치킨집', total:6, male:2, female:1, age:'20대~30대 중반', chem:90, lat:37.5662, lng:126.9912,
+   vibes:['방탈출 초보환영','팀워크 상승','치맥은 선택','끝나면 쿨해산'],
+   host:{name:'건우', emoji:'🔓'}, member:{name:'소희', emoji:'🍗'},
+   greet:'토요일 18:00 을지로3가 방탈출 앞에서 봬요! 난이도는 무난한 걸로 예약하려고 해요 🔓',
+   greet2:'방탈출 나오면 바로 앞 치킨집 가서 한 잔 해요. 안 마셔도 완전 괜찮아요 🍗',
+   ice:'방탈출에서 본인은 어떤 역할인 것 같아요? 힌트 요정 vs 열쇠꾼'},
+  {id:'m5', mode:'mix', fmt:'2:2', cat:'한잔', title:'2:2 잠실 루프탑 야경 & 무알코올 칵테일', time:'오늘 21:00', dur:'1시간 30분', place:'잠실 루프탑 라운지', total:4, male:1, female:2, age:'20대~30대 초반', chem:96, lat:37.5140, lng:127.0810,
+   vibes:['야경 뷰','무알코올','사진 환영','끝나면 쿨해산'],
+   host:{name:'채린', emoji:'🌃'}, member:{name:'우진', emoji:'🍸'},
+   greet:'오늘 21:00 잠실 루프탑 라운지 입구에서 봬요! 야경 좋은 자리로 잡아둘게요 🌃',
+   greet2:'무알코올 칵테일 맛집이래요. 저는 모히토 논알코올로 갑니다 🍸',
+   ice:'오늘 하루 중 제일 예쁜 하늘은 몇 시쯤이었어요?'}
+];
+
+/* ---------------- 상태 · 저장 ---------------- */
+var state = {
+  tab:'quick', fq:'all', fm:'all',
+  joined:{}, custom:{}, prefs:{match:false, boom:false, qcard:false}, chats:{},
+  sheet:null, sheetId:null, mode:'quick', fmt:'2:2', cat:'cafe', armLeave:null,
+  region:'서울', hood:'강남', nickname:'',
+  autoGps:true, geoState:'idle',
+  wallet:{tickets:1, deposit:0, plus:false, bolts:0}, boost:{},
+  checkout:null, pendingJoin:null,
+  quiz:{date:'', played:0, seen:[], traits:[], earned:0}, quizRound:null, quizView:'play',
+  loc:{region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng, mode:DEFAULT_LOC.mode, radius:DEFAULT_LOC.radius}
+};
+var toastTimer = null;
+
+function $(id){ return document.getElementById(id); }
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    if(c === '&') return '&amp;';
+    if(c === '<') return '&lt;';
+    if(c === '>') return '&gt;';
+    if(c === '"') return '&quot;';
+    return '&#39;';
+  });
+}
+
+function readJSON(key, fb){
+  try{
+    var raw = localStorage.getItem(key);
+    if(raw == null) return fb;
+    var v = JSON.parse(raw);
+    return v == null ? fb : v;
+  }catch(e){ return fb; }
+}
+
+function keysWith(prefix){
+  var out = [];
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf(prefix) === 0) out.push(k.slice(prefix.length));
+    }
+  }catch(e){}
+  return out;
+}
+
+function loadState(){
+  var fq = null, fm = null, nickRaw = null;
+  try{ fq = localStorage.getItem('filter.quick'); fm = localStorage.getItem('filter.mix'); nickRaw = localStorage.getItem('profile.nickname'); }catch(e){}
+  state.nickname = cleanNick(nickRaw);
+  var okq = false, okm = false;
+  FQ.forEach(function(f){ if(f.k === fq) okq = true; });
+  FM.forEach(function(f){ if(f.k === fm) okm = true; });
+  state.fq = okq ? fq : 'all';
+  state.fm = okm ? fm : 'all';
+
+  keysWith('joined.').forEach(function(id){
+    var v = readJSON('joined.' + id, {at:0});
+    state.joined[id] = (v && typeof v === 'object') ? v : {at:0};
+  });
+  keysWith('custom.').forEach(function(id){
+    var m = readJSON('custom.' + id, null);
+    if(m && m.id && m.title) state.custom[m.id] = m;
+  });
+  PREFS.forEach(function(p){
+    var v = null;
+    try{ v = localStorage.getItem('pref.' + p.k); }catch(e){}
+    state.prefs[p.k] = (v === '1');
+  });
+
+  /* 내 위치·반경 설정 복원 (없으면 메모리 기본값 서울 · 성수 / 전체) */
+  var lRegion = null, lHood = null, lLat = null, lLng = null, lMode = null, lRad = null;
+  try{
+    lRegion = localStorage.getItem('loc.region'); lHood = localStorage.getItem('loc.hood');
+    lLat = localStorage.getItem('loc.lat'); lLng = localStorage.getItem('loc.lng');
+    lMode = localStorage.getItem('loc.mode'); lRad = localStorage.getItem('loc.radius');
+  }catch(e){}
+  var okRad = false;
+  RADII.forEach(function(r){ if(r.k === lRad) okRad = true; });
+  var latN = (lLat == null || lLat === '') ? NaN : Number(lLat);
+  var lngN = (lLng == null || lLng === '') ? NaN : Number(lLng);
+  var hasLL = isFinite(latN) && isFinite(lngN);
+  var reg = (lRegion && REGION_MAP[lRegion]) ? lRegion : '';
+  var hood = '';
+  if(lHood){
+    if(reg && REGION_MAP[reg].indexOf(lHood) >= 0){ hood = lHood; }
+    else {
+      var gr = regionOfHood(lHood);
+      if(gr){ reg = gr; hood = lHood; }
+    }
+  }
+  if(!reg && !hood){
+    if(hasLL){
+      var ne = nearestPlace(latN, lngN);
+      reg = ne.region; hood = ne.hood;
+    } else if(lRegion && REGION_MAP[lRegion]){
+      reg = lRegion; hood = REGION_MAP[lRegion][0];
+    } else {
+      reg = DEFAULT_LOC.region; hood = DEFAULT_LOC.hood;
+    }
+  } else if(reg && !hood){
+    hood = REGION_MAP[reg][0];
+  } else if(!reg && hood){
+    reg = regionOfHood(hood) || DEFAULT_LOC.region;
+    if(!REGION_MAP[reg] || REGION_MAP[reg].indexOf(hood) < 0){ hood = REGION_MAP[reg][0]; }
+  }
+  if(!REGION_MAP[reg] || REGION_MAP[reg].indexOf(hood) < 0){
+    if(hasLL){ var ne2 = nearestPlace(latN, lngN); reg = ne2.region; hood = ne2.hood; }
+    else { reg = DEFAULT_LOC.region; hood = DEFAULT_LOC.hood; }
+  }
+  var baseC = coordsFor(reg, hood);
+  var gpsMode = (lMode === 'gps' && hasLL) || (!lRegion && !lHood && hasLL);
+  state.loc = {
+    region: reg, hood: hood,
+    lat: hasLL ? latN : baseC[0],
+    lng: hasLL ? lngN : baseC[1],
+    mode: gpsMode ? 'gps' : 'pick',
+    radius: okRad ? lRad : DEFAULT_LOC.radius
+  };
+  /* 직접 고른 동네(loc.mode='pick')만 수동 고정. 저장값이 없거나 GPS 모드면 앱 열 때 자동 GPS */
+  state.autoGps = (lMode !== 'pick');
+  state.geoState = state.autoGps ? 'idle' : 'manual';
+
+  /* 지갑·부스트 복원 (저장값이 없으면 메모리 기본값만: 매칭권 1장 · 보증금 0원 · 무료 · ⚡ 0번개) */
+  var wT = null, wD = null, wP = null, wB = null;
+  try{ wT = localStorage.getItem('wallet.tickets'); wD = localStorage.getItem('wallet.deposit'); wP = localStorage.getItem('wallet.plus'); wB = localStorage.getItem('wallet.bolts'); }catch(e){}
+  var tN = parseInt(wT, 10), dN = parseInt(wD, 10), bN = parseInt(wB, 10);
+  state.wallet = {
+    tickets: (isFinite(tN) && tN >= 0) ? tN : 1,
+    deposit: (isFinite(dN) && dN >= 0) ? dN : 0,
+    plus: (wP === '1' || wP === 'true'),
+    bolts: (isFinite(bN) && bN >= 0) ? Math.floor(bN) : 0
+  };
+  state.boost = {};
+  keysWith('boost.').forEach(function(id){
+    var bv = null;
+    try{ bv = localStorage.getItem('boost.' + id); }catch(e){}
+    if(bv === '1' || bv === 'true') state.boost[id] = true;
+  });
+
+  /* 🎯 퀴즈 상태 복원 — 오늘 날짜가 아니면 메모리에서만 0으로 시작 (부팅 시 localStorage 쓰기 0회) */
+  var qDate = null, qPlayed = null, qSeen = null, qTraits = null, qEarned = null;
+  try{
+    qDate = localStorage.getItem('quiz.date'); qPlayed = localStorage.getItem('quiz.played');
+    qSeen = localStorage.getItem('quiz.seen'); qTraits = localStorage.getItem('quiz.traits');
+    qEarned = localStorage.getItem('quiz.earned');
+  }catch(e){}
+  var todayNow = todayStr();
+  state.quiz = {date: todayNow, played: 0, seen: [], traits: [], earned: 0};
+  state.quizRound = null;
+  state.quizView = 'play';
+  if(qDate === todayNow){
+    var pN = parseInt(qPlayed, 10);
+    state.quiz.played = (isFinite(pN) && pN >= 0) ? Math.min(QUIZ_DAILY, pN) : 0;
+    if(qSeen){
+      var seenArr = String(qSeen).split(',');
+      for(var si = 0; si < seenArr.length; si++){
+        var sid = seenArr[si].replace(/^\s+|\s+$/g, '');
+        if(sid && state.quiz.seen.indexOf(sid) < 0) state.quiz.seen.push(sid);
+      }
+    }
+    if(qTraits){
+      try{
+        var tArr = JSON.parse(qTraits);
+        if(tArr && typeof tArr.push === 'function'){
+          for(var ti = 0; ti < tArr.length && state.quiz.traits.length < 20; ti++){
+            var tv = String(tArr[ti] == null ? '' : tArr[ti]).replace(/^\s+|\s+$/g, '').slice(0, 24);
+            if(tv) state.quiz.traits.push(tv);
+          }
+        }
+      }catch(e){}
+    }
+    var eN = parseInt(qEarned, 10);
+    state.quiz.earned = (isFinite(eN) && eN >= 0) ? eN : 0;
+  }
+}
+
+function getChat(id){
+  if(state.chats[id]) return state.chats[id];
+  var arr = readJSON('chat.' + id, []);
+  if(!arr || typeof arr.push !== 'function') arr = [];
+  state.chats[id] = arr;
+  return arr;
+}
+
+function saveChat(id, arr){
+  try{ localStorage.setItem('chat.' + id, JSON.stringify(arr)); }catch(e){}
+}
+
+/* ---------------- 조회 헬퍼 ---------------- */
+function findMission(id){
+  var i;
+  for(i = 0; i < QUICK.length; i++){ if(QUICK[i].id === id) return QUICK[i]; }
+  for(i = 0; i < MIX.length; i++){ if(MIX[i].id === id) return MIX[i]; }
+  if(state.custom[id]) return state.custom[id];
+  return null;
+}
+
+function quickMissions(){
+  var mine = Object.keys(state.custom)
+    .filter(function(id){ return state.custom[id].mode === 'quick'; })
+    .map(function(id){ return state.custom[id]; })
+    .sort(customSort);
+  return mine.concat(QUICK);
+}
+
+function mixMissions(){
+  var mine = Object.keys(state.custom)
+    .filter(function(id){ return state.custom[id].mode === 'mix'; })
+    .map(function(id){ return state.custom[id]; })
+    .sort(customSort);
+  return mine.concat(MIX);
+}
+
+/* 내가 만든 미션 정렬 — 🚀 부스트한 미션이 항상 맨 위로 */
+function customSort(a, b){
+  var ba = state.boost[a.id] ? 1 : 0, bb = state.boost[b.id] ? 1 : 0;
+  if(ba !== bb) return bb - ba;
+  return (b.createdAt || 0) - (a.createdAt || 0);
+}
+
+function quickFilled(m){
+  return Math.min((m.party || 0) + (state.joined[m.id] ? 1 : 0), m.cap);
+}
+function mixFilled(m){
+  return (m.customMix ? 0 : (m.male + m.female)) + (state.joined[m.id] ? 1 : 0);
+}
+function mixRemaining(m){
+  return Math.max(0, m.total - mixFilled(m));
+}
+
+function calcScore(seed){
+  var h = 0, s = String(seed || '');
+  for(var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) % 997; }
+  return 88 + (h % 10);
+}
+
+/* 별명 헬퍼 */
+function myNick(){ return state.nickname || ''; }
+function nickOrAnon(){ return state.nickname || '익명 메이트'; }
+function meChatName(){ return nickOrAnon() + ' (나)'; }
+function hostNameOf(m){
+  if(!m) return '나';
+  if(m.mine) return state.nickname || '나';
+  return (m.host && m.host.name) || '멤버';
+}
+
+/* ---------------- 지갑 · 스토어 헬퍼 ---------------- */
+function won(n){
+  var v = Math.round(Number(n) || 0);
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function isBoosted(m){ return !!(m && state.boost[m.id]); }
+function headerShopText(){
+  if(state.wallet.plus) return '👑 플러스';
+  if(state.wallet.tickets > 0) return '🎟️ ' + state.wallet.tickets + '장';
+  return '💎 플러스';
+}
+function saveWalletTickets(n){
+  state.wallet.tickets = n;
+  try{ localStorage.setItem('wallet.tickets', String(n)); }catch(e){}
+}
+function saveWalletDeposit(n){
+  state.wallet.deposit = n;
+  try{ localStorage.setItem('wallet.deposit', String(n)); }catch(e){}
+}
+function saveWalletPlus(on){
+  state.wallet.plus = !!on;
+  try{
+    if(on) localStorage.setItem('wallet.plus', '1');
+    else localStorage.removeItem('wallet.plus');
+  }catch(e){}
+}
+function saveWalletBolts(n){
+  var v = Math.max(0, Math.floor(Number(n) || 0));
+  state.wallet.bolts = v;
+  try{ localStorage.setItem('wallet.bolts', String(v)); }catch(e){}
+}
+function renderWalletUI(){
+  var w = state.wallet;
+  var hs = $('headerShop');
+  if(hs){
+    hs.textContent = headerShopText();
+    if(hs.setAttribute) hs.setAttribute('aria-label', '내 지갑 · 매칭권 ' + w.tickets + '장 · 보증금 ' + won(w.deposit) + '원 · ⚡ ' + w.bolts + '번개 · ' + (w.plus ? '플러스 멤버십' : '무료 멤버십') + ' · 스토어 열기');
+    if(hs.classList){
+      hs.classList.toggle('plus', !!w.plus);
+      hs.classList.toggle('zero', !w.plus && w.tickets <= 0);
+    }
+  }
+  var wt = $('walletTickets'); if(wt) wt.textContent = w.tickets + '장';
+  var wd = $('walletDeposit'); if(wd) wd.textContent = won(w.deposit) + '원';
+  var wp = $('walletPlus'); if(wp) wp.textContent = w.plus ? '플러스' : '무료';
+  var wbl = $('walletBolts'); if(wbl) wbl.textContent = w.bolts + '번개';
+  var wb = $('walletBadge'); if(wb) wb.textContent = w.plus ? '👑 플러스 멤버십' : '무료 멤버십';
+  var wc = $('walletCard'); if(wc && wc.classList) wc.classList.toggle('plus', !!w.plus);
+  var ws = $('walletSummary'); if(ws) ws.textContent = '🎟️ 매칭권 ' + w.tickets + '장 · 🛡️ 보증금 ' + won(w.deposit) + '원 · ⚡ 번개 ' + w.bolts + '번개 · 👑 ' + (w.plus ? '플러스' : '무료');
+  var st = $('shopWalletTickets'); if(st) st.textContent = w.tickets + '장';
+  var sd = $('shopWalletDeposit'); if(sd) sd.textContent = won(w.deposit) + '원';
+  var sp = $('shopWalletPlus'); if(sp) sp.textContent = w.plus ? '플러스' : '무료';
+  var sb = $('shopWalletBolts'); if(sb) sb.textContent = w.bolts + '번개';
+}
+function refreshWalletUI(){
+  renderWalletUI();
+  renderMixList();
+  renderJoinList();
+  renderQuizUI();
+}
+
+/* ---------------- 🎯 동네 취향 밸런스 퀴즈 · ⚡ 번개 헬퍼 ---------------- */
+function todayStr(){
+  var d = new Date();
+  var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+}
+function findQuizQ(id){
+  for(var i = 0; i < QUIZ_QUESTIONS.length; i++){
+    if(QUIZ_QUESTIONS[i].id === id) return QUIZ_QUESTIONS[i];
+  }
+  return null;
+}
+/* 오늘 날짜로 순서를 돌려 매일 다른 5문제가 나오게 한다 (같은 날엔 항상 같은 순서) */
+function quizOrder(){
+  var qs = QUIZ_QUESTIONS, out = [];
+  var h = 0, s = todayStr();
+  for(var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) % 9973; }
+  for(var j = 0; j < qs.length; j++){ out.push(qs[(h + j) % qs.length]); }
+  return out;
+}
+function makeQuizRound(){
+  var order = quizOrder(), seen = state.quiz.seen || [];
+  for(var i = 0; i < order.length; i++){
+    if(seen.indexOf(order[i].id) < 0) return {qid: order[i].id, picked: null, earned: 0, majority: false};
+  }
+  return {qid: order[0].id, picked: null, earned: 0, majority: false};
+}
+/* 날짜가 바뀌었으면 메모리에서만 0으로 리셋 (저장은 사용자 동작 때만) */
+function ensureQuizToday(){
+  var today = todayStr();
+  if(!state.quiz || typeof state.quiz !== 'object'){
+    state.quiz = {date: today, played: 0, seen: [], traits: [], earned: 0};
+    state.quizRound = null; state.quizView = 'play';
+    return true;
+  }
+  if(state.quiz.date !== today){
+    state.quiz = {date: today, played: 0, seen: [], traits: [], earned: 0};
+    state.quizRound = null; state.quizView = 'play';
+    return true;
+  }
+  return false;
+}
+function saveQuizState(){
+  var q = state.quiz;
+  var today = todayStr();
+  q.date = today;
+  try{
+    localStorage.setItem('quiz.date', today);
+    localStorage.setItem('quiz.played', String(q.played));
+    localStorage.setItem('quiz.seen', (q.seen || []).join(','));
+    localStorage.setItem('quiz.traits', JSON.stringify(q.traits || []));
+    localStorage.setItem('quiz.earned', String(q.earned || 0));
+  }catch(e){}
+}
+function quizTraitCounts(){
+  var arr = state.quiz.traits || [], map = {}, order = [];
+  for(var i = 0; i < arr.length; i++){
+    var t = arr[i];
+    if(!map[t]){ map[t] = {tag: t, count: 0, first: i}; order.push(map[t]); }
+    map[t].count += 1;
+  }
+  order.sort(function(a, b){ return (b.count - a.count) || (a.first - b.first); });
+  return order;
+}
+function topQuizTraits(n){
+  return quizTraitCounts().slice(0, n).map(function(o){ return o.tag; });
+}
+function openQuiz(){
+  ensureQuizToday();
+  state.checkout = null; state.pendingJoin = null;
+  state.sheet = 'quiz'; state.sheetId = null;
+  if(state.quiz.played >= QUIZ_DAILY){
+    state.quizView = 'report';
+    state.quizRound = null;
+  } else {
+    state.quizView = 'play';
+    if(!state.quizRound || !findQuizQ(state.quizRound.qid)) state.quizRound = makeQuizRound();
+  }
+  renderSheet();
+}
+function quizPick(side){
+  if(state.sheet !== 'quiz' || state.quizView !== 'play') return false;
+  if(side !== 'a' && side !== 'b') return false;
+  ensureQuizToday();
+  if(state.quiz.played >= QUIZ_DAILY) return false;
+  var r = state.quizRound;
+  if(!r || !findQuizQ(r.qid)){ r = makeQuizRound(); state.quizRound = r; }
+  if(r.picked) return false;
+  var q = findQuizQ(r.qid);
+  if(!q) return false;
+  var bPct = 100 - q.split;
+  var majority = (side === 'a') ? (q.split > bPct) : (bPct > q.split);
+  var earned = QUIZ_BASE + (majority ? QUIZ_BONUS : 0);
+  r.picked = side; r.earned = earned; r.majority = majority;
+  state.quiz.played = Math.min(QUIZ_DAILY, state.quiz.played + 1);
+  if(state.quiz.seen.indexOf(q.id) < 0) state.quiz.seen.push(q.id);
+  var tag = (side === 'a') ? q.a.tag : q.b.tag;
+  state.quiz.traits.push(tag);
+  state.quiz.earned = (Number(state.quiz.earned) || 0) + earned;
+  saveQuizState();
+  saveWalletBolts(state.wallet.bolts + earned);
+  renderSheet();
+  renderWalletUI();
+  renderQuizUI();
+  showToast('⚡ +' + earned + ' 번개 획득! · 보유 ' + state.wallet.bolts + '번개');
+  return true;
+}
+function quizNext(){
+  if(state.sheet !== 'quiz') return false;
+  ensureQuizToday();
+  if(state.quiz.played >= QUIZ_DAILY){
+    state.quizView = 'report';
+    state.quizRound = null;
+    renderSheet();
+    return true;
+  }
+  state.quizView = 'play';
+  state.quizRound = makeQuizRound();
+  renderSheet();
+  return true;
+}
+function quizResetToday(){
+  state.quiz = {date: todayStr(), played: 0, seen: [], traits: [], earned: 0};
+  state.quizRound = makeQuizRound();
+  state.quizView = 'play';
+  saveQuizState();
+  renderSheet();
+  renderQuizUI();
+  renderWalletUI();
+  showToast('🎯 시안 테스트: 오늘 판수를 리셋했어요 · 다시 5판 도전!');
+  return true;
+}
+function exchangeBoltTicket(){
+  if(state.wallet.bolts < QUIZ_EXCHANGE) return false;
+  saveWalletBolts(state.wallet.bolts - QUIZ_EXCHANGE);
+  saveWalletTickets(state.wallet.tickets + 1);
+  var msg = '🎉 ⚡ ' + QUIZ_EXCHANGE + '번개로 🎟️ 믹스 매칭권 1장을 교환했어요! (체험)';
+  var pj = state.pendingJoin;
+  if(pj && !state.joined[pj]){
+    var pm = findMission(pj);
+    if(pm && pm.mode === 'mix' && (state.wallet.plus || state.wallet.tickets > 0)){
+      state.pendingJoin = null;
+      state.sheet = 'shop';
+      renderSheet();
+      refreshWalletUI();
+      showToast(msg);
+      onJoin(pj);
+      return true;
+    }
+  }
+  if(state.sheet === 'shop' && !state.checkout) renderSheet();
+  refreshWalletUI();
+  showToast(msg);
+  return true;
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderTabs(){
+  ['quick','mix','room'].forEach(function(t){
+    var btn = $('tab-' + t);
+    if(btn) btn.setAttribute('aria-selected', state.tab === t ? 'true' : 'false');
+    var pane = $('pane-' + t);
+    if(pane) pane.hidden = (state.tab !== t);
+  });
+}
+
+function renderQuickFilters(){
+  var box = $('quickFilters');
+  if(!box) return;
+  box.innerHTML = FQ.map(function(f){
+    return '<button type="button" class="chip" data-action="filter-quick" data-val="' + f.k + '" aria-pressed="' + (state.fq === f.k ? 'true' : 'false') + '">' + esc(f.l) + '</button>';
+  }).join('');
+}
+
+function renderMixFilters(){
+  var box = $('mixFilters');
+  if(!box) return;
+  box.innerHTML = FM.map(function(f){
+    return '<button type="button" class="chip" data-action="filter-mix" data-val="' + f.k + '" aria-pressed="' + (state.fm === f.k ? 'true' : 'false') + '">' + esc(f.l) + '</button>';
+  }).join('');
+}
+
+function quickCardHTML(m){
+  var jn = !!state.joined[m.id];
+  var bst = isBoosted(m);
+  var filled = quickFilled(m);
+  var full = filled >= m.cap;
+  var seats = '';
+  for(var i = 0; i < m.cap; i++){ seats += '<i class="' + (i < filled ? 'on' : '') + '"></i>'; }
+  var vibes = (m.vibes || []).map(function(v){ return '<span>' + esc(v) + '</span>'; }).join('');
+  var btn;
+  if(jn){
+    btn = '<button type="button" class="cta joined" data-action="join" data-id="' + esc(m.id) + '">✓ 참여중 <small>탭해서 미션톡</small></button>';
+  } else if(full){
+    btn = '<button type="button" class="cta disabled" disabled>정원 마감</button>';
+  } else {
+    btn = '<button type="button" class="cta hot" data-action="join" data-id="' + esc(m.id) + '">참여하기</button>';
+  }
+  return '<article class="card mission-card q-card' + (bst ? ' boosted' : '') + '" data-id="' + esc(m.id) + '">'
+    + '<div class="m-top">'
+    + '<span class="pill hot">🔥 실시간 번개</span>'
+    + (bst ? '<span class="pill boost">🚀 BOOST</span>' : '')
+    + (m.mine ? '<span class="pill mine">내가 만든 미션</span>' : '')
+    + (m.mine ? '<span class="pill host">👑 방장 · ' + esc(hostNameOf(m)) + '</span>' : '')
+    + '<span class="pill cat">' + catEmoji(m.cat) + ' ' + esc(catLabel(m.cat)) + '</span>'
+    + '</div>'
+    + '<h3 class="m-title">' + esc(m.title) + '</h3>'
+    + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
+    + '<div class="party"><span class="party-t"><b>' + filled + '/' + m.cap + '명</b> · AI 성향 ' + m.score + '%</span><span class="seats" aria-hidden="true">' + seats + '</span></div>'
+    + '<div class="vibes q">' + vibes + '</div>'
+    + btn
+    + '</article>';
+}
+
+function mixFeeBadgesHTML(){
+  var fee;
+  if(state.wallet.plus) fee = '<span class="mix-fee plus">👑 플러스 무료</span>';
+  else if(state.wallet.tickets > 0) fee = '<span class="mix-fee">🎟️ 매칭권 1장</span>';
+  else fee = '<span class="mix-fee empty">🎟️ 매칭권 1장 · 지금 0장</span>';
+  return '<div class="mix-fees">' + fee + '<span class="mix-fee dep">🛡️ 보증금 5,000원 환급</span></div>';
+}
+
+function mixCardHTML(m){
+  var jn = !!state.joined[m.id];
+  var bst = isBoosted(m);
+  var total = m.total;
+  var filled = mixFilled(m);
+  var remaining = mixRemaining(m);
+  var urgent = !jn && remaining > 0 && remaining <= 1;
+  var segs = '', segCount = 0, a, b;
+  if(!m.customMix){
+    for(a = 0; a < m.male; a++){ segs += '<i class="s-m"></i>'; segCount++; }
+    for(b = 0; b < m.female; b++){ segs += '<i class="s-f"></i>'; segCount++; }
+  }
+  if(jn && segCount < total){ segs += '<i class="s-me"></i>'; segCount++; }
+  while(segCount < total){ segs += '<i></i>'; segCount++; }
+  var balTxt;
+  if(m.customMix){
+    balTxt = '<b>참여 ' + filled + '명</b> <span class="bal-left">· 성비 자동 매칭</span>';
+  } else {
+    balTxt = '<b>남 ' + m.male + '</b> · <b>여 ' + m.female + '</b> <span class="bal-left">· ' + (remaining > 0 ? remaining + '자리 남음' : '정원 마감') + '</span>';
+  }
+  var vibes = (m.vibes || []).map(function(v){ return '<span>' + esc(v) + '</span>'; }).join('');
+  var btn;
+  if(jn){
+    btn = '<button type="button" class="cta joined-rose" data-action="join" data-id="' + esc(m.id) + '">✓ 신청완료 <small>탭해서 미션톡</small></button>';
+  } else if(remaining <= 0){
+    btn = '<button type="button" class="cta disabled" disabled>정원 마감</button>';
+  } else {
+    btn = '<button type="button" class="cta rose" data-action="join" data-id="' + esc(m.id) + '">같이하기</button>';
+  }
+  return '<article class="card mission-card mix-card' + (bst ? ' boosted' : '') + '" data-id="' + esc(m.id) + '">'
+    + '<div class="m-top">'
+    + '<span class="fmt ' + (m.fmt === '3:3' ? 'f33' : 'f22') + '">' + esc(m.fmt) + '</span>'
+    + (bst ? '<span class="pill boost">🚀 BOOST</span>' : '')
+    + (m.mine ? '<span class="pill mine">내가 만든 미션</span>' : '')
+    + (m.mine ? '<span class="pill host">👑 방장 · ' + esc(hostNameOf(m)) + '</span>' : '')
+    + '<span class="pill cat">' + catEmoji(m.cat) + ' ' + esc(catLabel(m.cat)) + '</span>'
+    + (urgent ? '<span class="pill urgent">⏰ 마감임박</span>' : '')
+    + '<span class="chem">✦ 그룹 케미 <b>' + m.chem + '%</b></span>'
+    + '</div>'
+    + '<h3 class="m-title">' + esc(m.title) + '</h3>'
+    + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
+    + '<div class="balance">'
+    + '<div class="bal-head"><span class="bal-txt">' + balTxt + '</span><span class="age">' + esc(m.age) + '</span></div>'
+    + '<div class="bal-bar" aria-hidden="true">' + segs + '</div>'
+    + '</div>'
+    + '<div class="mix-tags"><span class="ice-tag">🃏 질문 카드 3장 제공</span><span class="chem2"><b>' + filled + '/' + total + '명</b> 참여 중</span></div>'
+    + mixFeeBadgesHTML()
+    + '<div class="vibes m">' + vibes + '</div>'
+    + btn
+    + '</article>';
+}
+
+function quickBaseList(){
+  var list = quickMissions();
+  if(state.fq !== 'all') list = list.filter(function(m){ return m.cat === state.fq; });
+  return list;
+}
+function mixBaseList(){
+  var list = mixMissions();
+  if(state.fm === '22') list = list.filter(function(m){ return m.fmt === '2:2'; });
+  else if(state.fm === '33') list = list.filter(function(m){ return m.fmt === '3:3'; });
+  else if(state.fm === 'urgent') list = list.filter(function(m){ return !state.joined[m.id] && mixRemaining(m) === 1; });
+  return list;
+}
+function nearSort(list){
+  if(state.loc.radius === 'all' && state.loc.mode !== 'gps') return list;
+  return list.slice().sort(function(a, b){
+    var ba = state.boost[a.id] ? 1 : 0, bb = state.boost[b.id] ? 1 : 0;
+    if(ba !== bb) return bb - ba;
+    var da = distToMission(a), db = distToMission(b);
+    if(da == null && db == null) return 0;
+    if(da == null) return 1;
+    if(db == null) return -1;
+    return da - db;
+  });
+}
+function quickVisibleList(){ return nearSort(quickBaseList().filter(withinRadius)); }
+function mixVisibleList(){ return nearSort(mixBaseList().filter(withinRadius)); }
+
+function radChipsHTML(){
+  return RADII.map(function(r){
+    return '<button type="button" class="radchip" data-action="radius" data-val="' + r.k + '" aria-pressed="' + (state.loc.radius === r.k ? 'true' : 'false') + '">' + esc(r.l) + '</button>';
+  }).join('');
+}
+function radiusSummaryText(tab){
+  var n = (tab === 'mix') ? mixVisibleList().length : quickVisibleList().length;
+  if(state.loc.radius === 'all'){
+    if(state.loc.mode === 'gps') return 'GPS 기준 가까운 순 · ' + n + '개 미션';
+    return '전체 거리 · ' + n + '개 미션';
+  }
+  return '반경 ' + state.loc.radius + 'km 안 · ' + n + '개 미션';
+}
+function locPillText(){
+  if(state.geoState === 'locating') return '📡 내 위치 찾는 중…';
+  return '📍 내 위치 · ' + locLabel();
+}
+function locBarHTML(tab){
+  var busy = (state.geoState === 'locating');
+  return '<div class="locbar-row">'
+    + '<div class="loc-actions">'
+    + '<button type="button" class="loc-pill" id="' + tab + 'LocPill" data-action="open-loc" aria-haspopup="dialog" aria-label="내 위치와 반경 설정 열기"' + (busy ? ' aria-busy="true"' : '') + '>' + esc(locPillText()) + '</button>'
+    + '<button type="button" class="loc-gps-btn" id="' + tab + 'GpsBtn" data-action="gps-refresh" aria-label="현재 위치 GPS 다시 찾기" title="현재 위치 GPS 다시 찾기"' + (busy ? ' aria-busy="true"' : '') + '><span aria-hidden="true">📡</span></button>'
+    + '</div>'
+    + '<span class="loc-sum" id="' + tab + 'LocSum" aria-live="polite">' + esc(radiusSummaryText(tab)) + '</span>'
+    + '</div>'
+    + '<div class="rad-chips" role="group" aria-label="미션 반경 선택">' + radChipsHTML() + '</div>';
+}
+function renderLocBars(){
+  var qb = $('quickLocBar'), mb = $('mixLocBar');
+  if(qb) qb.innerHTML = locBarHTML('quick');
+  if(mb) mb.innerHTML = locBarHTML('mix');
+}
+function locEmptyHTML(tab){
+  var isMix = (tab === 'mix');
+  var ctaCls = isMix ? 'rose' : 'hot';
+  var rk = state.loc.radius;
+  return '<div class="empty loc-empty"><div class="em">' + (isMix ? '💌' : '📭') + '</div>'
+    + '<h3>반경 ' + esc(rk) + 'km 안에 아직 미션이 없어요</h3>'
+    + '<p>반경을 넓히거나 ' + esc(state.loc.region + ' · ' + state.loc.hood) + '에<br>새 미션을 열어 볼까요?</p>'
+    + '<div class="empty-actions">'
+    + '<button type="button" class="cta ' + ctaCls + '" data-action="radius" data-val="5">반경 넓히기 (5km)</button>'
+    + '<button type="button" class="cta ' + ctaCls + '" data-action="radius" data-val="all">반경 넓히기 (전체)</button>'
+    + '<button type="button" class="ghost full" data-action="create-here">✨ 이 동네 미션 만들기</button>'
+    + '</div></div>';
+}
+
+function renderQuickList(){
+  var box = $('quickList');
+  if(!box) return;
+  var base = quickBaseList();
+  var list = nearSort(base.filter(withinRadius));
+  if(!list.length){
+    if(base.length && state.loc.radius !== 'all'){
+      box.innerHTML = locEmptyHTML('quick');
+    } else {
+      box.innerHTML = '<div class="empty"><div class="em">🌤️</div><h3>이 카테고리는 아직 조용해요</h3><p>첫 번개를 직접 만들어 볼까요?<br>30초면 충분해요.</p><button type="button" class="cta hot inline" data-action="tab" data-tab="room">✨ 미션 만들기</button></div>';
+    }
+    return;
+  }
+  box.innerHTML = list.map(quickCardHTML).join('');
+}
+
+function renderMixList(){
+  var box = $('mixList');
+  if(!box) return;
+  var base = mixBaseList();
+  var list = nearSort(base.filter(withinRadius));
+  if(!list.length){
+    if(base.length && state.loc.radius !== 'all'){
+      box.innerHTML = locEmptyHTML('mix');
+    } else {
+      box.innerHTML = '<div class="empty"><div class="em">💌</div><h3>조건에 맞는 믹스 미션이 없어요</h3><p>필터를 바꾸거나 새 믹스 미션을<br>직접 열어 볼까요?</p><button type="button" class="cta rose inline" data-action="tab" data-tab="room">✨ 미션 만들기</button></div>';
+    }
+    return;
+  }
+  box.innerHTML = list.map(mixCardHTML).join('');
+}
+
+function joinedCardHTML(m){
+  var isMix = (m.mode === 'mix');
+  var bst = isBoosted(m);
+  var pill1 = isMix
+    ? '<span class="fmt ' + (m.fmt === '3:3' ? 'f33' : 'f22') + '">' + esc(m.fmt) + '</span>'
+    : '<span class="pill hot">🔥 실시간 번개</span>';
+  var arm = state.armLeave === m.id;
+  var hostPill = m.mine ? '<span class="pill host">👑 방장 · ' + esc(hostNameOf(m)) + '</span>' : '';
+  var boostPill = bst ? '<span class="pill boost">🚀 BOOST</span>' : '';
+  var boostRow = m.mine
+    ? '<div class="boost-row"><button type="button" class="boost-btn' + (bst ? ' on' : '') + '" data-action="boost" data-id="' + esc(m.id) + '" aria-pressed="' + (bst ? 'true' : 'false') + '"><span class="boost-main">' + (bst ? '🚀 부스트 ON · 해제' : '🚀 상단 부스트') + '</span><small class="boost-small">' + (state.wallet.plus ? '부스트 무료(플러스)' : '부스트 체험(1,900원)') + '</small></button></div>'
+    : '';
+  return '<article class="card joined-card' + (bst ? ' boosted' : '') + '" data-id="' + esc(m.id) + '">'
+    + '<div class="j-top"><div class="j-tags">' + pill1 + hostPill + boostPill + '</div><span class="boom-pill">💥 방 자동 폭파</span></div>'
+    + '<h3 class="j-title">' + esc(m.title) + '</h3>'
+    + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span></p>'
+    + '<p class="boom-note">모임 종료 2시간 후 자동 닫힘 · 지금 미션톡에서 인사해 보세요</p>'
+    + boostRow
+    + '<div class="j-actions">'
+    + '<button type="button" class="cta small ' + (isMix ? 'rose' : 'hot') + '" data-action="open-chat" data-id="' + esc(m.id) + '">미션톡 열기</button>'
+    + '<button type="button" class="ghost' + (arm ? ' danger' : '') + '" data-action="leave" data-id="' + esc(m.id) + '">' + (arm ? '정말 나갈까요?' : '나가기') + '</button>'
+    + '</div>'
+    + '</article>';
+}
+
+function renderJoinList(){
+  var box = $('joinList');
+  if(!box) return;
+  var ids = Object.keys(state.joined).filter(function(id){ return !!findMission(id); });
+  ids.sort(function(a, b){
+    return ((state.joined[b] && state.joined[b].at) || 0) - ((state.joined[a] && state.joined[a].at) || 0);
+  });
+  var cnt = $('joinCount');
+  if(cnt) cnt.innerHTML = ids.length ? '<span class="count-pill">' + ids.length + '개 참여 중</span>' : '';
+  if(!ids.length){
+    box.innerHTML = '<div class="empty"><div class="em">🪄</div><h3>아직 참여한 미션이 없어요</h3><p>오늘 딱 맞는 번개를 고르면<br>미션톡 방이 바로 열려요!</p><button type="button" class="cta hot inline" data-action="tab" data-tab="quick">🔥 실시간 번개 보러 가기</button></div>';
+    return;
+  }
+  box.innerHTML = ids.map(function(id){ return joinedCardHTML(findMission(id)); }).join('');
+}
+
+function renderPrefs(){
+  var box = $('prefStrip');
+  if(!box) return;
+  box.innerHTML = PREFS.map(function(p){
+    var on = !!state.prefs[p.k];
+    return '<button type="button" class="prefchip" data-action="pref" data-key="' + p.k + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="pm" aria-hidden="true">' + (on ? '✓' : '＋') + '</span>' + esc(p.l) + '</button>';
+  }).join('');
+}
+
+function renderNickUI(){
+  var n = state.nickname;
+  var chip = $('nickChip');
+  if(chip) chip.textContent = n ? ('나: ' + n) : '익명 메이트';
+  var hc = $('headerNick');
+  if(hc){
+    hc.textContent = n ? ('🙋 ' + n + ' ✎') : '🙋 별명 정하기';
+    if(hc.classList) hc.classList.toggle('unset', !n);
+    if(hc.setAttribute) hc.setAttribute('aria-label', n ? ('내 별명 바꾸기 · 지금 ' + n) : '내 별명 정하기');
+  }
+  var strip = $('homeNickStrip');
+  if(strip) strip.hidden = !!n;
+  var sc = $('nickSheetChip');
+  if(sc) sc.textContent = n ? ('나: ' + n) : '익명 메이트';
+}
+function setNickMsg(text){
+  var el = $('nickMsg');
+  if(!el) return;
+  if(!text){ el.hidden = true; el.textContent = ''; return; }
+  el.textContent = text;
+  el.hidden = false;
+}
+function refreshAfterNick(){
+  renderNickUI();
+  renderQuickList();
+  renderMixList();
+  renderJoinList();
+  if(state.sheet === 'confirm'){ renderSheet(); }
+  else if(state.sheet === 'chat'){ renderThread(); }
+}
+/* 별명 저장의 단일 창구 — state · profile.nickname · 모든 입력칸과 화면을 함께 맞춘다 */
+function applyNick(v){
+  state.nickname = v;
+  try{
+    if(v) localStorage.setItem('profile.nickname', v);
+    else localStorage.removeItem('profile.nickname');
+  }catch(e){}
+  var fn = $('f-nick');
+  if(fn) fn.value = v;
+  var sn = $('nickSheetInput');
+  if(sn) sn.value = v;
+  refreshAfterNick();
+}
+function saveNickname(){
+  var inp = $('f-nick');
+  var v = cleanNick(inp ? inp.value : '');
+  applyNick(v);
+  setNickMsg(v ? ('✓ 별명 저장됐어요: ' + v) : '✓ 별명을 비웠어요 · 익명 메이트로 표시돼요');
+  showToast(v ? ('✓ 별명 저장: ' + v) : '익명 메이트로 표시돼요');
+  return v;
+}
+function rollNickname(){
+  var v = genNick();
+  applyNick(v);
+  setNickMsg('🎲 오늘의 별명: ' + v);
+  showToast('🎲 랜덤 별명: ' + v);
+  return v;
+}
+function setNickSheetMsg(text){
+  var el = $('nickSheetMsg');
+  if(!el) return;
+  if(!text){ el.hidden = true; el.textContent = ''; return; }
+  el.textContent = text;
+  el.hidden = false;
+}
+function saveNickFromSheet(){
+  var inp = $('nickSheetInput');
+  var v = cleanNick(inp ? inp.value : '');
+  applyNick(v);
+  setNickMsg(v ? ('✓ 별명 저장됐어요: ' + v) : '✓ 별명을 비웠어요 · 익명 메이트로 표시돼요');
+  showToast(v ? ('✓ 별명 저장: ' + v) : '익명 메이트로 표시돼요');
+  closeSheet();
+  return v;
+}
+function rollNickFromSheet(){
+  var v = genNick();
+  applyNick(v);
+  var m = '🎲 오늘의 별명: ' + v;
+  setNickMsg(m);
+  setNickSheetMsg(m);
+  showToast('🎲 랜덤 별명: ' + v);
+  return v;
+}
+function openNickSheet(){
+  state.sheet = 'nick'; state.sheetId = null;
+  renderSheet();
+}
+
+function renderCatUI(){
+  if(CAT_KEYS.indexOf(state.cat) < 0) state.cat = 'cafe';
+  var box = $('catChips');
+  if(box){
+    box.innerHTML = CATS.map(function(c){
+      return '<button type="button" class="catchip" data-action="cat" data-cat="' + esc(c.k) + '" aria-pressed="' + (state.cat === c.k ? 'true' : 'false') + '">' + c.e + ' ' + esc(c.l) + '</button>';
+    }).join('');
+  }
+  var hiddenSel = $('f-cat');
+  if(hiddenSel) hiddenSel.value = state.cat;
+  var ti = $('f-title');
+  if(ti) ti.placeholder = CAT_PH[state.cat] || '예: 오늘 21:00 · 성수 야식 1시간 컷';
+}
+
+function renderModeUI(){
+  var mq = $('mode-quick'), mm = $('mode-mix'), f22 = $('fmt-22'), f33 = $('fmt-33');
+  if(mq) mq.setAttribute('aria-pressed', state.mode === 'quick' ? 'true' : 'false');
+  if(mm) mm.setAttribute('aria-pressed', state.mode === 'mix' ? 'true' : 'false');
+  if(f22) f22.setAttribute('aria-pressed', state.fmt === '2:2' ? 'true' : 'false');
+  if(f33) f33.setAttribute('aria-pressed', state.fmt === '3:3' ? 'true' : 'false');
+  var wf = $('wrapFormat'), wc = $('wrapCat'), ws = $('wrapSize');
+  if(wf) wf.hidden = (state.mode !== 'mix');
+  if(wc) wc.hidden = false;
+  if(ws) ws.hidden = (state.mode !== 'quick');
+}
+
+function renderRegionUI(){
+  var regBox = $('regionChips');
+  if(!regBox) return;
+  if(!REGION_MAP[state.region]) state.region = REGIONS[0].name;
+  var areas = REGION_MAP[state.region];
+  if(areas.indexOf(state.hood) < 0) state.hood = areas[0];
+  regBox.innerHTML = REGIONS.map(function(r){
+    return '<button type="button" class="locchip regchip" data-action="region" data-region="' + esc(r.name) + '" aria-pressed="' + (state.region === r.name ? 'true' : 'false') + '">' + esc(r.name) + '</button>';
+  }).join('');
+  var hoodBox = $('hoodChips');
+  if(hoodBox){
+    hoodBox.innerHTML = areas.map(function(a){
+      return '<button type="button" class="locchip hoodchip" data-action="hood" data-hood="' + esc(a) + '" aria-pressed="' + (state.hood === a ? 'true' : 'false') + '">' + esc(a) + '</button>';
+    }).join('');
+  }
+  var picked = $('regionPicked');
+  if(picked) picked.textContent = '선택됨: ' + state.region + ' · ' + state.hood;
+}
+
+function renderAll(){
+  renderTabs();
+  renderQuickFilters();
+  renderMixFilters();
+  renderQuickList();
+  renderMixList();
+  renderJoinList();
+  renderPrefs();
+  renderNickUI();
+  renderWalletUI();
+  renderQuizUI();
+  renderCatUI();
+  renderModeUI();
+  renderRegionUI();
+  renderLocBars();
+}
+
+/* ---------------- 시트 · 미션톡 ---------------- */
+function nickSheetHTML(){
+  var v = state.nickname;
+  var cur = v ? ('나: ' + v) : '익명 메이트';
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel nick-panel" role="dialog" aria-modal="true" aria-labelledby="nickSheetTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="nick-sheet-head">'
+    + '<h3 id="nickSheetTitle" class="nick-sheet-title">🎭 내 별명 정하기</h3>'
+    + '<p class="nick-sheet-sub">미션 카드와 미션톡에 이 이름으로 표시돼요. 비워 두면 <b>익명 메이트</b>로 보여요.</p>'
+    + '</div>'
+    + '<div class="nick-sheet-preview"><span class="pl">지금 내 이름</span><span id="nickSheetChip" class="nick-chip">' + esc(cur) + '</span></div>'
+    + '<form id="nickForm" class="nick-sheet-form" autocomplete="off">'
+    + '<label class="sr" for="nickSheetInput">내 별명 (닉네임)</label>'
+    + '<input class="inp nick-sheet-inp" id="nickSheetInput" name="nickname" type="text" maxlength="16" enterkeyhint="done" placeholder="예: 한강 느림보 러너" autocomplete="off" value="' + esc(v) + '">'
+    + '<button type="button" class="nick-roll" id="nickSheetRoll" data-action="roll-nick-sheet">🎲 랜덤 별명 뽑기</button>'
+    + '<button type="submit" class="cta brand nick-sheet-save" id="nickSheetSave">저장</button>'
+    + '</form>'
+    + '<p id="nickSheetMsg" class="nick-msg" role="status" aria-live="polite" hidden></p>'
+    + '<button type="button" class="ghost full nick-sheet-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+
+function locNowText(){
+  var l = state.loc;
+  var rad = (l.radius === 'all') ? '전체 거리' : ('반경 ' + l.radius + 'km');
+  return locLabel() + ' · ' + rad;
+}
+function locSheetRegChipsHTML(){
+  return REGIONS.map(function(r){
+    return '<button type="button" class="locchip regchip" data-action="loc-region" data-region="' + esc(r.name) + '" aria-pressed="' + (state.loc.region === r.name ? 'true' : 'false') + '">' + esc(r.name) + '</button>';
+  }).join('');
+}
+function locSheetHoodChipsHTML(){
+  var areas = REGION_MAP[state.loc.region] || REGIONS[0].areas;
+  return areas.map(function(a){
+    return '<button type="button" class="locchip hoodchip" data-action="loc-hood" data-hood="' + esc(a) + '" aria-pressed="' + (state.loc.hood === a ? 'true' : 'false') + '">' + esc(a) + '</button>';
+  }).join('');
+}
+function locSheetHTML(){
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel loc-panel" role="dialog" aria-modal="true" aria-labelledby="locSheetTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="loc-sheet-head">'
+    + '<h3 id="locSheetTitle" class="loc-sheet-title">📍 내 위치 &amp; 반경 설정</h3>'
+    + '<p class="loc-sheet-sub">내 위치와 반경을 고르면 그 안의 미션만 <b>실시간 번개</b>와 <b>설렘·친목 믹스</b>에 보여요.</p>'
+    + '</div>'
+    + '<div class="loc-sheet-body">'
+    + '<div class="loc-now"><span class="pl">지금 내 위치</span><span id="locSheetNow" class="picked">' + esc(locNowText()) + '</span></div>'
+    + '<button type="button" class="cta brand gps-btn" id="gpsBtn" data-action="gps-find">📡 현재 위치(GPS) 자동 찾기</button>'
+    + '<p id="gpsMsg" class="loc-msg" role="status" aria-live="polite" hidden></p>'
+    + '<p id="autoGpsStatus" class="auto-gps-status" role="status" aria-live="polite">' + esc(autoGpsStatusText()) + '</p>'
+    + '<div class="loc-sec">'
+    + '<div class="loc-sec-head"><span class="fl">반경 선택</span><span class="loc-note">딱 이 거리까지만</span></div>'
+    + '<div id="locSheetRadChips" class="rad-chips" role="group" aria-label="반경 선택">' + radChipsHTML() + '</div>'
+    + '</div>'
+    + '<div class="loc-sec loc-field">'
+    + '<div class="loc-sec-head"><span class="fl" id="locSheetRegLbl">1단계 · 시/도 선택</span><span class="loc-note">전국 17개 시·도</span></div>'
+    + '<div id="locSheetRegChips" class="loc-chips" role="group" aria-labelledby="locSheetRegLbl">' + locSheetRegChipsHTML() + '</div>'
+    + '<div class="loc-sub">'
+    + '<div class="loc-head"><span class="fl" id="locSheetHoodLbl">2단계 · 세부 지역/핫플</span><span id="locSheetPicked" class="picked" aria-live="polite">' + esc('내 위치: ' + locLabel()) + '</span></div>'
+    + '<div id="locSheetHoodChips" class="loc-chips" role="group" aria-labelledby="locSheetHoodLbl">' + locSheetHoodChipsHTML() + '</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>'
+    + '<button type="button" class="ghost full loc-sheet-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function updateLocSheetUI(){
+  if(state.sheet !== 'loc') return;
+  var now = $('locSheetNow');
+  if(now) now.textContent = locNowText();
+  var rc = $('locSheetRadChips');
+  if(rc) rc.innerHTML = radChipsHTML();
+  var rg = $('locSheetRegChips');
+  if(rg) rg.innerHTML = locSheetRegChipsHTML();
+  var hc = $('locSheetHoodChips');
+  if(hc) hc.innerHTML = locSheetHoodChipsHTML();
+  var pk = $('locSheetPicked');
+  if(pk) pk.textContent = '내 위치: ' + locLabel();
+  var ags = $('autoGpsStatus');
+  if(ags) ags.textContent = autoGpsStatusText();
+}
+function openLocSheet(){
+  state.sheet = 'loc'; state.sheetId = null;
+  renderSheet();
+}
+function refreshLoc(){
+  renderQuickList();
+  renderMixList();
+  renderLocBars();
+  updateLocSheetUI();
+}
+function setGpsMsg(text, ok){
+  var el = $('gpsMsg');
+  if(!el) return;
+  if(!text){ el.hidden = true; el.textContent = ''; return; }
+  el.textContent = text;
+  el.hidden = false;
+  if(el.classList){
+    el.classList.remove('ok'); el.classList.remove('err');
+    el.classList.add(ok ? 'ok' : 'err');
+  }
+}
+function setRadius(v){
+  var ok = false;
+  RADII.forEach(function(r){ if(r.k === v) ok = true; });
+  if(!ok) return;
+  state.loc.radius = v;
+  try{ localStorage.setItem('loc.radius', v); }catch(e){}
+  refreshLoc();
+  var qn = quickVisibleList().length, mn = mixVisibleList().length;
+  showToast((v === 'all' ? '전체 거리' : ('반경 ' + v + 'km')) + ' · 번개 ' + qn + '개 · 믹스 ' + mn + '개 미션');
+}
+function setLocPick(region, hood){
+  if(!REGION_MAP[region]) return;
+  var areas = REGION_MAP[region];
+  var h = (hood && areas.indexOf(hood) >= 0) ? hood : areas[0];
+  var c = coordsFor(region, h);
+  state.loc.region = region; state.loc.hood = h;
+  state.loc.lat = c[0]; state.loc.lng = c[1]; state.loc.mode = 'pick';
+  state.autoGps = false; state.geoState = 'manual';
+  try{
+    localStorage.setItem('loc.region', region);
+    localStorage.setItem('loc.hood', h);
+    localStorage.setItem('loc.lat', String(c[0]));
+    localStorage.setItem('loc.lng', String(c[1]));
+    localStorage.setItem('loc.mode', 'pick');
+  }catch(e){}
+  setGpsMsg('', true);
+  refreshLoc();
+  showToast('📍 내 위치: ' + region + ' · ' + h);
+}
+function applyGpsLocation(lat, lng, source){
+  var ne = nearestPlace(lat, lng);
+  state.loc.region = ne.region; state.loc.hood = ne.hood;
+  state.loc.lat = lat; state.loc.lng = lng; state.loc.mode = 'gps';
+  state.autoGps = true; state.geoState = 'ok';
+  try{
+    localStorage.setItem('loc.region', ne.region);
+    localStorage.setItem('loc.hood', ne.hood);
+    localStorage.setItem('loc.lat', String(lat));
+    localStorage.setItem('loc.lng', String(lng));
+    localStorage.setItem('loc.mode', 'gps');
+  }catch(e){}
+  refreshLoc();
+  var label = locLabel();
+  setGpsMsg('✓ ' + label + ' 위치를 찾았어요! 아래에서 반경을 조절해 보세요 🙂', true);
+  if(source === 'sheet') showToast('📡 ' + label);
+  else showToast('📡 ' + ne.region + ' ' + ne.hood + ' 근처 미션을 찾았어요!');
+}
+function isGeoAvailable(){
+  return typeof navigator !== 'undefined' && navigator && navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === 'function';
+}
+function geoFailKind(err){
+  if(err && (err.code === 1 || /deni|permission/i.test(String(err.message || '')))) return 'denied';
+  if(err && err.code === 3) return 'timeout';
+  if(err && err.code === 2) return 'unavailable';
+  return 'error';
+}
+function geoFailText(kind){
+  if(kind === 'denied') return '위치 권한이 허용되지 않아 기본 동네 기준으로 표시 중이에요.';
+  if(kind === 'timeout') return '위치 확인 시간이 초과되어 기본 동네 기준으로 표시 중이에요.';
+  if(kind === 'unavailable') return '지금은 위치를 확인할 수 없어 기본 동네 기준으로 표시 중이에요.';
+  if(kind === 'unsupported') return '이 기기에서는 자동 GPS를 쓸 수 없어 기본 동네 기준으로 표시 중이에요.';
+  return '위치를 확인하지 못해 기본 동네 기준으로 표시 중이에요.';
+}
+function autoGpsStatusText(){
+  if(!state.autoGps) return '직접 선택한 동네 사용 중 · 위 버튼으로 GPS 전환';
+  if(state.geoState === 'locating') return '자동 GPS 켜짐 · 📡 내 위치 확인 중…';
+  if(state.geoState === 'idle' || state.geoState === 'ok') return '자동 GPS 켜짐 · 앱 열 때마다 내 위치 확인';
+  return geoFailText(state.geoState);
+}
+function refreshGeoUi(){
+  renderLocBars();
+  updateLocSheetUI();
+}
+function startGeo(source){
+  var isBoot = (source === 'boot');
+  if(state.geoState === 'locating') return;
+  if(!isGeoAvailable()){
+    state.geoState = 'unsupported';
+    refreshGeoUi();
+    if(!isBoot) setGpsMsg(geoFailText('unsupported'), false);
+    return;
+  }
+  state.geoState = 'locating';
+  refreshGeoUi();
+  var settled = false;
+  var ok = function(pos){
+    if(settled) return; settled = true;
+    var lat = pos && pos.coords ? Number(pos.coords.latitude) : NaN;
+    var lng = pos && pos.coords ? Number(pos.coords.longitude) : NaN;
+    if(!isFinite(lat) || !isFinite(lng)){
+      state.geoState = 'error';
+      refreshGeoUi();
+      if(!isBoot) setGpsMsg('위치를 읽지 못했어요. 아래에서 동네를 직접 골라 주세요 🙂', false);
+      return;
+    }
+    applyGpsLocation(lat, lng, source);
+  };
+  var fail = function(err){
+    if(settled) return; settled = true;
+    state.geoState = geoFailKind(err);
+    refreshGeoUi();
+    if(!isBoot){
+      setGpsMsg('위치 권한이 꺼져 있거나 위치를 찾을 수 없어요. 아래에서 동네를 직접 골라 주세요 🙂', false);
+      showToast('📡 위치를 찾지 못했어요 · ' + state.loc.region + ' ' + state.loc.hood + ' 기준으로 표시 중');
+    }
+  };
+  try{
+    navigator.geolocation.getCurrentPosition(ok, fail, {enableHighAccuracy:false, timeout:8000, maximumAge:120000});
+  }catch(e){ fail(e); }
+}
+function autoLocateOnBoot(){
+  if(state.autoGps === false){ state.geoState = 'manual'; return; }
+  if(!isGeoAvailable()){ state.geoState = 'unsupported'; return; }
+  startGeo('boot');
+}
+function onGpsFind(){
+  if(!isGeoAvailable()){
+    setGpsMsg('이 기기에서는 GPS를 바로 쓸 수 없어요. 아래에서 동네를 직접 골라 주세요 🙂', false);
+    return;
+  }
+  setGpsMsg('📡 현재 위치를 찾는 중이에요…', true);
+  startGeo('sheet');
+}
+function onGpsRefresh(){
+  if(state.geoState === 'locating') return;
+  if(!isGeoAvailable()){
+    state.geoState = 'unsupported';
+    refreshGeoUi();
+    showToast('📡 이 기기에서는 GPS를 쓸 수 없어요 · ' + state.loc.region + ' ' + state.loc.hood + ' 기준');
+    return;
+  }
+  startGeo('refresh');
+}
+function onCreateHere(){
+  var l = state.loc;
+  if(REGION_MAP[l.region]){
+    state.region = l.region;
+    state.hood = (REGION_MAP[l.region].indexOf(l.hood) >= 0) ? l.hood : REGION_MAP[l.region][0];
+  }
+  if(state.sheet) closeSheet();
+  renderRegionUI();
+  switchTab('room');
+  try{
+    var f = $('createForm');
+    if(f && typeof f.scrollIntoView === 'function') f.scrollIntoView({behavior:'smooth', block:'start'});
+  }catch(e){}
+  showToast('✨ ' + state.loc.region + ' · ' + state.loc.hood + '로 미션 만들기 준비됐어요');
+}
+
+function confirmSheetHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var isMix = (m.mode === 'mix');
+  var score = isMix ? m.chem : m.score;
+  var label = isMix ? '그룹 케미' : 'AI 성향';
+  var grad = isMix ? '#C8327E' : '#CE3450';
+  var ringStyle = 'background:conic-gradient(' + grad + ' 0% ' + score + '%, #EEEAFB ' + score + '% 100%)';
+  var kicker = isMix ? '💌 ' + m.fmt + ' 미션 매칭 완료' : '🎉 번개 매칭 완료';
+  var titleTxt = isMix
+    ? ('그룹 케미 ' + score + '% · ' + m.fmt + ' 매칭 완료!')
+    : ('AI 성향 ' + score + '% 메이트와 매칭됐어요!');
+  var note = isMix
+    ? '질문 카드 3장이 미션톡에 도착했어요. 모임 종료 2시간 후 방은 자동으로 폭파돼요 💥'
+    : '미션톡 방이 열렸어요. 모임 종료 2시간 후 자동으로 폭파돼요 💥';
+  var ctaCls = isMix ? 'rose' : 'hot';
+  var nick = state.nickname;
+  var hello = nick ? (nick + '님과 ' + (isMix ? '그룹 케미 ' : '성향 ') + score + '% 일치!') : '';
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel confirm-panel" role="dialog" aria-modal="true" aria-label="매칭 완료">'
+    + '<div class="grip"></div>'
+    + '<div class="confirm-body">'
+    + '<div class="ring" style="' + ringStyle + '"><div class="ring-in"><b>' + score + '%</b><small>' + label + '</small></div></div>'
+    + '<p class="c-kicker">' + kicker + '</p>'
+    + '<h3 class="c-title">' + esc(titleTxt) + '</h3>'
+    + (hello ? '<p class="c-hello">👋 ' + esc(hello) + '</p>' : '')
+    + '<p class="c-mission">' + esc(m.title) + '</p>'
+    + '<p class="c-when">🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + ' &nbsp; 📍 ' + esc(locText(m)) + '</p>'
+    + '<div class="mates" aria-hidden="true"><span class="mate">' + esc(m.host.emoji) + '</span><span class="mate">' + esc(m.member.emoji) + '</span><span class="mate me">🙋</span></div>'
+    + '<p class="c-note">' + note + '</p>'
+    + '<button type="button" class="cta ' + ctaCls + '" data-action="open-chat" data-id="' + esc(id) + '">💬 미션톡 열기</button>'
+    + '<button type="button" class="ghost full" data-action="close-sheet">계속 둘러보기</button>'
+    + '</div></div>';
+}
+
+function chatSheetHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var chips = QUICK_REPLIES.map(function(t){
+    return '<button type="button" data-action="quick-reply" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+  }).join('');
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel chat-panel" role="dialog" aria-modal="true" aria-label="미션톡">'
+    + '<div class="grip"></div>'
+    + '<div class="chat-head">'
+    + '<div class="chat-head-txt"><p class="k">💬 미션톡</p><h3>' + esc(m.title) + '</h3><p class="boom-line">💥 방 자동 폭파 · 모임 종료 2시간 후 자동 닫힘</p></div>'
+    + '<button type="button" class="icon-btn" data-action="close-sheet" aria-label="미션톡 닫기">✕</button>'
+    + '</div>'
+    + '<div id="chatThread" class="thread" aria-live="polite"></div>'
+    + '<div class="qchips" aria-label="빠른 답장">' + chips + '</div>'
+    + '<form id="chatForm" class="chat-form" autocomplete="off">'
+    + '<label class="sr" for="chatInput">메시지 입력</label>'
+    + '<input id="chatInput" name="msg" type="text" maxlength="200" enterkeyhint="send" placeholder="멤버들에게 인사해 보세요">'
+    + '<button type="submit" class="send-btn">보내기</button>'
+    + '</form></div>';
+}
+
+function seedHTML(who, text){
+  if(!who) return '';
+  return '<div class="msg"><span class="av" aria-hidden="true">' + esc(who.emoji || '🙂') + '</span>'
+    + '<div class="m-col"><span class="who">' + esc(who.name) + '</span><div class="bub">' + esc(text || '') + '</div></div></div>';
+}
+
+function msgHTML(msg){
+  if(msg.who === 'me'){
+    return '<div class="msg me"><div class="m-col"><span class="who">' + esc(meChatName()) + '</span><div class="bub">' + esc(msg.text) + '</div></div></div>';
+  }
+  return seedHTML({name:msg.name || '멤버', emoji:msg.emoji || '🙂'}, msg.text);
+}
+
+function threadHTML(m){
+  var nick = state.nickname;
+  var h = '<div class="ice-card"><span class="ice-k">🃏 오늘의 첫 질문</span>'
+    + '<p class="ice-q">' + esc(m.ice || '오늘 미션에서 제일 기대되는 순간은?') + '</p>'
+    + '<button type="button" class="ice-btn" data-action="use-ice">이 질문으로 답하기 →</button></div>';
+  var hostWho = m.host;
+  if(m.mine && nick) hostWho = {name:nick, emoji:(m.host && m.host.emoji) || '✨'};
+  h += seedHTML(hostWho, m.greet);
+  h += seedHTML(m.member, m.greet2);
+  if(nick){
+    h += seedHTML({name:(m.member && m.member.name) || '멤버', emoji:(m.member && m.member.emoji) || '🙂'}, nick + '님 반가워요! 오늘 미션 같이 해서 좋아요 🙌');
+  }
+  var arr = getChat(m.id);
+  for(var i = 0; i < arr.length; i++){ h += msgHTML(arr[i]); }
+  return h;
+}
+
+function renderThread(){
+  var m = state.sheetId ? findMission(state.sheetId) : null;
+  var th = $('chatThread');
+  if(!m || !th) return;
+  th.innerHTML = threadHTML(m);
+  try{ th.scrollTop = th.scrollHeight || 0; }catch(e){}
+}
+
+/* ---------------- 💎 오늘딱 플러스 & 매칭권 스토어 시트 ---------------- */
+function shopWalletHTML(){
+  var w = state.wallet;
+  return '<div class="shop-wallet" id="shopWallet" role="group" aria-label="내 지갑 요약">'
+    + '<div class="sw-item"><span class="sw-k">🎟️ 매칭권</span> <b class="sw-v" id="shopWalletTickets">' + w.tickets + '장</b></div>'
+    + '<div class="sw-item"><span class="sw-k">🛡️ 보증금</span> <b class="sw-v" id="shopWalletDeposit">' + won(w.deposit) + '원</b></div>'
+    + '<div class="sw-item"><span class="sw-k">👑 멤버십</span> <b class="sw-v" id="shopWalletPlus">' + (w.plus ? '플러스' : '무료') + '</b></div>'
+    + '<div class="sw-item"><span class="sw-k">⚡ 번개</span> <b class="sw-v" id="shopWalletBolts">' + w.bolts + '번개</b></div>'
+    + '</div>';
+}
+function boltShopSectionHTML(){
+  var b = state.wallet.bolts;
+  var enough = b >= QUIZ_EXCHANGE;
+  var pct = Math.min(100, Math.floor(b / QUIZ_EXCHANGE * 100));
+  var btn;
+  if(enough){
+    btn = '<button type="button" class="shop-opt bolt-ex" id="boltExchangeBtn" data-action="bolt-exchange"><span class="so-main"><b>🎟️ 믹스 매칭권 1장 교환</b> (⚡ 100번개)</span><span class="so-tag hot">교환 가능</span></button>';
+  } else {
+    btn = '<button type="button" class="shop-opt bolt-ex disabled" id="boltExchangeBtn" data-action="bolt-exchange" disabled aria-disabled="true"><span class="so-main"><b>🎟️ 믹스 매칭권 1장 교환</b> (⚡ 100번개)</span><span class="so-tag">' + (QUIZ_EXCHANGE - b) + '번개 더!</span></button>'
+      + '<button type="button" class="ghost full bolt-guide" id="boltGuideBtn" data-action="open-quiz">🎯 퀴즈 풀고 번개 모으기</button>';
+  }
+  return '<section class="shop-sec bolt-sec" aria-labelledby="shopSecBolt">'
+    + '<div class="shop-sec-head"><h4 id="shopSecBolt">⚡ 번개 교환소</h4><span class="shop-note" id="shopBoltNote">보유 ⚡ ' + b + '번개</span></div>'
+    + '<div class="bolt-progress"><div class="bolt-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="bolt-pct" id="boltProgressTxt">' + b + ' / 100번개</span></div>'
+    + btn
+    + '<p class="dep-note">매일 5판 밸런스 퀴즈로 ⚡ 번개를 모아요 · ⚡ 100번개 = 🎟️ 믹스 매칭권 1장</p>'
+    + '</section>';
+}
+function shopMainHTML(){
+  var w = state.wallet;
+  var plusHtml = w.plus
+    ? '<div class="plus-active"><button type="button" id="plusSubBtn" class="cta joined" disabled aria-pressed="true">👑 플러스 이용 중</button><button type="button" class="ghost full plus-cancel" data-action="shop-cancel-plus">해지(체험)</button></div>'
+    : '<button type="button" id="plusSubBtn" class="cta brand" data-action="shop-buy" data-kind="plus" data-price="7900">체험 구독 시작</button>';
+  var pj = state.pendingJoin ? findMission(state.pendingJoin) : null;
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel shop-panel" role="dialog" aria-modal="true" aria-labelledby="shopTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="shop-head">'
+    + '<span class="trial-badge">시안 체험용 · 실제 결제되지 않아요</span>'
+    + '<h3 id="shopTitle" class="shop-title">💎 오늘딱 플러스 &amp; 매칭권</h3>'
+    + '<p class="shop-sub">매칭권·플러스·보증금을 가볍게 체험해 보세요. <b>모든 버튼은 시안용</b>이라 실제 결제는 없어요.</p>'
+    + '</div>'
+    + '<div class="shop-body">'
+    + shopWalletHTML()
+    + boltShopSectionHTML()
+    + (pj ? '<p class="pending-note">🎯 매칭권을 충전하면 「' + esc(pj.title) + '」 믹스 미션에 바로 참여돼요!</p>' : '')
+    + '<section class="shop-sec" aria-labelledby="shopSecTickets">'
+    + '<div class="shop-sec-head"><h4 id="shopSecTickets">🎟️ 2:2·3:3 믹스 매칭권</h4><span class="shop-note">보유 ' + w.tickets + '장</span></div>'
+    + '<div class="shop-ticket-grid">'
+    + '<button type="button" class="shop-opt" data-action="shop-buy" data-kind="tickets" data-qty="1" data-price="4900"><span class="so-main"><b>1회권</b> · 4,900원</span></button>'
+    + '<button type="button" class="shop-opt" data-action="shop-buy" data-kind="tickets" data-qty="3" data-price="12900"><span class="so-main"><b>3회권</b> · 12,900원</span><span class="so-tag">12% 할인</span></button>'
+    + '<button type="button" class="shop-opt" data-action="shop-buy" data-kind="tickets" data-qty="5" data-price="19900"><span class="so-main"><b>5회권</b> · 19,900원</span><span class="so-tag hot">인기</span></button>'
+    + '</div>'
+    + '</section>'
+    + '<section class="shop-sec plus-sec" aria-labelledby="shopSecPlus">'
+    + '<div class="shop-sec-head"><h4 id="shopSecPlus">👑 오늘딱 플러스 멤버십</h4><span class="shop-price">월 7,900원</span></div>'
+    + '<p class="plus-perks"><span>믹스 매칭 월 3회 무료</span> <span class="plus-sep">·</span> <span>내 미션 상단 부스트 무료</span> <span class="plus-sep">·</span> <span>AI 상세 궁합 리포트</span> <span class="plus-sep">·</span> <span>광고 제거</span></p>'
+    + plusHtml
+    + '</section>'
+    + '<section class="shop-sec" aria-labelledby="shopSecDep">'
+    + '<div class="shop-sec-head"><h4 id="shopSecDep">🛡️ 노쇼 방지 보증금</h4><span class="shop-note">보유 ' + won(w.deposit) + '원</span></div>'
+    + '<p class="dep-note">모임 출석 시 전액 환급 · 당일 잠수 시 상대방 보상</p>'
+    + '<div class="dep-btns">'
+    + '<button type="button" class="shop-opt dep" data-action="shop-buy" data-kind="deposit" data-amount="5000" data-price="5000">+5,000원</button>'
+    + '<button type="button" class="shop-opt dep" data-action="shop-buy" data-kind="deposit" data-amount="10000" data-price="10000">+10,000원</button>'
+    + '</div>'
+    + '</section>'
+    + '</div>'
+    + '<button type="button" class="ghost full shop-foot-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function shopCheckoutHTML(){
+  var c = state.checkout;
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel shop-panel" role="dialog" aria-modal="true" aria-labelledby="shopTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="shop-head">'
+    + '<span class="trial-badge">시안 체험용 · 실제 결제되지 않아요</span>'
+    + '<h3 id="shopTitle" class="shop-title">🧾 체험 결제 확인</h3>'
+    + '<p class="shop-sub">아래 내용으로 한 번 더 확인해 주세요.</p>'
+    + '</div>'
+    + '<div class="shop-body">'
+    + '<div class="co-card">'
+    + '<div class="co-row"><span class="co-k">상품</span><span class="co-v" id="coItem">' + esc(c.item) + '</span></div>'
+    + '<div class="co-row"><span class="co-k">결제 금액</span><span class="co-v co-price" id="coPrice">' + won(c.price) + '원</span></div>'
+    + (c.detail ? '<p class="co-detail">' + esc(c.detail) + '</p>' : '')
+    + '</div>'
+    + '<p class="trial-warn" role="note">※ 시안 체험용이라 실제 결제는 일어나지 않습니다.</p>'
+    + '</div>'
+    + '<div class="co-actions">'
+    + '<button type="button" class="ghost co-cancel" id="coCancelBtn" data-action="shop-checkout-cancel">취소</button>'
+    + '<button type="button" class="cta brand co-confirm" id="coConfirmBtn" data-action="shop-checkout-confirm">체험 결제하기</button>'
+    + '</div>'
+    + '</div>';
+}
+function shopSheetHTML(){
+  if(state.checkout) return shopCheckoutHTML();
+  return shopMainHTML();
+}
+function ticketPromptHTML(id){
+  var m = findMission(id);
+  if(!m) return shopMainHTML();
+  var w = state.wallet;
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel shop-panel" role="dialog" aria-modal="true" aria-labelledby="ticketPromptTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="shop-head">'
+    + '<span class="trial-badge">시안 체험용 · 실제 결제되지 않아요</span>'
+    + '<h3 id="ticketPromptTitle" class="shop-title">🎟️ 매칭권이 필요해요</h3>'
+    + '<p class="shop-sub">「' + esc(m.title) + '」 믹스 미션은 <b>매칭권 1장</b>으로 참여해요. 지금 보유 매칭권은 <b>' + w.tickets + '장</b>이에요.</p>'
+    + '</div>'
+    + '<div class="shop-body">'
+    + shopWalletHTML()
+    + '<button type="button" class="cta rose" id="promptBuyBtn" data-action="prompt-open-shop">🎟️ 매칭권 충전하고 참여하기</button>'
+    + '<button type="button" class="ghost full" id="promptPlusBtn" data-action="prompt-open-plus">👑 플러스 체험으로 무료 참여하기</button>'
+    + '</div>'
+    + '<button type="button" class="ghost full shop-foot-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function openShop(){
+  state.pendingJoin = null;
+  state.checkout = null;
+  state.sheet = 'shop'; state.sheetId = null;
+  renderSheet();
+}
+function openTicketPrompt(id){
+  if(!findMission(id)) return;
+  state.sheet = 'ticketPrompt'; state.sheetId = id;
+  state.checkout = null; state.pendingJoin = id;
+  renderSheet();
+}
+function openCheckout(kind, opts){
+  opts = opts || {};
+  var w = state.wallet;
+  var c = null;
+  if(kind === 'tickets'){
+    var qty = Number(opts.qty) || 0;
+    var prices = {1:4900, 3:12900, 5:19900};
+    if(!prices[qty]) return;
+    c = {kind:'tickets', qty:qty, price:prices[qty], item:'2:2·3:3 믹스 매칭권 ' + qty + '회권', detail:'매칭권 ' + qty + '장이 충전돼요 · 지금 ' + w.tickets + '장 → 충전 후 ' + (w.tickets + qty) + '장'};
+  } else if(kind === 'plus'){
+    c = {kind:'plus', price:7900, item:'👑 오늘딱 플러스 멤버십 (월 7,900원)', detail:'믹스 매칭 월 3회 무료 · 내 미션 상단 부스트 무료 · AI 상세 궁합 리포트 · 광고 제거'};
+  } else if(kind === 'deposit'){
+    var amt = Number(opts.amount) || 0;
+    if(amt !== 5000 && amt !== 10000) return;
+    c = {kind:'deposit', amount:amt, price:amt, item:'🛡️ 노쇼 방지 보증금 +' + won(amt) + '원', detail:'모임 출석 시 전액 환급 · 당일 잠수 시 상대방 보상 · 지금 ' + won(w.deposit) + '원 → 충전 후 ' + won(w.deposit + amt) + '원'};
+  }
+  if(!c) return;
+  state.checkout = c;
+  state.sheet = 'shop';
+  renderSheet();
+}
+function cancelCheckout(){
+  state.checkout = null;
+  renderSheet();
+}
+function confirmCheckout(){
+  var c = state.checkout;
+  if(!c) return;
+  var msg = '';
+  if(c.kind === 'tickets'){
+    saveWalletTickets(state.wallet.tickets + c.qty);
+    msg = '🎉 매칭권 ' + c.qty + '장이 충전됐어요! (체험)';
+  } else if(c.kind === 'plus'){
+    if(state.wallet.plus){
+      state.checkout = null; renderSheet(); refreshWalletUI();
+      showToast('👑 이미 플러스 멤버십을 이용 중이에요');
+      return;
+    }
+    saveWalletPlus(true);
+    msg = '👑 오늘딱 플러스 체험 구독 시작! (체험)';
+  } else if(c.kind === 'deposit'){
+    saveWalletDeposit(state.wallet.deposit + c.amount);
+    msg = '🛡️ 보증금 ' + won(c.amount) + '원이 충전됐어요! (체험)';
+  } else {
+    state.checkout = null; renderSheet();
+    return;
+  }
+  state.checkout = null;
+  var pj = state.pendingJoin;
+  if(pj && (c.kind === 'tickets' || c.kind === 'plus')){
+    var pm = findMission(pj);
+    if(pm && !state.joined[pj] && (state.wallet.plus || state.wallet.tickets > 0)){
+      state.pendingJoin = null;
+      state.sheet = 'shop';
+      renderSheet();
+      refreshWalletUI();
+      showToast(msg);
+      onJoin(pj);
+      return;
+    }
+  }
+  renderSheet();
+  refreshWalletUI();
+  showToast(msg);
+}
+function cancelPlus(){
+  if(!state.wallet.plus) return;
+  saveWalletPlus(false);
+  renderSheet();
+  refreshWalletUI();
+  showToast('👑 플러스 체험 구독을 해지했어요 · 매칭권은 그대로 남아 있어요');
+}
+function toggleBoost(id){
+  var m = findMission(id);
+  if(!m || !m.mine) return;
+  if(state.boost[id]){
+    delete state.boost[id];
+    try{ localStorage.removeItem('boost.' + id); }catch(e){}
+    renderAll();
+    showToast('🚀 상단 부스트를 해제했어요');
+  } else {
+    state.boost[id] = true;
+    try{ localStorage.setItem('boost.' + id, '1'); }catch(e){}
+    renderAll();
+    showToast(state.wallet.plus ? '🚀 상단 부스트 ON! 플러스 무료 혜택 (체험)' : '🚀 상단 부스트 ON! 부스트 체험(1,900원) · 실제 결제 없음');
+  }
+}
+
+/* ---------------- 🎯 동네 취향 밸런스 퀴즈 시트 ---------------- */
+function quizBannerHTML(){
+  var q = state.quiz;
+  var rem = Math.max(0, QUIZ_DAILY - q.played);
+  if(q.played >= QUIZ_DAILY){
+    return '<div class="quiz-banner-top">'
+      + '<h3 class="quiz-banner-title">🎯 오늘의 밸런스 퀴즈</h3>'
+      + '<span class="quiz-banner-pill done" id="homeQuizRemain">오늘 5판 완료! 내일 다시 열려요</span>'
+      + '</div>'
+      + '<p class="quiz-banner-meta">보유: <b id="homeQuizBolts">⚡ ' + state.wallet.bolts + '번개</b> · 내일 새 문제로 다시 열려요</p>'
+      + '<button type="button" class="cta brand quiz-go" id="homeQuizBtn" data-action="open-quiz">오늘의 성향 리포트 보기</button>';
+  }
+  return '<div class="quiz-banner-top">'
+    + '<h3 class="quiz-banner-title">🎯 오늘의 밸런스 퀴즈</h3>'
+    + '<span class="quiz-banner-pill" id="homeQuizRemain">오늘 남은 판수: ' + rem + ' / 5판</span>'
+    + '</div>'
+    + '<p class="quiz-banner-meta">보유: <b id="homeQuizBolts">⚡ ' + state.wallet.bolts + '번개</b> · 5판 풀고 ⚡ 번개 모아 🎟️ 매칭권으로 교환!</p>'
+    + '<button type="button" class="cta brand quiz-go" id="homeQuizBtn" data-action="open-quiz">도전하기</button>';
+}
+function renderQuizUI(){
+  ensureQuizToday();
+  var done = state.quiz.played >= QUIZ_DAILY;
+  var box = $('homeQuizBanner');
+  if(box){
+    box.innerHTML = quizBannerHTML();
+    if(box.classList) box.classList.toggle('done', done);
+  }
+  var qb = $('walletQuizBtn');
+  if(qb) qb.textContent = '🎯 오늘의 퀴즈 (' + state.quiz.played + '/5)';
+  var nt = $('nickTraits');
+  if(nt){
+    var tags = topQuizTraits(3);
+    if(tags.length){
+      nt.innerHTML = '성향: ' + tags.map(function(t){ return '#' + esc(t); }).join(' ');
+      nt.hidden = false;
+    } else {
+      nt.innerHTML = '';
+      nt.hidden = true;
+    }
+  }
+}
+function quizPlayHTML(){
+  var r = state.quizRound;
+  if(!r || !findQuizQ(r.qid)){ r = makeQuizRound(); state.quizRound = r; }
+  var q = findQuizQ(r.qid);
+  if(!q) return '';
+  var picked = r.picked;
+  var aPct = q.split, bPct = 100 - aPct;
+  var roundNo = state.quiz.played + (picked ? 0 : 1);
+  if(roundNo < 1) roundNo = 1;
+  if(roundNo > QUIZ_DAILY) roundNo = QUIZ_DAILY;
+  var segs = '';
+  for(var i = 0; i < QUIZ_DAILY; i++){ segs += '<i class="' + (i < state.quiz.played ? 'on' : '') + '"></i>'; }
+  var clsA = 'quiz-opt a' + (picked === 'a' ? ' picked' : '') + (picked === 'b' ? ' dim' : '');
+  var clsB = 'quiz-opt b' + (picked === 'b' ? ' picked' : '') + (picked === 'a' ? ' dim' : '');
+  var dis = picked ? ' disabled' : '';
+  var opts = '<div class="quiz-opts">'
+    + '<button type="button" class="' + clsA + '" data-action="quiz-pick" data-side="a" data-qid="' + esc(q.id) + '" aria-pressed="' + (picked === 'a' ? 'true' : 'false') + '"' + dis + '><span class="qa" aria-hidden="true">A</span><span class="qt">' + esc(q.a.t) + '</span></button>'
+    + '<button type="button" class="' + clsB + '" data-action="quiz-pick" data-side="b" data-qid="' + esc(q.id) + '" aria-pressed="' + (picked === 'b' ? 'true' : 'false') + '"' + dis + '><span class="qa" aria-hidden="true">B</span><span class="qt">' + esc(q.b.t) + '</span></button>'
+    + '</div>';
+  var reveal = '';
+  if(picked){
+    var tag = picked === 'a' ? q.a.tag : q.b.tag;
+    var nextLbl = state.quiz.played >= QUIZ_DAILY ? '결과 보기' : ('다음 문제 (' + Math.min(QUIZ_DAILY, state.quiz.played + 1) + '/5)');
+    reveal = '<div class="quiz-reveal" id="quizReveal">'
+      + '<div class="quiz-split-head"><span>동네 사람들 <b>' + aPct + '% vs ' + bPct + '%</b></span><span class="quiz-split-side">A ' + aPct + '% · B ' + bPct + '%</span></div>'
+      + '<div class="quiz-split-bar" aria-hidden="true"><i class="qsa" style="width:' + aPct + '%"></i><i class="qsb" style="width:' + bPct + '%"></i></div>'
+      + '<p class="quiz-earn" id="quizEarn">⚡ +' + r.earned + ' 번개 획득!</p>'
+      + '<div class="quiz-badges">'
+      + '<span class="quiz-bonus' + (r.majority ? '' : ' minor') + '">' + (r.majority ? '다수파 보너스 +' + QUIZ_BONUS + '!' : '소수파 도전! 다음엔 보너스') + '</span>'
+      + '<span class="quiz-trait" id="quizTrait">#' + esc(tag) + ' 획득</span>'
+      + '</div>'
+      + '</div>'
+      + '<div class="quiz-actions"><button type="button" class="cta brand" id="quizNextBtn" data-action="quiz-next">' + nextLbl + '</button></div>';
+  }
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quizTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="quiz-head">'
+    + '<p class="quiz-kicker">🎯 동네 취향 밸런스 퀴즈</p>'
+    + '<h3 id="quizTitle" class="quiz-title">A vs B, 오늘의 취향 한 판!</h3>'
+    + '<div class="quiz-prog">'
+    + '<span class="quiz-prog-label" id="quizRoundLabel">오늘 ' + roundNo + ' / 5판</span>'
+    + '<span class="quiz-bolt-chip" id="quizBoltChip">보유 ⚡ ' + state.wallet.bolts + '번개</span>'
+    + '</div>'
+    + '<div class="quiz-bar" aria-hidden="true">' + segs + '</div>'
+    + '</div>'
+    + '<div class="quiz-body">'
+    + '<h4 class="quiz-q" id="quizQuestion">' + esc(q.q) + '</h4>'
+    + '<p class="quiz-hint">더 끌리는 쪽을 골라 주세요 · 정답은 없어요!</p>'
+    + opts
+    + reveal
+    + '</div>'
+    + '<button type="button" class="ghost full quiz-foot-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function quizReportHTML(){
+  var q = state.quiz;
+  var tags = topQuizTraits(3);
+  var tagHtml = tags.map(function(t){ return '<span class="quiz-tag">#' + esc(t) + '</span>'; }).join('');
+  if(!tagHtml) tagHtml = '<span class="quiz-tag">#첫 취향</span>';
+  var stats = '<div class="quiz-stat-grid">'
+    + '<div class="quiz-stat"><span class="qk">오늘 모은 번개</span><b class="qv" id="quizEarnedTotal">⚡ ' + (Number(q.earned) || 0) + '번개</b></div>'
+    + '<div class="quiz-stat"><span class="qk">보유 번개</span><b class="qv" id="quizBoltTotal">⚡ ' + state.wallet.bolts + '번개</b></div>'
+    + '<div class="quiz-stat"><span class="qk">오늘 푼 판수</span><b class="qv" id="quizPlayedTotal">' + q.played + ' / 5판</b></div>'
+    + '</div>';
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quizReportTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="quiz-head">'
+    + '<p class="quiz-kicker">🎯 동네 취향 밸런스 퀴즈</p>'
+    + '<h3 id="quizReportTitle" class="quiz-title">오늘의 내 성향 리포트</h3>'
+    + '<p class="quiz-sub">오늘 5판 완료! 취향 태그가 프로필에 쏙 담겼어요.</p>'
+    + '</div>'
+    + '<div class="quiz-body">'
+    + '<div class="quiz-report">'
+    + '<p class="quiz-report-k">#나의 동네 취향 태그 3개</p>'
+    + '<div class="quiz-tags" id="quizReportTags">' + tagHtml + '</div>'
+    + stats
+    + '<p class="quiz-report-note">⚡ 100번개를 모으면 🎟️ 믹스 매칭권 1장으로 교환할 수 있어요!</p>'
+    + '</div>'
+    + '<button type="button" class="cta brand" id="quizGoShopBtn" data-action="open-shop">🎟️ 번개 교환소 가기</button>'
+    + '<button type="button" class="ghost full" data-action="close-sheet">닫기</button>'
+    + '<button type="button" class="ghost full quiz-reset" id="quizResetBtn" data-action="quiz-reset">시안 테스트: 오늘 판수 리셋</button>'
+    + '</div>'
+    + '</div>';
+}
+function quizSheetHTML(){
+  if(state.quizView === 'report') return quizReportHTML();
+  var r = state.quizRound;
+  if(state.quiz.played >= QUIZ_DAILY && (!r || !r.picked)) return quizReportHTML();
+  return quizPlayHTML();
+}
+
+function renderSheet(){
+  var wrap = $('sheet');
+  if(!wrap) return;
+  if(!state.sheet){ wrap.hidden = true; wrap.innerHTML = ''; return; }
+  if(state.sheet === 'confirm'){
+    wrap.hidden = false;
+    wrap.innerHTML = confirmSheetHTML(state.sheetId);
+  } else if(state.sheet === 'nick'){
+    wrap.hidden = false;
+    wrap.innerHTML = nickSheetHTML();
+    var ni = $('nickSheetInput');
+    if(ni) ni.value = state.nickname;
+    var nm = $('nickSheetMsg');
+    if(nm){ nm.hidden = true; nm.textContent = ''; }
+  } else if(state.sheet === 'chat'){
+    wrap.hidden = false;
+    wrap.innerHTML = chatSheetHTML(state.sheetId);
+  } else if(state.sheet === 'loc'){
+    wrap.hidden = false;
+    wrap.innerHTML = locSheetHTML();
+    updateLocSheetUI();
+    var gm = $('gpsMsg');
+    if(gm){ gm.hidden = true; gm.textContent = ''; }
+  } else if(state.sheet === 'quiz'){
+    wrap.hidden = false;
+    wrap.innerHTML = quizSheetHTML();
+  } else if(state.sheet === 'shop'){
+    wrap.hidden = false;
+    wrap.innerHTML = shopSheetHTML();
+  } else if(state.sheet === 'ticketPrompt'){
+    wrap.hidden = false;
+    wrap.innerHTML = ticketPromptHTML(state.sheetId);
+  } else {
+    wrap.hidden = true; wrap.innerHTML = '';
+  }
+}
+
+function openConfirm(id){
+  if(!findMission(id)) return;
+  state.sheet = 'confirm'; state.sheetId = id;
+  renderSheet();
+}
+
+function openChat(id){
+  if(!findMission(id)) return;
+  state.sheet = 'chat'; state.sheetId = id;
+  renderSheet();
+  renderThread();
+  var inp = $('chatInput');
+  if(inp) inp.value = '';
+}
+
+function closeSheet(){
+  state.sheet = null; state.sheetId = null;
+  state.checkout = null; state.pendingJoin = null;
+  renderSheet();
+}
+
+/* ---------------- 동작 ---------------- */
+function showToast(msg){
+  var t = $('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('on');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+
+function switchTab(t){
+  if(t !== 'quick' && t !== 'mix' && t !== 'room') return;
+  state.tab = t;
+  state.armLeave = null;
+  renderTabs();
+  if(t === 'room') renderJoinList();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+function setFilterQuick(v){
+  var ok = false;
+  FQ.forEach(function(f){ if(f.k === v) ok = true; });
+  if(!ok) return;
+  state.fq = v;
+  try{ localStorage.setItem('filter.quick', v); }catch(e){}
+  renderQuickFilters();
+  renderQuickList();
+  renderLocBars();
+}
+
+function setFilterMix(v){
+  var ok = false;
+  FM.forEach(function(f){ if(f.k === v) ok = true; });
+  if(!ok) return;
+  state.fm = v;
+  try{ localStorage.setItem('filter.mix', v); }catch(e){}
+  renderMixFilters();
+  renderMixList();
+  renderLocBars();
+}
+
+function prefLabel(k){
+  var out = k;
+  PREFS.forEach(function(p){ if(p.k === k) out = p.l; });
+  return out;
+}
+
+function togglePref(k){
+  var known = false;
+  PREFS.forEach(function(p){ if(p.k === k) known = true; });
+  if(!known) return;
+  state.prefs[k] = !state.prefs[k];
+  try{ localStorage.setItem('pref.' + k, state.prefs[k] ? '1' : '0'); }catch(e){}
+  renderPrefs();
+  showToast(state.prefs[k] ? ('✓ ' + prefLabel(k) + ' 업그레이드 의견 저장됐어요') : (prefLabel(k) + ' 체크 해제했어요'));
+}
+
+function onJoin(id){
+  var m = findMission(id);
+  if(!m) return;
+  if(state.joined[id]){ openChat(id); return; }
+  var isMix = (m.mode === 'mix');
+  var full = isMix ? (mixRemaining(m) <= 0) : (quickFilled(m) >= m.cap);
+  if(full){ showToast('이 미션은 정원이 꽉 찼어요 🙌'); return; }
+  var usedTicket = false;
+  if(isMix && !state.wallet.plus){
+    if(state.wallet.tickets <= 0){ openTicketPrompt(id); return; }
+    saveWalletTickets(state.wallet.tickets - 1);
+    usedTicket = true;
+  }
+  state.joined[id] = {at: Date.now()};
+  try{ localStorage.setItem('joined.' + id, JSON.stringify({at: Date.now()})); }catch(e){}
+  state.armLeave = null;
+  state.pendingJoin = null;
+  renderAll();
+  if(usedTicket) showToast('🎟️ 매칭권 1장 사용 · 남은 매칭권 ' + state.wallet.tickets + '장');
+  openConfirm(id);
+}
+
+function onLeave(id){
+  if(state.armLeave !== id){
+    state.armLeave = id;
+    renderJoinList();
+    showToast('한 번 더 누르면 미션에서 나가요');
+    return;
+  }
+  state.armLeave = null;
+  delete state.joined[id];
+  delete state.chats[id];
+  try{
+    localStorage.removeItem('joined.' + id);
+    localStorage.removeItem('chat.' + id);
+  }catch(e){}
+  renderAll();
+  showToast('미션에서 나왔어요 · 방도 함께 닫혔어요');
+}
+
+function scheduleReply(id, m, userText){
+  setTimeout(function(){
+    if(!findMission(id)) return;
+    var arr = getChat(id);
+    var text;
+    if(userText && userText.indexOf('몇 시') >= 0) text = '저는 5분 전에 도착할게요! 편하게 오세요 😊';
+    else if(userText && userText.indexOf('초보') >= 0) text = '완전 괜찮아요! 다들 처음이거나 오랜만이에요 ㅎㅎ';
+    else text = BOT_REPLIES[arr.length % BOT_REPLIES.length];
+    if(state.nickname) text = state.nickname + '님, ' + text;
+    var who = (arr.length % 2 === 1) ? m.host : m.member;
+    arr.push({who:'other', name:(who && who.name) || '멤버', emoji:(who && who.emoji) || '🙂', text:text, t:Date.now()});
+    saveChat(id, arr);
+    if(state.sheet === 'chat' && state.sheetId === id) renderThread();
+  }, 1100);
+}
+
+function sendMessage(text){
+  if(state.sheet !== 'chat' || !state.sheetId) return false;
+  var id = state.sheetId;
+  var m = findMission(id);
+  if(!m) return false;
+  text = String(text == null ? '' : text).replace(/^\s+|\s+$/g, '');
+  if(!text) return false;
+  var arr = getChat(id);
+  arr.push({who:'me', text:text, t:Date.now()});
+  saveChat(id, arr);
+  renderThread();
+  scheduleReply(id, m, text);
+  return true;
+}
+
+function onCreateSubmit(){
+  var titleEl = $('f-title');
+  var err = $('formErr');
+  var title = String((titleEl && titleEl.value) || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if(!title){
+    if(err){ err.textContent = '미션 제목을 한 줄 적어 주세요 🙂'; err.hidden = false; }
+    if(titleEl && titleEl.focus) titleEl.focus();
+    return;
+  }
+  if(err) err.hidden = true;
+
+  var region = state.region;
+  if(!REGION_MAP[region]) region = REGIONS[0].name;
+  var hood = state.hood;
+  if(REGION_MAP[region].indexOf(hood) < 0) hood = REGION_MAP[region][0];
+  var loc = region + ' · ' + hood;
+  var coords = coordsFor(region, hood);
+  var day = ($('f-day') && $('f-day').value) || '오늘';
+  if(['오늘','내일','주말'].indexOf(day) < 0) day = '오늘';
+  var hm = ($('f-time') && $('f-time').value) || '20:00';
+  if(!/^\d{2}:\d{2}$/.test(hm)) hm = '20:00';
+  var cat = ($('f-cat') && $('f-cat').value) || 'cafe';
+  if(!CAT_LABEL[cat]) cat = 'cafe';
+  var size = parseInt(($('f-size') && $('f-size').value) || '4', 10);
+  if(!(size >= 2 && size <= 6)) size = 4;
+
+  var now = Date.now();
+  var id = 'c' + now.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  var timeText = day + ' ' + hm;
+  var nickNow = state.nickname || '';
+  var hostName = nickNow || '나';
+  var m;
+  if(state.mode === 'mix'){
+    var fmt = (state.fmt === '3:3') ? '3:3' : '2:2';
+    m = {
+      id:id, mode:'mix', mine:true, customMix:true, fmt:fmt, cat:cat, title:title,
+      time:timeText, dur:'1시간 30분', place:loc, region:region, hood:hood, lat:coords[0], lng:coords[1],
+      total:(fmt === '3:3' ? 6 : 4), male:0, female:0, age:'20대~30대 초반', chem:calcScore(id),
+      vibes:['새로 연 방','질문 카드 3장','끝나면 쿨해산'],
+      host:{name:hostName, emoji:'✨'}, hostNick:nickNow, member:{name:'첫 멤버', emoji:'🙂'},
+      greet:timeText + '에 ' + hood + '에서 만나요! 편하게 오세요 🙌',
+      greet2:'질문 카드 보고 편하게 대답해요. 부담 없이 와 주세요 😊',
+      ice:'이 미션에서 제일 기대되는 순간은 뭐예요?',
+      createdAt:now
+    };
+  } else {
+    m = {
+      id:id, mode:'quick', mine:true, cat:cat, title:title,
+      time:timeText, dur:'1시간', place:loc, region:region, hood:hood, lat:coords[0], lng:coords[1],
+      party:0, cap:size, score:calcScore(id),
+      vibes:['방금 만든 번개','초보환영','끝나면 쿨해산'],
+      host:{name:hostName, emoji:'✨'}, hostNick:nickNow, member:{name:'첫 멤버', emoji:'🙂'},
+      greet:timeText + '에 ' + hood + '에서 만나요! 편하게 오세요 🙌',
+      greet2:'방금 신청했어요! 같이 가면 좋겠어요 😊',
+      ice:'오늘 미션에서 제일 기대되는 순간은 뭐예요?',
+      createdAt:now
+    };
+  }
+
+  try{
+    localStorage.setItem('custom.' + id, JSON.stringify(m));
+    localStorage.setItem('joined.' + id, JSON.stringify({at: now}));
+  }catch(e){}
+  state.custom[id] = m;
+  state.joined[id] = {at: now};
+  state.armLeave = null;
+  if(state.loc.radius !== 'all'){
+    var newDist = distToMission(m);
+    if(newDist == null || newDist > Number(state.loc.radius) + 1e-9){
+      state.loc.radius = 'all';
+      try{ localStorage.setItem('loc.radius', 'all'); }catch(e){}
+    }
+  }
+
+  if(state.mode === 'mix'){
+    state.fm = 'all'; state.tab = 'mix';
+    try{ localStorage.setItem('filter.mix', 'all'); }catch(e){}
+  } else {
+    state.fq = 'all'; state.tab = 'quick';
+    try{ localStorage.setItem('filter.quick', 'all'); }catch(e){}
+  }
+  if(titleEl) titleEl.value = '';
+  renderAll();
+  try{ window.scrollTo(0, 0); }catch(e){}
+  showToast('✨ 미션이 올라갔어요! 미션톡에서 멤버를 기다려 보세요');
+}
+
+/* ---------------- 이벤트 ---------------- */
+document.addEventListener('click', function(e){
+  var t = (e && e.target && e.target.closest) ? e.target.closest('[data-action]') : null;
+  if(!t) return;
+  var act = t.getAttribute('data-action');
+  if(act === 'tab'){ switchTab(t.getAttribute('data-tab')); }
+  else if(act === 'filter-quick'){ setFilterQuick(t.getAttribute('data-val')); }
+  else if(act === 'filter-mix'){ setFilterMix(t.getAttribute('data-val')); }
+  else if(act === 'join'){ onJoin(t.getAttribute('data-id')); }
+  else if(act === 'open-chat'){ openChat(t.getAttribute('data-id')); }
+  else if(act === 'close-sheet'){ closeSheet(); }
+  else if(act === 'quick-reply'){
+    if(sendMessage(t.getAttribute('data-text'))){
+      var qi = $('chatInput');
+      if(qi) qi.value = '';
+    }
+  }
+  else if(act === 'use-ice'){
+    var mi = state.sheetId ? findMission(state.sheetId) : null;
+    var ii = $('chatInput');
+    if(mi && ii){
+      ii.value = '오늘의 첫 질문! ' + (mi.ice || '') + ' ';
+      if(ii.focus) ii.focus();
+    }
+  }
+  else if(act === 'leave'){ onLeave(t.getAttribute('data-id')); }
+  else if(act === 'pref'){ togglePref(t.getAttribute('data-key')); }
+  else if(act === 'save-nick'){ saveNickname(); }
+  else if(act === 'roll-nick'){ rollNickname(); }
+  else if(act === 'open-nick'){ openNickSheet(); }
+  else if(act === 'roll-nick-sheet'){ rollNickFromSheet(); }
+  else if(act === 'quick-roll-nick'){ rollNickname(); }
+  else if(act === 'mode'){ state.mode = (t.getAttribute('data-mode') === 'mix') ? 'mix' : 'quick'; renderModeUI(); }
+  else if(act === 'fmt'){ state.fmt = (t.getAttribute('data-format') === '3:3') ? '3:3' : '2:2'; renderModeUI(); }
+  else if(act === 'cat'){
+    var ck = t.getAttribute('data-cat');
+    if(CAT_KEYS.indexOf(ck) >= 0){ state.cat = ck; renderCatUI(); }
+  }
+  else if(act === 'region'){
+    var rn = t.getAttribute('data-region');
+    if(REGION_MAP[rn]){ state.region = rn; state.hood = REGION_MAP[rn][0]; renderRegionUI(); }
+  }
+  else if(act === 'hood'){
+    var hv = t.getAttribute('data-hood');
+    if(REGION_MAP[state.region] && REGION_MAP[state.region].indexOf(hv) >= 0){ state.hood = hv; renderRegionUI(); }
+  }
+  else if(act === 'open-loc'){ openLocSheet(); }
+  else if(act === 'radius'){ setRadius(t.getAttribute('data-val')); }
+  else if(act === 'gps-find'){ onGpsFind(); }
+  else if(act === 'gps-refresh'){ onGpsRefresh(); }
+  else if(act === 'loc-region'){ setLocPick(t.getAttribute('data-region'), null); }
+  else if(act === 'loc-hood'){ setLocPick(state.loc.region, t.getAttribute('data-hood')); }
+  else if(act === 'create-here'){ onCreateHere(); }
+  else if(act === 'open-shop'){ openShop(); }
+  else if(act === 'open-quiz'){ openQuiz(); }
+  else if(act === 'quiz-pick'){ quizPick(t.getAttribute('data-side')); }
+  else if(act === 'quiz-next'){ quizNext(); }
+  else if(act === 'quiz-reset'){ quizResetToday(); }
+  else if(act === 'bolt-exchange'){ exchangeBoltTicket(); }
+  else if(act === 'shop-buy'){ openCheckout(t.getAttribute('data-kind'), {qty: t.getAttribute('data-qty'), amount: t.getAttribute('data-amount')}); }
+  else if(act === 'shop-checkout-cancel'){ cancelCheckout(); }
+  else if(act === 'shop-checkout-confirm'){ confirmCheckout(); }
+  else if(act === 'shop-cancel-plus'){ cancelPlus(); }
+  else if(act === 'prompt-open-shop' || act === 'prompt-open-plus'){ state.sheet = 'shop'; state.checkout = null; renderSheet(); }
+  else if(act === 'boost'){ toggleBoost(t.getAttribute('data-id')); }
+});
+
+document.addEventListener('submit', function(e){
+  if(!e || !e.target) return;
+  if(e.target.id === 'chatForm'){
+    e.preventDefault();
+    var inp = $('chatInput');
+    var v = inp ? inp.value : '';
+    if(sendMessage(v)){
+      if(inp) inp.value = '';
+    } else {
+      showToast('메시지를 한 줄 적어 주세요');
+    }
+  } else if(e.target.id === 'nickForm'){
+    e.preventDefault();
+    saveNickFromSheet();
+  } else if(e.target.id === 'createForm'){
+    e.preventDefault();
+    onCreateSubmit();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e && e.key === 'Escape' && state.sheet){ closeSheet(); }
+  else if(e && e.key === 'Enter' && e.target && e.target.id === 'f-nick'){ e.preventDefault(); saveNickname(); }
+  else if(e && e.key === 'Enter' && e.target && e.target.id === 'nickSheetInput'){ e.preventDefault(); saveNickFromSheet(); }
+});
+
+/* ---------------- 시작 ---------------- */
+loadState();
+renderAll();
+runBootNickInput();
+renderSheet();
+autoLocateOnBoot();
+function runBootNickInput(){
+  var ni = $('f-nick');
+  if(ni) ni.value = state.nickname;
+}
+})();
+</script>
+<script>
+/* ---------------- PWA: Service Worker 등록 ---------------- */
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(!secure) return;
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+})();
+/* ---------------- PWA: 피클 밖에서 prompt: 링크를 눌렀을 때 안내 ---------------- */
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a.prompt-link') : null;
+  if(!a) return;
+  var inPickle = !!(window.pickle || window.PickleBridge || window.PickleMiniApp || /Pickle/i.test(navigator.userAgent || ''));
+  if(inPickle) return;
+  e.preventDefault();
+  var t = document.getElementById('toast');
+  if(t){
+    t.textContent = '이 버튼은 피클 앱에서 열었을 때 자기야에게 바로 보낼 수 있어요 💌';
+    t.classList.add('on');
+    setTimeout(function(){ t.classList.remove('on'); }, 3000);
+  }
+});
+</script>
+</body>
+</html>
