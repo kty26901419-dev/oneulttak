@@ -884,6 +884,81 @@ input[type="time"].inp{display:block;}
 .safe-copy{flex:0 0 auto;}
 .safe-close{flex:0 0 auto;margin-top:10px;}
 
+/* ⏰ 도착 체크인 · 🎲 15분 비밀 미션 카드 */
+.checkin-pill{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #C9D6FF;background:linear-gradient(135deg,#F3F6FF 0%,#F0F9FF 100%);color:#2C4BB8;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(60,90,200,.12);transition:transform .12s ease,background .2s ease;}
+.checkin-pill:active{transform:scale(.96);}
+.checkin-pill.done{border-color:#2C4BB8;background:linear-gradient(135deg,#2C4BB8 0%,#4C6FE8 100%);color:#fff;box-shadow:0 6px 14px rgba(44,75,184,.26);}
+.mission-pill{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #EAD9FF;background:linear-gradient(135deg,#FFF1F6 0%,#F1EDFF 100%);color:#6B3FD0;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(124,92,255,.12);transition:transform .12s ease,background .2s ease;}
+.mission-pill:active{transform:scale(.96);}
+.sec-head-join{flex-wrap:wrap;}
+.sec-head-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
+.sec-mission-btn{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #EAD9FF;background:linear-gradient(135deg,#FFF1F6 0%,#F1EDFF 100%);color:#6B3FD0;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(124,92,255,.12);}
+.sec-mission-btn:active{transform:scale(.96);background:#F3ECFF;}
+
+/* 도착 체크인 바텀시트 */
+.checkin-panel{max-height:92vh;}
+.checkin-head{flex:0 0 auto;padding:0 2px;}
+.checkin-title{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;color:#1F1A3D;letter-spacing:-.01em;}
+.checkin-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.checkin-sub b{font-weight:900;color:#1F1A3D;}
+.checkin-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px;}
+.checkin-mission{display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#EEF3FF 0%,#F5F0FF 100%);border-radius:16px;padding:10px 12px;min-width:0;}
+.checkin-m-k{font-size:11px;font-weight:800;color:var(--ink-3);}
+.checkin-mission b{font-size:13.5px;font-weight:900;color:#1F1A3D;word-break:keep-all;}
+.checkin-loc{font-size:12px;font-weight:700;color:var(--ink-2);}
+.checkin-status{display:flex;align-items:flex-start;gap:9px;background:#F3F6FF;border:1.5px solid #D3DDFB;border-radius:14px;padding:10px 12px;min-width:0;}
+.checkin-status.gps{background:#EEFBF7;border-color:#BDEBDC;}
+.checkin-status-e{flex:0 0 auto;font-size:18px;line-height:1.2;}
+.checkin-status-col{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.checkin-dist{font-size:13px;font-weight:900;color:#1F1A3D;line-height:1.4;word-break:keep-all;}
+.checkin-auto{font-size:11.5px;font-weight:800;color:#2C4BB8;line-height:1.4;word-break:keep-all;}
+.checkin-status.gps .checkin-auto{color:#0B6B54;}
+.checkin-done-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EAF0FF;border:1.5px solid #C9D6FF;border-radius:14px;padding:9px 11px;}
+.checkin-done-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#2C4BB8 0%,#4C6FE8 100%);border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.checkin-done-time{margin:0;font-size:12px;font-weight:800;color:#2C4BB8;}
+.checkin-done-time b{font-weight:900;}
+.checkin-go{min-height:48px;}
+.cta.mission-open{background:linear-gradient(135deg,#6B3FD0 0%,#C8327E 100%);color:#fff;box-shadow:0 10px 22px rgba(107,63,208,.26);min-height:48px;}
+.checkin-note{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-3);line-height:1.5;word-break:keep-all;}
+.checkin-close{flex:0 0 auto;margin-top:10px;}
+
+/* 15분 비밀 미션 카드 바텀시트 */
+.mission-panel{max-height:92vh;background:radial-gradient(220px 160px at 100% 0%, rgba(200,50,126,.10), rgba(200,50,126,0) 70%),#fff;}
+.mission-head{flex:0 0 auto;padding:0 2px;}
+.mission-sheet-title{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;color:#1F1A3D;letter-spacing:-.01em;}
+.mission-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.mission-sub b{font-weight:900;color:#1F1A3D;}
+.mission-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px;}
+.mission-timer-box{display:flex;flex-direction:column;gap:8px;background:linear-gradient(135deg,#F5F0FF 0%,#FFF1F6 100%);border:1.5px solid #EAD9FF;border-radius:18px;padding:12px 14px;}
+.mission-clock{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.mission-clock .mc-k{font-size:11.5px;font-weight:800;color:#6B3FD0;}
+.mission-clock b{font-family:var(--disp);font-size:34px;line-height:1;font-weight:400;color:#1F1A3D;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+.mission-clock.urgent b{color:#CE3450;}
+.mission-bar{height:8px;border-radius:999px;background:#EADFFF;overflow:hidden;}
+.mission-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#6B3FD0 0%,#C8327E 100%);transition:width .35s linear;}
+.mission-controls{display:flex;gap:7px;flex-wrap:wrap;}
+.mt-btn{flex:1 1 0;min-width:96px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #DCD2F7;background:#fff;color:#4A3AA8;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap;transition:transform .12s ease,background .2s ease;}
+.mt-btn:active{transform:scale(.96);}
+.mt-btn.mt-start.on{background:linear-gradient(135deg,#6B3FD0 0%,#C8327E 100%);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(107,63,208,.24);}
+.mission-card{position:relative;border-radius:22px;padding:16px 16px 14px;border:2px solid #EAD9FF;background:linear-gradient(160deg,#FFFFFF 0%,#F7F2FF 100%);box-shadow:0 12px 26px rgba(107,63,208,.14);animation:mcPop .34s cubic-bezier(.2,.9,.3,1);min-height:150px;display:flex;flex-direction:column;gap:10px;}
+.mission-card.kind-act{border-color:#C8ECD9;background:linear-gradient(160deg,#FFFFFF 0%,#F0FBF5 100%);}
+.mission-card.kind-mix{border-color:#FFD3E4;background:linear-gradient(160deg,#FFFFFF 0%,#FFF1F7 100%);}
+@keyframes mcPop{0%{opacity:0;transform:translateY(10px) scale(.96) rotate(-1deg);}60%{opacity:1;transform:translateY(-2px) scale(1.02) rotate(.5deg);}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);}}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.mc-kind{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;color:#6B3FD0;background:#F3ECFF;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.mission-card.kind-act .mc-kind{color:#0B6B54;background:#E7FBF3;}
+.mission-card.kind-mix .mc-kind{color:#B62D6B;background:#FFEDF5;}
+.mc-num{font-size:11.5px;font-weight:800;color:var(--ink-3);}
+.mc-prompt{margin:0;font-family:var(--disp);font-size:19px;line-height:1.45;font-weight:400;color:#1F1A3D;word-break:keep-all;}
+.mc-hint{margin:auto 0 0;font-size:11.5px;font-weight:700;color:var(--ink-3);}
+.mission-draw-btn,.mission-tock-btn,.mission-close{flex:0 0 auto;}
+.mission-success-btn{min-height:48px;background:linear-gradient(135deg,#0E9F7A 0%,#18B88A 100%);color:#fff;box-shadow:0 10px 22px rgba(14,159,122,.26);}
+.mission-success-btn.done{background:#E7FBF3;color:#0B6B54;box-shadow:none;border:1.5px solid #BDEBDC;}
+.mission-close{margin-top:10px;}
+.mission-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5;border-radius:28px 28px 0 0;}
+.mission-confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:0;animation:mcFall 1.15s ease-out forwards;}
+@keyframes mcFall{0%{opacity:1;transform:translateY(0) rotate(0deg);}100%{opacity:0;transform:translateY(340px) rotate(520deg);}}
+
 @media (min-width:600px){
   html[data-wide] .topbar{padding-top:16px;}
   html[data-wide] .app{padding-top:4px;}
@@ -999,7 +1074,7 @@ input[type="time"].inp{display:block;}
         <p id="nickMsg" class="nick-msg" role="status" aria-live="polite" hidden></p>
       </div>
 
-      <div class="sec-head"><h2>내 참여 미션</h2><span id="joinCount"></span></div>
+      <div class="sec-head sec-head-join"><h2>내 참여 미션</h2><div class="sec-head-right"><button type="button" class="sec-mission-btn" data-action="open-mission-quick">🎲 15분 비밀 미션</button><span id="joinCount"></span></div></div>
       <div id="joinList" class="list"></div>
 
       <div class="sec-head"><h2>새 미션 30초 만들기</h2></div>
@@ -1431,6 +1506,38 @@ var BOT_REPLIES = [
   '좋아요, 저도 준비해 갈게요 ✨'
 ];
 
+/* ---------------- ⏰ 도착 체크인 · 🎲 15분 비밀 미션 카드 데이터 ---------------- */
+var MISSION_TIME = 900;  /* 15분 = 900초 */
+var MISSION_BOLT = 15;   /* 미션 성공 시 ⚡ +15 번개 */
+var MISSION_KINDS = {
+  talk: {e:'💬', l:'가벼운 대화 질문'},
+  act:  {e:'🎈', l:'귀여운 미니 행동 미션'},
+  mix:  {e:'💘', l:'설렘·취향 믹스 카드'}
+};
+var MISSION_CARDS = [
+  {k:'talk', t:'가장 최근에 웃겨서 눈물 났던 순간 10초 안에 말하기!'},
+  {k:'talk', t:'100만 원 생기면 오늘 밤 당장 해보고 싶은 소소한 플렉스는?'},
+  {k:'talk', t:'첫인상이랑 실제 성격 제일 달랐던 친구 썰 하나!'},
+  {k:'talk', t:'요즘 나를 제일 설레게 한 노래 한 곡 소개하기'},
+  {k:'talk', t:'오늘 이 모임에 오기까지 제일 고민했던 1가지!'},
+  {k:'talk', t:'아무에게도 말 안 한 나만의 사소한 취미 하나 공개하기'},
+  {k:'talk', t:'최근에 제일 잘 쓴 돈 TOP 1과 그 이유!'},
+  {k:'act',  t:'서로 스마트폰 배경화면 보여주고 왜 그 사진인지 설명하기'},
+  {k:'act',  t:'가장 아끼는 동네 맛집 1곳씩 지도 앱에 찍어 공유하기'},
+  {k:'act',  t:'오늘 마신 음료·음식 사진 찍어서 3글자 한줄평 남기기'},
+  {k:'act',  t:'서로에게 어울리는 이모지 2개씩 골라 이유 말해 주기'},
+  {k:'act',  t:'지금 듣고 있는 플레이리스트 한 곡을 서로 바꿔 재생하기'},
+  {k:'act',  t:'오늘 입은 옷·액세서리 중 제일 아끼는 포인트 하나 자랑하기'},
+  {k:'act',  t:'테이블 위 소품 하나씩 골라 이 물건으로 나를 소개하기'},
+  {k:'mix',  t:'주말 아침 이상형: 늦잠+브런치 vs 일찍 일어나서 한강 러닝?'},
+  {k:'mix',  t:'여행 가면 나는 빡센 계획파 J vs 발길 닿는 대로 P?'},
+  {k:'mix',  t:'첫 데이트 장소: 조용한 카페 vs 한강 야경 산책?'},
+  {k:'mix',  t:'연락 스타일: 빠른 이모지 답장 vs 생각 정리해서 한 번에?'},
+  {k:'mix',  t:'기념일 선물: 센스 있는 소소한 선물 vs 실용적인 큰 선물?'},
+  {k:'mix',  t:'맛집 고를 때: 웨이팅 있어도 인기 맛집 vs 바로 들어가는 숨은 맛집?'},
+  {k:'mix',  t:'영화 취향: 페이지 보며 웃는 코미디 vs 여운 남는 스릴러?'}
+];
+
 /* ---------------- 🎯 동네 취향 밸런스 퀴즈 데이터 ---------------- */
 var QUIZ_DAILY = 5;      /* 하루 5판 */
 var QUIZ_BASE = 20;      /* 기본 획득 번개 */
@@ -1611,7 +1718,8 @@ var state = {
   quiz:{date:'', played:0, seen:[], traits:[], earned:0}, quizRound:null, quizView:'play',
   loc:{region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng, mode:DEFAULT_LOC.mode, radius:DEFAULT_LOC.radius},
   reveal:{}, voicePlaying:null, voicePct:0, voiceLineOpen:{},
-  reports:{}, blocked:{}, safe:{}, safety:{count:0, contactName:''}, reportReason:'', reportNote:'', reportBack:null, lastSafeMsg:''
+  reports:{}, blocked:{}, safe:{}, safety:{count:0, contactName:''}, reportReason:'', reportNote:'', reportBack:null, lastSafeMsg:'',
+  checkins:{}, missionDone:{}, trust:{checkinCount:0}, mission:null
 };
 var toastTimer = null;
 
@@ -1811,6 +1919,25 @@ function loadState(){
     contactName: cleanNick(sContact)
   };
   state.reportReason = ''; state.reportNote = ''; state.reportBack = null; state.lastSafeMsg = '';
+
+  /* ⏰ 도착 체크인 · 🎲 15분 비밀 미션 복원 — checkin.* / missionDone.* / trust.checkinCount (부팅 시 쓰기 0회) */
+  state.checkins = {};
+  keysWith('checkin.').forEach(function(id){
+    var cv = null;
+    try{ cv = localStorage.getItem('checkin.' + id); }catch(e){}
+    if(cv) state.checkins[id] = String(cv);
+  });
+  state.missionDone = {};
+  keysWith('missionDone.').forEach(function(id){
+    var mv = null;
+    try{ mv = localStorage.getItem('missionDone.' + id); }catch(e){}
+    if(mv) state.missionDone[id] = String(mv);
+  });
+  var ckCount = null;
+  try{ ckCount = localStorage.getItem('trust.checkinCount'); }catch(e){}
+  var ckN = parseInt(ckCount, 10);
+  state.trust = { checkinCount: (isFinite(ckN) && ckN >= 0) ? ckN : 0 };
+  state.mission = null;
 }
 
 function getChat(id){
@@ -2685,7 +2812,7 @@ function joinedCardHTML(m){
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span></p>'
     + '<p class="boom-note">모임 종료 2시간 후 자동 닫힘 · 지금 미션톡에서 인사해 보세요</p>'
     + boostRow
-    + '<div class="j-safety">' + safePillHTML(m.id) + '</div>'
+    + '<div class="j-safety">' + checkinPillHTML(m.id) + missionPillHTML(m.id) + safePillHTML(m.id) + '</div>'
     + '<div class="j-actions">'
     + '<button type="button" class="cta small ' + (isMix ? 'rose' : 'hot') + '" data-action="open-chat" data-id="' + esc(m.id) + '">미션톡 열기</button>'
     + '<button type="button" class="ghost' + (arm ? ' danger' : '') + '" data-action="leave" data-id="' + esc(m.id) + '">' + (arm ? '정말 나갈까요?' : '나가기') + '</button>'
@@ -3201,7 +3328,7 @@ function chatSheetHTML(id){
     + '</div>'
     + '</div>'
     + chatBlindHTML(id)
-    + '<div class="chat-safety-row" id="chatSafetyRow">' + safePillHTML(id) + '</div>'
+    + '<div class="chat-safety-row" id="chatSafetyRow">' + checkinPillHTML(id) + missionPillHTML(id) + safePillHTML(id) + '</div>'
     + '<div id="chatThread" class="thread" aria-live="polite"></div>'
     + '<div class="qchips" aria-label="빠른 답장">' + chips + '</div>'
     + '<form id="chatForm" class="chat-form" autocomplete="off">'
@@ -3605,6 +3732,7 @@ function quizSheetHTML(){
 function renderSheet(){
   var wrap = $('sheet');
   if(!wrap) return;
+  if(state.sheet !== 'mission') stopMissionTimer();
   if(!state.sheet){ wrap.hidden = true; wrap.innerHTML = ''; return; }
   if(state.sheet === 'confirm'){
     wrap.hidden = false;
@@ -3639,6 +3767,12 @@ function renderSheet(){
     wrap.innerHTML = safeSheetHTML(state.sheetId);
     var scInp = $('safeContactInput');
     if(scInp) scInp.value = state.safety.contactName || '';
+  } else if(state.sheet === 'checkin'){
+    wrap.hidden = false;
+    wrap.innerHTML = checkinSheetHTML(state.sheetId);
+  } else if(state.sheet === 'mission'){
+    wrap.hidden = false;
+    wrap.innerHTML = missionSheetHTML(state.sheetId);
   } else if(state.sheet === 'shop'){
     wrap.hidden = false;
     wrap.innerHTML = shopSheetHTML();
@@ -3666,6 +3800,8 @@ function openChat(id){
 }
 
 function closeSheet(){
+  stopMissionTimer();
+  state.mission = null;
   state.sheet = null; state.sheetId = null;
   state.checkout = null; state.pendingJoin = null;
   state.reportBack = null; state.reportReason = ''; state.reportNote = '';
@@ -3751,6 +3887,7 @@ function renderSafetyCard(){
     + '</div>'
     + '<div class="safety-stats">'
     + '<span class="s-pill" id="safetyRate">🛡️ 내 출석률 100%</span>'
+    + '<span class="s-pill" id="safetyCheckinCount">📍 도착 체크인 ' + (Number(state.trust.checkinCount) || 0) + '회</span>'
     + '<span class="s-pill" id="safetyCount">🏠 안심 귀가 체크 ' + (Number(state.safety.count) || 0) + '회</span>'
     + '<span class="s-pill" id="safetyBlockCount">🚫 차단한 방장 ' + blocked.length + '명</span>'
     + '</div>'
@@ -3853,6 +3990,273 @@ function copySafeMessage(id){
   var ok = copyText(msg);
   showToast(ok ? '📋 도착 메시지를 복사했어요 · 안심 친구에게 붙여넣어 보내세요' : '📋 도착 메시지를 길게 눌러서 복사해 주세요');
   return ok;
+}
+
+/* ---------------- ⏰ 도착 체크인 · 🎲 15분 비밀 미션 카드 ---------------- */
+function checkinDone(id){ return !!(id && state.checkins && state.checkins[id]); }
+function checkinPillHTML(id){
+  var done = checkinDone(id);
+  return '<button type="button" class="checkin-pill' + (done ? ' done' : '') + '" data-action="open-checkin" data-id="' + esc(id) + '">'
+    + (done ? ('✅ 도착 완료 · ' + esc(formatSafeTime(state.checkins[id]))) : '📍 도착 체크인') + '</button>';
+}
+function missionPillHTML(id){
+  return '<button type="button" class="mission-pill" data-action="open-mission" data-id="' + esc(id) + '">🎲 비밀 미션</button>';
+}
+function checkinDistanceText(m){
+  if(state.loc && state.loc.mode === 'gps'){
+    var d = distToMission(m);
+    if(d != null) return '현재 거리 약 ' + formatDist(d);
+    return '현재 위치 확인 중이에요';
+  }
+  return '지금은 직접 고른 동네 기준이에요 · GPS를 켜면 실제 거리를 확인해요';
+}
+function checkinSheetHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var done = checkinDone(id);
+  var ts = done ? state.checkins[id] : '';
+  var isGps = !!(state.loc && state.loc.mode === 'gps');
+  var distTxt = checkinDistanceText(m);
+  var cnt = Number(state.trust.checkinCount) || 0;
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel checkin-panel" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="checkin-head">'
+    + '<h3 id="checkinTitle" class="checkin-title">📍 모임 장소 도착 체크인</h3>'
+    + '<p class="checkin-sub">모임 장소에 <b>도착했을 때</b> 한 번 눌러 주세요. 체크인하면 오늘딱 <b>15분 비밀 미션 카드</b>가 열려요 🎲</p>'
+    + '</div>'
+    + '<div class="checkin-body">'
+    + '<div class="checkin-mission"><span class="checkin-m-k">오늘 미션</span><b>' + esc(m.title) + '</b><span class="checkin-loc">🕗 ' + esc(m.time) + ' · 📍 ' + esc(locText(m)) + '</span></div>'
+    + '<div class="checkin-status' + (isGps ? ' gps' : '') + '" id="checkinStatus">'
+    + '<span class="checkin-status-e" aria-hidden="true">' + (isGps ? '📡' : '📍') + '</span>'
+    + '<div class="checkin-status-col"><b class="checkin-dist" id="checkinDist">' + esc(distTxt) + '</b>'
+    + '<span class="checkin-auto" id="checkinAuto">도착 시 자동 체크인 안내 · 100m 이내 자동 인증 시안</span></div></div>'
+    + (done
+        ? '<div class="checkin-done-box" id="checkinDoneBox"><span class="checkin-done-badge">✅ 도착 완료 · ' + esc(formatSafeTime(ts)) + '</span><p class="checkin-done-time">도착 체크인을 마쳤어요 · 지금까지 <b id="checkinTotal">' + cnt + '회</b></p></div>'
+        : '')
+    + '<button type="button" class="cta brand checkin-go" data-action="do-checkin" data-id="' + esc(id) + '">📍 도착했어요! 체크인 (시안 체험)</button>'
+    + (done
+        ? '<button type="button" class="cta mission-open" data-action="open-mission" data-id="' + esc(id) + '">🎲 15분 비밀 미션 뽑기</button>'
+        : '')
+    + '<p class="checkin-note">💡 시안 체험이라 집에서도 눌러 볼 수 있어요. 실제 서비스에서는 모임 장소 100m 이내에 도착하면 자동으로 체크인돼요.</p>'
+    + '</div>'
+    + '<button type="button" class="ghost full checkin-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function openCheckin(id){
+  if(!findMission(id)) return;
+  state.sheet = 'checkin'; state.sheetId = id;
+  renderSheet();
+}
+function doCheckin(id){
+  var m = findMission(id);
+  if(!m) return false;
+  if(state.checkins[id]){ showToast('이미 도착 체크인을 마쳤어요 ✅'); return false; }
+  var ts = Date.now();
+  state.checkins[id] = String(ts);
+  try{ localStorage.setItem('checkin.' + id, String(ts)); }catch(e){}
+  state.trust.checkinCount = (Number(state.trust.checkinCount) || 0) + 1;
+  try{ localStorage.setItem('trust.checkinCount', String(state.trust.checkinCount)); }catch(e){}
+  renderAll();
+  if(state.sheet === 'checkin' && state.sheetId === id) renderSheet();
+  showToast('📍 도착 체크인 완료! 이제 15분 비밀 미션이 열려요 🎉');
+  return true;
+}
+function missionTimeText(sec){
+  var s = Math.max(0, Math.floor(Number(sec) || 0));
+  var mm = Math.floor(s / 60), ss = s % 60;
+  return (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function missionPercent(sec){
+  var p = Math.max(0, Math.min(100, (Number(sec) || 0) / MISSION_TIME * 100));
+  return Math.round(p * 10) / 10;
+}
+function missionPickIndex(avoid){
+  var n = MISSION_CARDS.length;
+  if(n <= 1) return 0;
+  var i = Math.floor(Math.random() * n);
+  var guard = 0;
+  while(i === avoid && guard < 40){ i = Math.floor(Math.random() * n); guard++; }
+  return i;
+}
+function missionNewState(id){
+  return {id:id, idx:missionPickIndex(-1), remain:MISSION_TIME, running:false, handle:null, burst:0, sent:false, drawn:1};
+}
+function missionControlsHTML(ms){
+  return '<button type="button" class="mt-btn mt-start' + (ms.running ? ' on' : '') + '" data-action="mission-start" data-id="' + esc(ms.id) + '" aria-pressed="' + (ms.running ? 'true' : 'false') + '">▶ 시작</button>'
+    + '<button type="button" class="mt-btn mt-pause" data-action="mission-pause" data-id="' + esc(ms.id) + '">⏸ 일시정지</button>'
+    + '<button type="button" class="mt-btn mt-reset" data-action="mission-reset" data-id="' + esc(ms.id) + '">↻ 리셋</button>';
+}
+function missionConfettiHTML(){
+  var cols = ['#FF5C5C','#FF7A59','#FFD24A','#18B88A','#6B3FD0','#C8327E'];
+  var out = '<div class="mission-confetti" aria-hidden="true">';
+  for(var i = 0; i < 14; i++){
+    out += '<i style="left:' + (4 + i * 7) + '%;background:' + cols[i % cols.length] + ';animation-delay:' + ((i % 5) * 0.06).toFixed(2) + 's"></i>';
+  }
+  return out + '</div>';
+}
+function missionSheetHTML(id){
+  var m = findMission(id);
+  if(!state.mission || state.mission.id !== id) state.mission = missionNewState(id);
+  var ms = state.mission;
+  var card = MISSION_CARDS[ms.idx] || MISSION_CARDS[0];
+  var kind = MISSION_KINDS[card.k] || MISSION_KINDS.talk;
+  var done = !!(state.missionDone && state.missionDone[id]);
+  var urgent = (Number(ms.remain) || 0) <= 60 && ms.running;
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel mission-panel" role="dialog" aria-modal="true" aria-labelledby="missionSheetTitle">'
+    + '<div class="grip"></div>'
+    + (ms.burst ? missionConfettiHTML() : '')
+    + '<div class="mission-head">'
+    + '<h3 id="missionSheetTitle" class="mission-sheet-title">🎲 15분 비밀 미션 카드</h3>'
+    + '<p class="mission-sub">' + (m ? ('<b>' + esc(m.title) + '</b> · ' + esc(locText(m)) + '<br>') : '') + '15분 동안 이 카드 하나로 대화를 시작해 보세요. 정답은 없어요, 웃으면 성공!</p>'
+    + '</div>'
+    + '<div class="mission-body">'
+    + '<div class="mission-timer-box">'
+    + '<div class="mission-clock' + (urgent ? ' urgent' : '') + '" id="missionClock"><span class="mc-k">⏳ 남은 시간</span><b id="missionTimer">' + missionTimeText(ms.remain) + '</b></div>'
+    + '<div class="mission-bar" aria-hidden="true"><i id="missionBar" style="width:' + missionPercent(ms.remain) + '%"></i></div>'
+    + '<div class="mission-controls" id="missionControls" role="group" aria-label="15분 타이머 조작">' + missionControlsHTML(ms) + '</div>'
+    + '</div>'
+    + '<div class="mission-card kind-' + esc(card.k) + '" id="missionCard" aria-live="polite">'
+    + '<div class="mc-top"><span class="mc-kind">' + kind.e + ' ' + esc(kind.l) + '</span><span class="mc-num">#' + (Number(ms.drawn) || 1) + '</span></div>'
+    + '<p class="mc-prompt" id="missionPrompt">' + esc(card.t) + '</p>'
+    + '<p class="mc-hint">한 사람씩 돌아가며 15초 안에 답해 보세요!</p>'
+    + '</div>'
+    + '<button type="button" class="ghost full mission-draw-btn" data-action="mission-draw" data-id="' + esc(id) + '">🔄 다른 카드 뽑기</button>'
+    + '<button type="button" class="cta mission-success-btn' + (done ? ' done' : '') + '" data-action="mission-success" data-id="' + esc(id) + '">' + (done ? '✅ 미션 완료 · ⚡ +15 적립됨' : '✅ 미션 성공! ⚡ +15 번개') + '</button>'
+    + '<button type="button" class="ghost full mission-tock-btn" data-action="mission-to-chat" data-id="' + esc(id) + '">💬 미션톡에 이 질문 던지기</button>'
+    + '</div>'
+    + '<button type="button" class="ghost full mission-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function updateMissionTimerUI(){
+  var ms = state.mission;
+  if(!ms) return;
+  var t = $('missionTimer');
+  if(t) t.textContent = missionTimeText(ms.remain);
+  var bar = $('missionBar');
+  if(bar && bar.style) bar.style.width = missionPercent(ms.remain) + '%';
+  var ctrl = $('missionControls');
+  if(ctrl) ctrl.innerHTML = missionControlsHTML(ms);
+  var clock = $('missionClock');
+  if(clock && clock.classList) clock.classList.toggle('urgent', (Number(ms.remain) || 0) <= 60 && ms.running);
+}
+function stopMissionTimer(){
+  var ms = state.mission;
+  if(!ms) return;
+  if(ms.handle != null){
+    try{ clearInterval(ms.handle); }catch(e){}
+    ms.handle = null;
+  }
+  ms.running = false;
+}
+function openMission(id){
+  if(!id || !findMission(id)){
+    var fallback = (state.sheetId && findMission(state.sheetId)) ? state.sheetId : 'q1';
+    id = fallback;
+  }
+  if(!findMission(id)) return;
+  stopMissionTimer();
+  state.sheet = 'mission'; state.sheetId = id;
+  state.mission = missionNewState(id);
+  renderSheet();
+}
+function openMissionQuick(){
+  var ids = Object.keys(state.joined).filter(function(id){ return !!findMission(id); });
+  ids.sort(function(a, b){
+    return ((state.joined[b] && state.joined[b].at) || 0) - ((state.joined[a] && state.joined[a].at) || 0);
+  });
+  openMission(ids.length ? ids[0] : 'q1');
+}
+function missionDraw(){
+  var ms = state.mission;
+  if(!ms) return false;
+  var prev = ms.idx;
+  ms.idx = missionPickIndex(prev);
+  ms.drawn = (Number(ms.drawn) || 1) + 1;
+  ms.sent = false;
+  if(state.sheet === 'mission') renderSheet();
+  return true;
+}
+function missionOnTick(){
+  var ms = state.mission;
+  if(!ms || !ms.running) return;
+  ms.remain = Math.max(0, (Number(ms.remain) || 0) - 1);
+  if(ms.remain <= 0){
+    ms.running = false;
+    if(ms.handle != null){ try{ clearInterval(ms.handle); }catch(e){} ms.handle = null; }
+    updateMissionTimerUI();
+    showToast('⏰ 15분 종료! 미션 성공 버튼을 눌러 ⚡ 번개를 받아요');
+    return;
+  }
+  updateMissionTimerUI();
+}
+function missionStart(){
+  var ms = state.mission;
+  if(!ms) return false;
+  if(ms.running) return false;
+  if((Number(ms.remain) || 0) <= 0){ showToast('⏰ 시간이 다 됐어요 · ↻ 리셋을 눌러 다시 시작해요'); return false; }
+  ms.running = true;
+  if(ms.handle != null){ try{ clearInterval(ms.handle); }catch(e){} }
+  ms.handle = setInterval(missionOnTick, 1000);
+  updateMissionTimerUI();
+  return true;
+}
+function missionPause(){
+  var ms = state.mission;
+  if(!ms) return false;
+  if(!ms.running) return false;
+  ms.running = false;
+  if(ms.handle != null){ try{ clearInterval(ms.handle); }catch(e){} ms.handle = null; }
+  updateMissionTimerUI();
+  return true;
+}
+function missionReset(){
+  var ms = state.mission;
+  if(!ms) return false;
+  ms.running = false;
+  if(ms.handle != null){ try{ clearInterval(ms.handle); }catch(e){} ms.handle = null; }
+  ms.remain = MISSION_TIME;
+  updateMissionTimerUI();
+  return true;
+}
+function missionSuccess(id){
+  var m = findMission(id);
+  if(!m) return false;
+  if(state.missionDone[id]){ showToast('이미 오늘의 미션 보상을 받았어요 ✅'); return false; }
+  var ts = Date.now();
+  state.missionDone[id] = String(ts);
+  try{ localStorage.setItem('missionDone.' + id, String(ts)); }catch(e){}
+  saveWalletBolts((Number(state.wallet.bolts) || 0) + MISSION_BOLT);
+  if(state.mission && state.mission.id === id) state.mission.burst = ts;
+  renderAll();
+  if(state.sheet === 'mission' && state.sheetId === id) renderSheet();
+  showToast('⚡ +15 번개 적립! 오늘딱 15분 미션 성공 🎉');
+  try{
+    setTimeout(function(){
+      if(state.mission && state.mission.burst === ts){ state.mission.burst = 0; if(state.sheet === 'mission') renderSheet(); }
+    }, 1400);
+  }catch(e){}
+  return true;
+}
+function missionToChat(id){
+  var m = findMission(id);
+  var ms = state.mission;
+  if(!m || !ms || ms.id !== id) return false;
+  var card = MISSION_CARDS[ms.idx] || MISSION_CARDS[0];
+  var text = '🎲 15분 비밀 미션! ' + card.t;
+  var arr = getChat(id);
+  arr.push({who:'me', text:text, t:Date.now()});
+  saveChat(id, arr);
+  ms.sent = true;
+  if(!maybeAutoReveal(id, {fullSheet:false})){
+    refreshChatBlindBar(id);
+  }
+  renderQuickList();
+  renderMixList();
+  renderJoinList();
+  showToast('💬 미션톡에 질문을 던졌어요! 다 같이 답해 봐요');
+  return true;
 }
 
 /* ---------------- 동작 ---------------- */
@@ -4168,6 +4572,16 @@ document.addEventListener('click', function(e){
   else if(act === 'open-safe'){ openSafe(t.getAttribute('data-id')); }
   else if(act === 'safe-arrive'){ markSafeArrival(t.getAttribute('data-id')); }
   else if(act === 'safe-copy'){ copySafeMessage(t.getAttribute('data-id')); }
+  else if(act === 'open-checkin'){ openCheckin(t.getAttribute('data-id')); }
+  else if(act === 'do-checkin'){ doCheckin(t.getAttribute('data-id')); }
+  else if(act === 'open-mission'){ openMission(t.getAttribute('data-id')); }
+  else if(act === 'open-mission-quick'){ openMissionQuick(); }
+  else if(act === 'mission-draw'){ missionDraw(); }
+  else if(act === 'mission-start'){ missionStart(); }
+  else if(act === 'mission-pause'){ missionPause(); }
+  else if(act === 'mission-reset'){ missionReset(); }
+  else if(act === 'mission-success'){ missionSuccess(t.getAttribute('data-id')); }
+  else if(act === 'mission-to-chat'){ missionToChat(t.getAttribute('data-id')); }
 });
 
 document.addEventListener('submit', function(e){

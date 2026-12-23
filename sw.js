@@ -1,9 +1,9 @@
 /* 오늘딱 · 동네 미션 매칭 Service Worker
  * 정적 자산을 미리 캐시하고, 캐시 우선(cache-first)으로 응답한 뒤
  * 캐시에 없으면 네트워크에서 받아옵니다. 앱을 수정해 배포할 때는
- * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v6).
+ * 아래 CACHE_NAME 의 버전을 올려 주세요 (예: oneulttak-pwa-v7).
  */
-const CACHE_NAME = 'oneulttak-pwa-v6';
+const CACHE_NAME = 'oneulttak-pwa-v7';
 const PRECACHE_URLS = [
   './',
   './index.html',
