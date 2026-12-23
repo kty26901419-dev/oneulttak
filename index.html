@@ -797,6 +797,93 @@ input[type="time"].inp{display:block;}
 .chat-blind-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7C5CFF,#E84D8A);}
 .chat-blind-hint{margin:0;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;word-break:keep-all;}
 
+/* ---------- 🛡️ 안전·신뢰 장치 (신뢰 배지 · 신고·차단 · 안심 귀가) ---------- */
+.trust-badge{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px;padding:7px 10px;border-radius:14px;border:1.5px solid #BDEBDC;background:linear-gradient(135deg,#EAFBF3 0%,#EAF3FF 100%);font-size:11.5px;font-weight:800;line-height:1.25;min-width:0;}
+.trust-badge .tb-main{font-weight:900;color:#0B6B54;white-space:nowrap;}
+.trust-badge .tb-sub{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:#fff;color:#1D5C86;border:1px solid #CFE6F7;white-space:nowrap;}
+.trust-badge.mid{border-color:#F5D9A0;background:linear-gradient(135deg,#FFF8E8 0%,#FFF3DC 100%);}
+.trust-badge.mid .tb-main{color:#8A4E00;}
+.trust-badge.mid .tb-sub{color:#8A4E00;border-color:#F5D9A0;}
+.trust-badge.fresh{border-color:#DDD2FB;background:linear-gradient(135deg,#F5F1FF 0%,#FFF2FA 100%);}
+.trust-badge.fresh .tb-main{color:#5A43C8;}
+
+/* 내 안전·신뢰 카드 (Tab3) */
+.safety-card{margin:0 0 14px;padding:15px 16px;background:radial-gradient(150px 110px at 100% 0%, rgba(14,159,122,.14), rgba(14,159,122,0) 72%),linear-gradient(160deg,#FFFFFF 0%,#F4FBF9 100%);}
+.safety-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.safety-head h2{font-family:var(--disp);font-size:19px;line-height:1.2;margin:0;color:#1F1A3D;font-weight:400;}
+.safety-verified{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:#0B6B54;background:#fff;border:1.5px solid #BDEBDC;border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.safety-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.s-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.2;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid #D6EEE8;color:#0B6B54;white-space:nowrap;}
+.safety-none{margin:0;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.45;word-break:keep-all;}
+.safety-report-note{margin:0 0 8px;font-size:12px;font-weight:800;color:#8F5400;background:#FFF6E5;border-radius:12px;padding:8px 10px;line-height:1.4;}
+.safety-blocked{display:flex;flex-direction:column;gap:6px;background:#F7FAFF;border:1.5px solid #E4E9FA;border-radius:16px;padding:10px 11px;}
+.sb-k{margin:0 0 2px;font-size:11.5px;font-weight:800;color:var(--ink-3);}
+.sb-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.sb-title{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#1F1A3D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sb-unblock{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #BDEBDC;background:#fff;color:#0B6B54;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;}
+.sb-unblock:active{transform:scale(.96);background:#F2FDF9;}
+
+/* 미션톡 헤더 신고 버튼 · 안심 귀가 pill */
+.chat-head-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.report-chip{min-height:44px;padding:0 11px;border-radius:999px;border:1.5px solid #FFD6E7;background:#FFF5F9;color:#B62D6B;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;}
+.report-chip:active{transform:scale(.96);background:#FFEDF5;}
+.chat-safety-row{flex:0 0 auto;margin:0 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
+.safe-pill{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #BDEBDC;background:linear-gradient(135deg,#F2FDF9 0%,#EFF7FF 100%);color:#0B6B54;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(14,159,122,.12);transition:transform .12s ease,background .2s ease;}
+.safe-pill:active{transform:scale(.96);}
+.safe-pill.done{border-color:#0E9F7A;background:linear-gradient(135deg,#0E9F7A 0%,#18B88A 100%);color:#fff;box-shadow:0 6px 14px rgba(14,159,122,.26);}
+.j-safety{margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;}
+.vb-hosttrust{margin:2px 0 0;font-size:11.5px;font-weight:800;line-height:1.35;border-radius:10px;padding:5px 8px;word-break:keep-all;}
+.vb-hosttrust.high{color:#0B6B54;background:#E7FBF3;border:1px solid #BDEBDC;}
+.vb-hosttrust.mid{color:#8A4E00;background:#FFF6E5;border:1px solid #F5D9A0;}
+.vb-hosttrust.fresh{color:#5A43C8;background:#F3EEFF;border:1px solid #DDD2FB;}
+.vb-report{align-self:flex-start;min-height:44px;margin-top:2px;padding:0 11px;border-radius:999px;border:1.5px solid #FFD6E7;background:#FFF5F9;color:#B62D6B;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;}
+.vb-report:active{transform:scale(.96);background:#FFEDF5;}
+
+/* 신고·차단 바텀시트 */
+.report-panel{max-height:92vh;}
+.report-head{flex:0 0 auto;padding:0 2px;}
+.report-title{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;color:#1F1A3D;letter-spacing:-.01em;}
+.report-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.report-sub b{font-weight:900;color:#1F1A3D;}
+.report-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px;}
+.report-k{margin:0;font-size:12.5px;font-weight:800;color:var(--ink-2);}
+.report-reasons{display:flex;flex-wrap:wrap;gap:7px;min-width:0;}
+.report-reason{min-height:44px;padding:0 13px;border-radius:999px;border:1.5px solid #E3E6F5;background:#fff;color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s ease,background .2s ease;}
+.report-reason:active{transform:scale(.96);}
+.report-reason[aria-pressed="true"]{background:linear-gradient(135deg,#CE3450 0%,#C8327E 100%);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(200,50,126,.24);}
+.report-lbl,.safe-lbl{font-size:12.5px;font-weight:800;color:var(--ink-2);margin-top:2px;}
+.report-lbl span,.safe-lbl span{font-weight:700;color:var(--ink-3);}
+.report-note{min-height:48px;font-size:15px;}
+.cta.block-cta{background:#251D49;color:#fff;box-shadow:0 10px 22px rgba(37,29,73,.24);}
+.report-block-only{flex:0 0 auto;}
+.report-close{flex:0 0 auto;margin-top:10px;}
+
+/* 안심 귀가 체크 바텀시트 */
+.safe-panel{max-height:92vh;}
+.safe-head{flex:0 0 auto;padding:0 2px;}
+.safe-title{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:23px;line-height:1.25;color:#1F1A3D;letter-spacing:-.01em;}
+.safe-sub{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.safe-sub b{font-weight:900;color:#1F1A3D;}
+.safe-body{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px;}
+.safe-mission{display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#F2FDF9 0%,#F3F0FF 100%);border-radius:16px;padding:10px 12px;min-width:0;}
+.safe-m-k{font-size:11px;font-weight:800;color:var(--ink-3);}
+.safe-mission b{font-size:13.5px;font-weight:900;color:#1F1A3D;word-break:keep-all;}
+.safe-remind{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#FFF7F7;border:1.5px solid #FFD9D9;border-radius:14px;padding:9px 11px;min-width:0;}
+.safe-remind-t{font-size:12px;font-weight:800;color:#8E2B2B;line-height:1.4;word-break:keep-all;}
+.safe-remind-t b{font-weight:900;font-size:13px;}
+.safe-call{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid #FFC5CC;background:#fff;color:#C22F42;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;}
+.safe-inp{min-height:48px;font-size:15px;}
+.safe-go{min-height:48px;}
+.safe-done-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7FBF3;border:1.5px solid #BDEBDC;border-radius:14px;padding:9px 11px;}
+.safe-done-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0E9F7A 0%,#18B88A 100%);border-radius:999px;padding:5px 10px;line-height:1.2;white-space:nowrap;}
+.safe-done-time{margin:0;font-size:12px;font-weight:800;color:#0B6B54;}
+.safe-msg{display:flex;flex-direction:column;gap:4px;background:#F7FAFF;border:1.5px solid #DCE8FA;border-radius:14px;padding:10px 12px;}
+.safe-msg-k{margin:0;font-size:11.5px;font-weight:800;color:var(--ink-3);}
+.safe-msg-t{margin:0;font-size:12.5px;font-weight:800;color:#1F1A3D;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;}
+.safe-msg-hint{margin:2px 0 0;font-size:11px;font-weight:700;color:var(--ink-3);line-height:1.4;word-break:keep-all;}
+.safe-copy{flex:0 0 auto;}
+.safe-close{flex:0 0 auto;margin-top:10px;}
+
 @media (min-width:600px){
   html[data-wide] .topbar{padding-top:16px;}
   html[data-wide] .app{padding-top:4px;}
@@ -893,6 +980,8 @@ input[type="time"].inp{display:block;}
         <button type="button" class="cta brand wallet-open" id="walletOpenBtn" data-action="open-shop">스토어 열기</button>
         <button type="button" class="ghost full wallet-quiz-btn" id="walletQuizBtn" data-action="open-quiz">🎯 오늘의 퀴즈 (0/5)</button>
       </div>
+
+      <div class="card safety-card" id="safetyCard" aria-labelledby="safetyTitle"></div>
 
       <div class="card nick-card" aria-labelledby="nickTitle">
         <div class="nick-head">
@@ -1333,6 +1422,7 @@ var FQ = [{k:'all', l:'전체'}].concat(CATS.map(function(c){ return {k:c.k, l:c
 var FM = [{k:'all',l:'전체'},{k:'22',l:'2:2'},{k:'33',l:'3:3'},{k:'urgent',l:'마감임박'}];
 var PREFS = [{k:'match',l:'AI 매칭'},{k:'boom',l:'방 자동 폭파'},{k:'qcard',l:'질문 카드'}];
 var QUICK_REPLIES = ['👋 안녕하세요!','🙌 잘 부탁해요','⏰ 몇 시까지 가면 돼요?','😊 초보인데 괜찮죠?'];
+var REPORT_REASONS = ['노쇼 / 연락 두절','부적절한 언행','홍보·스팸','사진·정보 허위','기타'];
 var BOT_REPLIES = [
   '좋아요! 그때 봬요 🙌',
   '오, 좋은데요! 다른 분들 생각도 궁금해요 😄',
@@ -1402,37 +1492,37 @@ function genNick(){
 }
 
 var QUICK = [
-  {id:'q1', mode:'quick', cat:'run', title:'오늘 20:00 · 한강 뚝섬 30분 슬로우 러닝', time:'오늘 20:00', dur:'40분', place:'뚝섬한강공원 2번 출입구', party:2, cap:4, score:94, lat:37.5314, lng:127.0668,
+  {id:'q1', mode:'quick', cat:'run', title:'오늘 20:00 · 한강 뚝섬 30분 슬로우 러닝', time:'오늘 20:00', dur:'40분', place:'뚝섬한강공원 2번 출입구', party:2, cap:4, score:94, lat:37.5314, lng:127.0668, trust:{rate:98, done:12, noshow:0},
    vibes:['초보환영','노알코올','수다적당히','끝나면 쿨해산'],
    host:{name:'지민', emoji:'🏃‍♀️'}, member:{name:'하준', emoji:'😎'},
    greet:'오늘 20:00 뚝섬 2번 출입구 앞에서 만나요! 페이스는 7분대, 말 없이 뛰어도 완전 괜찮아요 🏃',
    greet2:'저도 슬로우 러닝 처음인데 같이 뛰면 덜 어색할 것 같아요 ㅎㅎ',
    ice:'최근에 제일 기분 좋았던 5분은 언제였어요?'},
-  {id:'q2', mode:'quick', cat:'food', title:'오늘 19:30 · 성수 삼겹살 딱 1시간 반', time:'오늘 19:30', dur:'1시간 30분', place:'성수동 삼겹살 골목', party:3, cap:4, score:91, lat:37.5438, lng:127.0526,
+  {id:'q2', mode:'quick', cat:'food', title:'오늘 19:30 · 성수 삼겹살 딱 1시간 반', time:'오늘 19:30', dur:'1시간 30분', place:'성수동 삼겹살 골목', party:3, cap:4, score:91, lat:37.5438, lng:127.0526, trust:{rate:96, done:9, noshow:0},
    vibes:['회식 아님','1시간 반만','각자 계산','끝나면 쿨해산'],
    host:{name:'현우', emoji:'🥓'}, member:{name:'서연', emoji:'🍋'},
    greet:'19:30에 성수 삼겹살 골목 입구에서 봬요! 1시간 반 딱 먹고 각자 계산, 깔끔하게 해산해요 🙌',
    greet2:'고기 굽는 거 자신 있는데 제가 옆에서 도와드릴게요 ㅋㅋ',
    ice:'고기엔 뭐가 국룰이라고 생각하세요? 파절이 vs 명이나물'},
-  {id:'q3', mode:'quick', cat:'cafe', title:'오늘 18:40 · 연남 노트북 집중 2시간', time:'오늘 18:40', dur:'2시간', place:'연남동 조용한 카페 (콘센트 완비)', party:1, cap:3, score:88, lat:37.5622, lng:126.9230,
+  {id:'q3', mode:'quick', cat:'cafe', title:'오늘 18:40 · 연남 노트북 집중 2시간', time:'오늘 18:40', dur:'2시간', place:'연남동 조용한 카페 (콘센트 완비)', party:1, cap:3, score:88, lat:37.5622, lng:126.9230, trust:{rate:94, done:7, noshow:1},
    vibes:['카공 모드','대화 최소','콘센트 있음','각자 할 일'],
    host:{name:'수아', emoji:'💻'}, member:{name:'도현', emoji:'📓'},
    greet:'18:40에 연남동 카페 입구에서 만나요. 각자 할 일 2시간 집중하고 끝나면 3분만 인사해요 ☕',
    greet2:'저는 이력서 쓰러 갑니다. 조용히만 하면 돼요 ㅎㅎ',
    ice:'오늘 꼭 끝내고 싶은 일 하나는 뭐예요?'},
-  {id:'q4', mode:'quick', cat:'expo', title:'주말 14:00 · 한남 전시 보고 드립커피', time:'주말 14:00', dur:'1시간 40분', place:'한남동 전시 공간 → 드립커피집', party:2, cap:4, score:92, lat:37.5343, lng:127.0012,
+  {id:'q4', mode:'quick', cat:'expo', title:'주말 14:00 · 한남 전시 보고 드립커피', time:'주말 14:00', dur:'1시간 40분', place:'한남동 전시 공간 → 드립커피집', party:2, cap:4, score:92, lat:37.5343, lng:127.0012, trust:{rate:100, done:6, noshow:0},
    vibes:['천천히 관람','드립커피','사진 환영','취향 토크'],
    host:{name:'도윤', emoji:'🎨'}, member:{name:'지아', emoji:'📷'},
    greet:'주말 14:00 한남 전시 공간 앞에서 봬요! 천천히 보고 근처 드립커피집에서 20분만 얘기해요 ☕',
    greet2:'사진 좋아해서 필름 카메라 들고 갈게요 📷',
    ice:'요즘 제일 인상 깊게 본 전시나 영화는 뭐였어요?'},
-  {id:'q5', mode:'quick', cat:'run', title:'오늘 21:00 · 잠실 야경 3km 가볍게 러닝 & 붕어빵', time:'오늘 21:00', dur:'50분', place:'잠실 한강공원 야경 명소', party:2, cap:5, score:95, lat:37.5148, lng:127.0820,
+  {id:'q5', mode:'quick', cat:'run', title:'오늘 21:00 · 잠실 야경 3km 가볍게 러닝 & 붕어빵', time:'오늘 21:00', dur:'50분', place:'잠실 한강공원 야경 명소', party:2, cap:5, score:95, lat:37.5148, lng:127.0820, trust:{rate:97, done:15, noshow:0},
    vibes:['초보환영','야경 맛집','붕어빵 보상','끝나면 쿨해산'],
    host:{name:'유나', emoji:'🌙'}, member:{name:'태오', emoji:'🏃'},
    greet:'21:00 잠실 한강공원 야경 명소에서 출발! 3km 천천히 뛰고 붕어빵 하나씩 먹고 해산해요 🌙',
    greet2:'팥 vs 슈크림 미리 정해 오세요 ㅋㅋㅋ',
    ice:'야경 보면서 듣기 좋은 노래 한 곡만 추천해 주세요 🎧'},
-  {id:'q6', mode:'quick', cat:'cafe', title:'오늘 19:00 · 강남 퇴근길 30분 커피 수다', time:'오늘 19:00', dur:'30분', place:'강남역 11번 출구 카페', party:1, cap:4, score:87, lat:37.4979, lng:127.0276,
+  {id:'q6', mode:'quick', cat:'cafe', title:'오늘 19:00 · 강남 퇴근길 30분 커피 수다', time:'오늘 19:00', dur:'30분', place:'강남역 11번 출구 카페', party:1, cap:4, score:87, lat:37.4979, lng:127.0276, trust:{rate:92, done:4, noshow:1},
    vibes:['퇴근길 번개','30분만','노알코올','수다적당히'],
    host:{name:'민재', emoji:'☕'}, member:{name:'하린', emoji:'🌷'},
    greet:'19:00 강남역 11번 출구 앞에서 만나 카페 들어가요. 30분만 커피 마시고 쿨하게 해산! ☕',
@@ -1441,31 +1531,31 @@ var QUICK = [
 ];
 
 var MIX = [
-  {id:'m1', mode:'mix', fmt:'2:2', cat:'보드게임', title:'2:2 성수 보드게임 & 논알코올 하이볼', time:'오늘 19:30', dur:'2시간', place:'성수동 보드게임 라운지', total:4, male:2, female:1, age:'20대~30대 초반', chem:92, lat:37.5460, lng:127.0520,
+  {id:'m1', mode:'mix', fmt:'2:2', cat:'보드게임', title:'2:2 성수 보드게임 & 논알코올 하이볼', time:'오늘 19:30', dur:'2시간', place:'성수동 보드게임 라운지', total:4, male:2, female:1, age:'20대~30대 초반', chem:92, lat:37.5460, lng:127.0520, trust:{rate:99, done:11, noshow:0},
    vibes:['보드게임 초보환영','논알코올','웃음 보장','끝나면 쿨해산'],
    host:{name:'재원', emoji:'🎲'}, member:{name:'하나', emoji:'🍹'},
    greet:'오늘 19:30 성수 보드게임 라운지에서 봬요! 논알코올 하이볼 한 잔씩 하면서 가볍게 한 판 돌려요 🎲',
    greet2:'보드게임 하나도 몰라도 괜찮아요, 제가 룰 설명해 드릴게요 ㅎㅎ',
    ice:'보드게임에서 지면 어떤 반응 나오는 편이에요? ㅋㅋ'},
-  {id:'m2', mode:'mix', fmt:'3:3', cat:'피크닉', title:'3:3 한강 피크닉 & 폴라로이드 미션', time:'주말 15:00', dur:'2시간 30분', place:'한강 뚝섬 피크닉 존', total:6, male:2, female:2, age:'20대~30대 초반', chem:89, lat:37.5300, lng:127.0692,
+  {id:'m2', mode:'mix', fmt:'3:3', cat:'피크닉', title:'3:3 한강 피크닉 & 폴라로이드 미션', time:'주말 15:00', dur:'2시간 30분', place:'한강 뚝섬 피크닉 존', total:6, male:2, female:2, age:'20대~30대 초반', chem:89, lat:37.5300, lng:127.0692, trust:{rate:95, done:8, noshow:0},
    vibes:['돗자리 준비완료','폴라로이드','간식 각자 하나','노알코올'],
    host:{name:'서준', emoji:'🧺'}, member:{name:'아린', emoji:'📸'},
    greet:'주말 15:00 뚝섬 피크닉 존 3번 나무 아래요! 돗자리랑 폴라로이드는 제가 챙겨갈게요 🧺',
    greet2:'간식 하나씩만 들고 오면 돼요. 저는 딸기랑 마카롱 갑니다 🍓',
    ice:'폴라로이드로 제일 남기고 싶은 순간은 언제예요?'},
-  {id:'m3', mode:'mix', fmt:'2:2', cat:'cafe', title:'2:2 연남 브런치 & 취향 밸런스 토크', time:'일요일 11:00', dur:'1시간 30분', place:'연남동 브런치 카페', total:4, male:1, female:2, age:'20대 후반~30대 초반', chem:94, lat:37.5610, lng:126.9255,
+  {id:'m3', mode:'mix', fmt:'2:2', cat:'cafe', title:'2:2 연남 브런치 & 취향 밸런스 토크', time:'일요일 11:00', dur:'1시간 30분', place:'연남동 브런치 카페', total:4, male:1, female:2, age:'20대 후반~30대 초반', chem:94, lat:37.5610, lng:126.9255, trust:{rate:98, done:14, noshow:0},
    vibes:['브런치 맛집','억지 질문 금지','자연스러운 대화','끝나면 쿨해산'],
    host:{name:'유진', emoji:'🥐'}, member:{name:'민서', emoji:'🍳'},
    greet:'일요일 11:00 연남동 브런치 카페에서 봬요! 예약은 제 이름으로 해뒀어요 🥐',
    greet2:'질문 카드 보고 편한 것만 골라서 대답해요. 억지로 다 대답 안 해도 돼요 ㅎㅎ',
    ice:'주말 아침에 제일 먼저 하는 일은 뭐예요?'},
-  {id:'m4', mode:'mix', fmt:'3:3', cat:'영화', title:'3:3 을지로 방탈출 후 치맥', time:'토요일 18:00', dur:'3시간', place:'을지로3가 방탈출 → 치킨집', total:6, male:2, female:1, age:'20대~30대 중반', chem:90, lat:37.5662, lng:126.9912,
+  {id:'m4', mode:'mix', fmt:'3:3', cat:'영화', title:'3:3 을지로 방탈출 후 치맥', time:'토요일 18:00', dur:'3시간', place:'을지로3가 방탈출 → 치킨집', total:6, male:2, female:1, age:'20대~30대 중반', chem:90, lat:37.5662, lng:126.9912, trust:{rate:93, done:10, noshow:1},
    vibes:['방탈출 초보환영','팀워크 상승','치맥은 선택','끝나면 쿨해산'],
    host:{name:'건우', emoji:'🔓'}, member:{name:'소희', emoji:'🍗'},
    greet:'토요일 18:00 을지로3가 방탈출 앞에서 봬요! 난이도는 무난한 걸로 예약하려고 해요 🔓',
    greet2:'방탈출 나오면 바로 앞 치킨집 가서 한 잔 해요. 안 마셔도 완전 괜찮아요 🍗',
    ice:'방탈출에서 본인은 어떤 역할인 것 같아요? 힌트 요정 vs 열쇠꾼'},
-  {id:'m5', mode:'mix', fmt:'2:2', cat:'한잔', title:'2:2 잠실 루프탑 야경 & 무알코올 칵테일', time:'오늘 21:00', dur:'1시간 30분', place:'잠실 루프탑 라운지', total:4, male:1, female:2, age:'20대~30대 초반', chem:96, lat:37.5140, lng:127.0810,
+  {id:'m5', mode:'mix', fmt:'2:2', cat:'한잔', title:'2:2 잠실 루프탑 야경 & 무알코올 칵테일', time:'오늘 21:00', dur:'1시간 30분', place:'잠실 루프탑 라운지', total:4, male:1, female:2, age:'20대~30대 초반', chem:96, lat:37.5140, lng:127.0810, trust:{rate:100, done:23, noshow:0},
    vibes:['야경 뷰','무알코올','사진 환영','끝나면 쿨해산'],
    host:{name:'채린', emoji:'🌃'}, member:{name:'우진', emoji:'🍸'},
    greet:'오늘 21:00 잠실 루프탑 라운지 입구에서 봬요! 야경 좋은 자리로 잡아둘게요 🌃',
@@ -1520,7 +1610,8 @@ var state = {
   checkout:null, pendingJoin:null,
   quiz:{date:'', played:0, seen:[], traits:[], earned:0}, quizRound:null, quizView:'play',
   loc:{region:DEFAULT_LOC.region, hood:DEFAULT_LOC.hood, lat:DEFAULT_LOC.lat, lng:DEFAULT_LOC.lng, mode:DEFAULT_LOC.mode, radius:DEFAULT_LOC.radius},
-  reveal:{}, voicePlaying:null, voicePct:0, voiceLineOpen:{}
+  reveal:{}, voicePlaying:null, voicePct:0, voiceLineOpen:{},
+  reports:{}, blocked:{}, safe:{}, safety:{count:0, contactName:''}, reportReason:'', reportNote:'', reportBack:null, lastSafeMsg:''
 };
 var toastTimer = null;
 
@@ -1693,6 +1784,33 @@ function loadState(){
     try{ rv = localStorage.getItem('reveal.' + id); }catch(e){}
     if(rv === '1' || rv === 'true') state.reveal[id] = true;
   });
+
+  /* 🛡️ 안전·신뢰 장치 복원 — report.* / block.* / safe.* / safety.* (부팅 시 쓰기 0회) */
+  state.reports = {};
+  keysWith('report.').forEach(function(id){
+    var rp = readJSON('report.' + id, null);
+    if(rp && typeof rp === 'object') state.reports[id] = rp;
+  });
+  state.blocked = {};
+  keysWith('block.').forEach(function(id){
+    var bv = null;
+    try{ bv = localStorage.getItem('block.' + id); }catch(e){}
+    if(bv === '1' || bv === 'true') state.blocked[id] = true;
+  });
+  state.safe = {};
+  keysWith('safe.').forEach(function(id){
+    var sv = null;
+    try{ sv = localStorage.getItem('safe.' + id); }catch(e){}
+    if(sv) state.safe[id] = String(sv);
+  });
+  var sCount = null, sContact = null;
+  try{ sCount = localStorage.getItem('safety.count'); sContact = localStorage.getItem('safety.contactName'); }catch(e){}
+  var sCN = parseInt(sCount, 10);
+  state.safety = {
+    count: (isFinite(sCN) && sCN >= 0) ? sCN : 0,
+    contactName: cleanNick(sContact)
+  };
+  state.reportReason = ''; state.reportNote = ''; state.reportBack = null; state.lastSafeMsg = '';
 }
 
 function getChat(id){
@@ -1765,6 +1883,95 @@ function hostNameOf(m){
   return (m.host && m.host.name) || '멤버';
 }
 
+/* ---------------- 🛡️ 안전·신뢰 장치 헬퍼 ---------------- */
+function isCustomMission(m){ return !!(m && (m.mine || (m.id && state.custom[m.id]))); }
+function missionTrust(m){
+  if(!m || isCustomMission(m)) return null;
+  var t = m.trust;
+  if(t && typeof t === 'object'){
+    var r = Number(t.rate), d = Number(t.done), n = Number(t.noshow);
+    return {
+      rate: isFinite(r) ? Math.max(0, Math.min(100, Math.round(r))) : 95,
+      done: isFinite(d) ? Math.max(0, Math.round(d)) : 0,
+      noshow: isFinite(n) ? Math.max(0, Math.round(n)) : 0
+    };
+  }
+  return {rate:95, done:0, noshow:0};
+}
+function trustToneClass(m){
+  if(isCustomMission(m)) return 'fresh';
+  var t = missionTrust(m);
+  return (t && t.rate >= 95) ? 'high' : 'mid';
+}
+function trustBadgeHTML(m){
+  if(!m) return '';
+  if(isCustomMission(m)){
+    return '<div class="trust-badge fresh"><span class="tb-main">🆕 첫 방장 · 본인인증 완료</span></div>';
+  }
+  var t = missionTrust(m);
+  var tone = (t.rate >= 95) ? 'high' : 'mid';
+  return '<div class="trust-badge ' + tone + '">'
+    + '<span class="tb-main">🛡️ 출석률 ' + t.rate + '% · ' + t.done + '회</span>'
+    + '<span class="tb-sub">✅ 본인확인</span>'
+    + '<span class="tb-sub">' + (t.noshow === 0 ? '노쇼 0회' : ('노쇼 ' + t.noshow + '회')) + '</span>'
+    + '</div>';
+}
+function trustTextFor(m){
+  if(isCustomMission(m)) return '🆕 첫 방장 · 본인인증 완료';
+  var t = missionTrust(m);
+  return '🛡️ 출석률 ' + t.rate + '% · ' + t.done + '회 · ✅ 본인확인 · ' + (t.noshow === 0 ? '노쇼 0회' : ('노쇼 ' + t.noshow + '회'));
+}
+function safePillHTML(id){
+  var done = !!(id && state.safe[id]);
+  return '<button type="button" class="safe-pill' + (done ? ' done' : '') + '" data-action="open-safe" data-id="' + esc(id) + '">'
+    + (done ? '✅ 귀가 완료' : '🏠 안심 귀가 체크') + '</button>';
+}
+function blockedIds(){
+  return Object.keys(state.blocked).filter(function(id){ return !!state.blocked[id]; });
+}
+function safeMessageFor(id){
+  var m = findMission(id);
+  var title = m ? m.title : '오늘딱 미션';
+  return '[오늘딱] 방금 ' + title + ' 모임 마치고 집에 잘 도착했어요!';
+}
+function formatSafeTime(ts){
+  var n = Number(ts);
+  if(!isFinite(n) || n <= 0) return '방금';
+  try{
+    var d = new Date(n);
+    var hh = d.getHours(), mm = d.getMinutes();
+    return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }catch(e){ return '방금'; }
+}
+function copyText(text){
+  var ok = false;
+  try{
+    /* 피클 앱 화면(Android WebView·iPhone 화면)에는 navigator.clipboard 가 없거나 거부될 수 있어 시도하지 않는다 */
+    if(!inPickleMiniApp() && typeof navigator !== 'undefined' && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      var pr = navigator.clipboard.writeText(String(text));
+      if(pr && typeof pr.catch === 'function'){ pr.catch(function(){}); }
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      if(typeof document !== 'undefined' && document && typeof document.createElement === 'function'){
+        var ta = document.createElement('textarea');
+        ta.value = String(text);
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = !!(document.execCommand && document.execCommand('copy'));
+        document.body.removeChild(ta);
+      }
+    }catch(e){ ok = false; }
+  }
+  return ok;
+}
+
 /* ---------------- 🎙️ 목소리·텐션 블라인드 헬퍼 ---------------- */
 function tensionInfoFor(m){
   if(!m) return {pct:90, tag:'쿨해산러'};
@@ -1817,6 +2024,8 @@ function hostCardHTML(m, info, idAttr){
     + '<div class="vb-hostbody">'
     + '<span class="vb-hostname">' + esc(info.hostName) + ' <span class="vb-tension">텐션 ' + info.pct + '% · #' + esc(info.tag) + '</span></span>'
     + '<p class="vb-hostintro">' + esc(info.intro) + '</p>'
+    + '<div class="vb-hosttrust ' + trustToneClass(m) + '">' + esc(trustTextFor(m)) + '</div>'
+    + '<button type="button" class="vb-report" data-action="open-report" data-id="' + esc(m.id) + '">🚨 신고·차단</button>'
     + '</div>'
     + '<span class="vb-st opened">🔓 공개됨</span>'
     + '</div>';
@@ -2280,6 +2489,7 @@ function quickCardHTML(m){
     + (m.mine ? '<span class="pill host">👑 방장 · ' + esc(hostNameOf(m)) + '</span>' : '')
     + '<span class="pill cat">' + catEmoji(m.cat) + ' ' + esc(catLabel(m.cat)) + '</span>'
     + '</div>'
+    + trustBadgeHTML(m)
     + '<h3 class="m-title">' + esc(m.title) + '</h3>'
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
     + voiceBlockHTML(m)
@@ -2336,6 +2546,7 @@ function mixCardHTML(m){
     + (urgent ? '<span class="pill urgent">⏰ 마감임박</span>' : '')
     + '<span class="chem">✦ 그룹 케미 <b>' + m.chem + '%</b></span>'
     + '</div>'
+    + trustBadgeHTML(m)
     + '<h3 class="m-title">' + esc(m.title) + '</h3>'
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span>' + distBadgeHTML(m) + '</p>'
     + voiceBlockHTML(m)
@@ -2351,12 +2562,12 @@ function mixCardHTML(m){
 }
 
 function quickBaseList(){
-  var list = quickMissions();
+  var list = quickMissions().filter(function(m){ return !state.blocked[m.id]; });
   if(state.fq !== 'all') list = list.filter(function(m){ return m.cat === state.fq; });
   return list;
 }
 function mixBaseList(){
-  var list = mixMissions();
+  var list = mixMissions().filter(function(m){ return !state.blocked[m.id]; });
   if(state.fm === '22') list = list.filter(function(m){ return m.fmt === '2:2'; });
   else if(state.fm === '33') list = list.filter(function(m){ return m.fmt === '3:3'; });
   else if(state.fm === 'urgent') list = list.filter(function(m){ return !state.joined[m.id] && mixRemaining(m) === 1; });
@@ -2474,6 +2685,7 @@ function joinedCardHTML(m){
     + '<p class="m-when"><span>🕗 ' + esc(m.time) + ' · ' + esc(m.dur) + '</span><span>📍 ' + esc(locText(m)) + '</span></p>'
     + '<p class="boom-note">모임 종료 2시간 후 자동 닫힘 · 지금 미션톡에서 인사해 보세요</p>'
     + boostRow
+    + '<div class="j-safety">' + safePillHTML(m.id) + '</div>'
     + '<div class="j-actions">'
     + '<button type="button" class="cta small ' + (isMix ? 'rose' : 'hot') + '" data-action="open-chat" data-id="' + esc(m.id) + '">미션톡 열기</button>'
     + '<button type="button" class="ghost' + (arm ? ' danger' : '') + '" data-action="leave" data-id="' + esc(m.id) + '">' + (arm ? '정말 나갈까요?' : '나가기') + '</button>'
@@ -2670,6 +2882,7 @@ function renderAll(){
   renderQuickList();
   renderMixList();
   renderJoinList();
+  renderSafetyCard();
   renderPrefs();
   renderNickUI();
   renderWalletUI();
@@ -2982,9 +3195,13 @@ function chatSheetHTML(id){
     + '<div class="grip"></div>'
     + '<div class="chat-head">'
     + '<div class="chat-head-txt"><p class="k">💬 미션톡</p><h3>' + esc(m.title) + '</h3><p class="boom-line">💥 방 자동 폭파 · 모임 종료 2시간 후 자동 닫힘</p></div>'
+    + '<div class="chat-head-btns">'
+    + '<button type="button" class="report-chip" data-action="open-report" data-id="' + esc(id) + '" aria-label="이 방장 신고·차단하기">🚨 신고·차단</button>'
     + '<button type="button" class="icon-btn" data-action="close-sheet" aria-label="미션톡 닫기">✕</button>'
     + '</div>'
+    + '</div>'
     + chatBlindHTML(id)
+    + '<div class="chat-safety-row" id="chatSafetyRow">' + safePillHTML(id) + '</div>'
     + '<div id="chatThread" class="thread" aria-live="polite"></div>'
     + '<div class="qchips" aria-label="빠른 답장">' + chips + '</div>'
     + '<form id="chatForm" class="chat-form" autocomplete="off">'
@@ -3412,6 +3629,16 @@ function renderSheet(){
   } else if(state.sheet === 'quiz'){
     wrap.hidden = false;
     wrap.innerHTML = quizSheetHTML();
+  } else if(state.sheet === 'report'){
+    wrap.hidden = false;
+    wrap.innerHTML = reportSheetHTML(state.sheetId);
+    var rn = $('reportNote');
+    if(rn) rn.value = state.reportNote || '';
+  } else if(state.sheet === 'safe'){
+    wrap.hidden = false;
+    wrap.innerHTML = safeSheetHTML(state.sheetId);
+    var scInp = $('safeContactInput');
+    if(scInp) scInp.value = state.safety.contactName || '';
   } else if(state.sheet === 'shop'){
     wrap.hidden = false;
     wrap.innerHTML = shopSheetHTML();
@@ -3441,7 +3668,191 @@ function openChat(id){
 function closeSheet(){
   state.sheet = null; state.sheetId = null;
   state.checkout = null; state.pendingJoin = null;
+  state.reportBack = null; state.reportReason = ''; state.reportNote = '';
   renderSheet();
+}
+
+/* ---------------- 🛡️ 안전·신뢰 장치: 신고·차단 · 안심 귀가 · 내 안전 카드 ---------------- */
+function reportReasonChipsHTML(){
+  return REPORT_REASONS.map(function(r){
+    var on = (state.reportReason === r);
+    return '<button type="button" class="report-reason" data-action="report-reason" data-reason="' + esc(r) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(r) + '</button>';
+  }).join('');
+}
+function reportSheetHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var host = hostNameOf(m);
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel report-panel" role="dialog" aria-modal="true" aria-labelledby="reportTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="report-head">'
+    + '<h3 id="reportTitle" class="report-title">🚨 안전하게 신고 · 차단하기</h3>'
+    + '<p class="report-sub"><b>' + esc(m.title) + '</b> · 방장 ' + esc(host) + '<br>신고 내용은 시안 체험으로 이 기기에만 저장돼요.</p>'
+    + '</div>'
+    + '<div class="report-body">'
+    + '<p class="report-k">신고 사유를 하나 골라 주세요</p>'
+    + '<div class="report-reasons" id="reportReasons" role="group" aria-label="신고 사유">' + reportReasonChipsHTML() + '</div>'
+    + '<label class="report-lbl" for="reportNote">한 줄 메모 <span>(선택)</span></label>'
+    + '<input class="inp report-note" id="reportNote" type="text" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="예: 약속 시간 30분 넘게 연락이 없었어요">'
+    + '<button type="button" class="cta brand report-submit" data-action="report-submit" data-id="' + esc(id) + '">🚨 신고만 접수하기 (시안 체험)</button>'
+    + '<button type="button" class="cta block-cta" data-action="report-block" data-id="' + esc(id) + '">🚫 신고하고 이 방장 차단하기</button>'
+    + '<button type="button" class="ghost full report-block-only" data-action="report-block-only" data-id="' + esc(id) + '">이 방장 차단하기</button>'
+    + '</div>'
+    + '<button type="button" class="ghost full report-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function safeSheetHTML(id){
+  var m = findMission(id);
+  if(!m) return '';
+  var done = !!state.safe[id];
+  var msg = safeMessageFor(id);
+  var contact = state.safety.contactName || '';
+  return '<div class="sheet-bg" data-action="close-sheet"></div>'
+    + '<div class="sheet-panel safe-panel" role="dialog" aria-modal="true" aria-labelledby="safeTitle">'
+    + '<div class="grip"></div>'
+    + '<div class="safe-head">'
+    + '<h3 id="safeTitle" class="safe-title">🏠 안심 귀가 체크</h3>'
+    + '<p class="safe-sub">모임을 마치고 <b>집에 잘 도착했을 때</b> 한 번 눌러 주세요. 안심 친구에게 바로 보낼 도착 메시지를 준비해 드려요.</p>'
+    + '</div>'
+    + '<div class="safe-body">'
+    + '<div class="safe-mission"><span class="safe-m-k">오늘 미션</span><b>' + esc(m.title) + '</b></div>'
+    + '<div class="safe-remind" role="note"><span class="safe-remind-t">🆘 위급할 땐 <b>112</b> · 경찰청 긴급신고 안내</span><a class="safe-call" href="tel:112">📞 112 긴급신고</a></div>'
+    + '<label class="safe-lbl" for="safeContactInput">안심 친구 연락처 별명 <span>(선택)</span></label>'
+    + '<input class="inp safe-inp" id="safeContactInput" type="text" maxlength="16" enterkeyhint="done" autocomplete="off" placeholder="예: 언니, 엄마, 민수" value="' + esc(contact) + '">'
+    + (done
+        ? '<div class="safe-done-box" id="safeDoneBox"><span class="safe-done-badge">✅ 귀가 완료</span><p class="safe-done-time">' + esc(formatSafeTime(state.safe[id])) + ' 기록됐어요</p></div>'
+        : '')
+    + '<button type="button" class="cta brand safe-go" data-action="safe-arrive" data-id="' + esc(id) + '">🏠 집에 잘 도착했어요!</button>'
+    + (done
+        ? '<div class="safe-msg" id="safeMsgBox"><p class="safe-msg-k">📋 안심 친구에게 보낼 메시지</p><p class="safe-msg-t" id="safeMsgText">' + esc(msg) + '</p><p class="safe-msg-hint">보내기 버튼이 동작하지 않으면 메시지를 길게 눌러서도 복사할 수 있어요</p></div>'
+          + '<button type="button" class="ghost full safe-copy" data-action="safe-copy" data-id="' + esc(id) + '">📋 도착 메시지 복사</button>'
+        : '')
+    + '</div>'
+    + '<button type="button" class="ghost full safe-close" data-action="close-sheet">닫기</button>'
+    + '</div>';
+}
+function renderSafetyCard(){
+  var box = $('safetyCard');
+  if(!box) return;
+  var blocked = blockedIds();
+  var rows = blocked.map(function(id){
+    var m = findMission(id);
+    var title = m ? m.title : '차단한 미션';
+    return '<div class="sb-row">'
+      + '<span class="sb-title">' + esc(title) + '</span>'
+      + '<button type="button" class="sb-unblock" data-action="unblock" data-id="' + esc(id) + '">차단 해제</button>'
+      + '</div>';
+  }).join('');
+  var reportN = Object.keys(state.reports).length;
+  box.innerHTML = '<div class="safety-head">'
+    + '<h2 id="safetyTitle">🛡️ 내 안전·신뢰 카드</h2>'
+    + '<span class="safety-verified">✅ 본인인증 완료</span>'
+    + '</div>'
+    + '<div class="safety-stats">'
+    + '<span class="s-pill" id="safetyRate">🛡️ 내 출석률 100%</span>'
+    + '<span class="s-pill" id="safetyCount">🏠 안심 귀가 체크 ' + (Number(state.safety.count) || 0) + '회</span>'
+    + '<span class="s-pill" id="safetyBlockCount">🚫 차단한 방장 ' + blocked.length + '명</span>'
+    + '</div>'
+    + (reportN ? '<p class="safety-report-note" id="safetyReportCount">🚨 신고 접수 ' + reportN + '건 · 운영팀 확인 대기 (시안)</p>' : '')
+    + (blocked.length
+      ? '<div class="safety-blocked" id="safetyBlockedList"><p class="sb-k">차단한 방장 · 미션</p>' + rows + '</div>'
+      : '<p class="safety-none" id="safetyBlockedList">차단한 방장이 없어요 · 미션톡 헤더의 🚨 신고·차단에서 언제든 차단할 수 있어요</p>');
+}
+function openReport(id){
+  if(!findMission(id)) return;
+  state.reportBack = (state.sheet === 'chat' && state.sheetId === id) ? 'chat' : null;
+  state.reportReason = '';
+  state.reportNote = '';
+  state.sheet = 'report'; state.sheetId = id;
+  renderSheet();
+}
+function selectReportReason(reason){
+  if(REPORT_REASONS.indexOf(reason) < 0) return;
+  state.reportReason = reason;
+  var box = $('reportReasons');
+  if(box) box.innerHTML = reportReasonChipsHTML();
+}
+function submitReport(id, alsoBlock){
+  var m = findMission(id);
+  if(!m) return false;
+  if(!state.reportReason){ showToast('신고 사유를 하나 골라 주세요'); return false; }
+  var noteEl = $('reportNote');
+  var note = noteEl ? String(noteEl.value == null ? '' : noteEl.value).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 80) : '';
+  var rec = {at: Date.now(), reason: state.reportReason};
+  if(note) rec.note = note;
+  state.reports[id] = rec;
+  try{ localStorage.setItem('report.' + id, JSON.stringify(rec)); }catch(e){}
+  if(alsoBlock){
+    state.blocked[id] = true;
+    try{ localStorage.setItem('block.' + id, '1'); }catch(e){}
+  }
+  state.reportReason = ''; state.reportNote = '';
+  var back = state.reportBack;
+  state.reportBack = null;
+  renderAll();
+  if(alsoBlock){
+    closeSheet();
+    showToast('차단했어요 · 내 방에서 언제든 해제할 수 있어요');
+  } else {
+    if(back === 'chat' && findMission(id)){ state.sheet = 'chat'; state.sheetId = id; renderSheet(); renderThread(); }
+    else { closeSheet(); }
+    showToast('🛡️ 신고가 접수됐어요. 운영팀이 확인해요 (시안 체험)');
+  }
+  return true;
+}
+function blockMission(id){
+  if(!id || !findMission(id)) return false;
+  if(state.blocked[id]){ showToast('이미 차단한 방장이에요'); return false; }
+  state.blocked[id] = true;
+  try{ localStorage.setItem('block.' + id, '1'); }catch(e){}
+  renderAll();
+  closeSheet();
+  showToast('차단했어요 · 내 방에서 언제든 해제할 수 있어요');
+  return true;
+}
+function unblockMission(id){
+  if(!id || !state.blocked[id]) return false;
+  delete state.blocked[id];
+  try{ localStorage.removeItem('block.' + id); }catch(e){}
+  renderAll();
+  showToast('차단 해제했어요 · 다시 미션을 볼 수 있어요');
+  return true;
+}
+function openSafe(id){
+  if(!findMission(id)) return;
+  state.sheet = 'safe'; state.sheetId = id;
+  renderSheet();
+}
+function markSafeArrival(id){
+  var m = findMission(id);
+  if(!m) return false;
+  if(state.safe[id]){ showToast('이미 귀가 체크를 마쳤어요 ✅'); return false; }
+  var inp = $('safeContactInput');
+  var cn = inp ? cleanNick(inp.value) : '';
+  if(cn && cn !== state.safety.contactName){
+    state.safety.contactName = cn;
+    try{ localStorage.setItem('safety.contactName', cn); }catch(e){}
+  }
+  var ts = Date.now();
+  state.safe[id] = String(ts);
+  try{ localStorage.setItem('safe.' + id, String(ts)); }catch(e){}
+  state.safety.count = (Number(state.safety.count) || 0) + 1;
+  try{ localStorage.setItem('safety.count', String(state.safety.count)); }catch(e){}
+  var msg = safeMessageFor(id);
+  state.lastSafeMsg = msg;
+  copyText(msg);
+  renderAll();
+  if(state.sheet === 'safe' && state.sheetId === id) renderSheet();
+  showToast('🏠 안심 귀가 완료! 오늘도 수고했어요');
+  return true;
+}
+function copySafeMessage(id){
+  var msg = safeMessageFor(id);
+  state.lastSafeMsg = msg;
+  var ok = copyText(msg);
+  showToast(ok ? '📋 도착 메시지를 복사했어요 · 안심 친구에게 붙여넣어 보내세요' : '📋 도착 메시지를 길게 눌러서 복사해 주세요');
+  return ok;
 }
 
 /* ---------------- 동작 ---------------- */
@@ -3748,6 +4159,15 @@ document.addEventListener('click', function(e){
   else if(act === 'shop-cancel-plus'){ cancelPlus(); }
   else if(act === 'prompt-open-shop' || act === 'prompt-open-plus'){ state.sheet = 'shop'; state.checkout = null; renderSheet(); }
   else if(act === 'boost'){ toggleBoost(t.getAttribute('data-id')); }
+  else if(act === 'open-report'){ openReport(t.getAttribute('data-id')); }
+  else if(act === 'report-reason'){ selectReportReason(t.getAttribute('data-reason')); }
+  else if(act === 'report-submit'){ submitReport(t.getAttribute('data-id'), false); }
+  else if(act === 'report-block'){ submitReport(t.getAttribute('data-id'), true); }
+  else if(act === 'report-block-only'){ blockMission(t.getAttribute('data-id')); }
+  else if(act === 'unblock'){ unblockMission(t.getAttribute('data-id')); }
+  else if(act === 'open-safe'){ openSafe(t.getAttribute('data-id')); }
+  else if(act === 'safe-arrive'){ markSafeArrival(t.getAttribute('data-id')); }
+  else if(act === 'safe-copy'){ copySafeMessage(t.getAttribute('data-id')); }
 });
 
 document.addEventListener('submit', function(e){
@@ -3772,6 +4192,7 @@ document.addEventListener('submit', function(e){
 
 document.addEventListener('input', function(e){
   if(e && e.target && e.target.id === 'f-title'){ updateTitleUI(); }
+  else if(e && e.target && e.target.id === 'reportNote' && e.target.value != null){ state.reportNote = String(e.target.value).slice(0, 80); }
 });
 
 document.addEventListener('keydown', function(e){
